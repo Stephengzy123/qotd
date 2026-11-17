@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
+import { announcementLink, announcementTarget } from "@/lib/school-links";
 import { DiscordMarkdown } from "@/components/discord-preview";
 import { setLiveMessageHidden } from "@/app/live/actions";
 import { LiveNotifications } from "@/components/live-notifications";
@@ -52,6 +53,7 @@ export function LiveFeed({ isAdmin = false, botName = "Announcements", channelNa
   const scrollChange = useRef<{ height: number; top: number } | "bottom" | null>(null);
   const revealAfterRender = useRef<string | null>(null);
   const retryDirection = useRef<"initial" | "older" | "newer">("initial");
+  const openedLink = useRef<string | null>(null);
   const moreMenu = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
@@ -186,6 +188,7 @@ export function LiveFeed({ isAdmin = false, botName = "Announcements", channelNa
     if (!element) return;
     revealAfterRender.current = null;
     element.scrollIntoView({ behavior: "smooth", block: "center" });
+    element.focus({ preventScroll: true });
     setHighlighted(id);
     window.setTimeout(() => setHighlighted(current => current === id ? null : current), 1800);
   }, [messages]);
@@ -220,9 +223,12 @@ export function LiveFeed({ isAdmin = false, botName = "Announcements", channelNa
   }
 
   const revealMessage = useCallback(async (id: string) => {
+    stickBottom.current = false;
+    scrollChange.current = null;
     const existing = document.getElementById(`live-message-${id}`);
     if (existing) {
       existing.scrollIntoView({ behavior: "smooth", block: "center" });
+      existing.focus({ preventScroll: true });
       setHighlighted(id);
       window.setTimeout(() => setHighlighted(current => current === id ? null : current), 1800);
       return;
@@ -236,8 +242,26 @@ export function LiveFeed({ isAdmin = false, botName = "Announcements", channelNa
       revealAfterRender.current = id;
       setMessages(records.current);
       if (searchQuery) { setSearchInput(""); setSearchQuery(""); }
-    } catch { setError("The original announcement could not be opened."); }
+    } catch { setError("This announcement is unavailable or no longer public."); }
   }, [searchQuery]);
+
+  useEffect(() => {
+    if (loading) return;
+    const openLink = () => {
+      const id = announcementTarget(window.location.href);
+      if (!id) { openedLink.current = null; return; }
+      if (openedLink.current === id) return;
+      openedLink.current = id;
+      void revealMessage(id);
+    };
+    openLink();
+    window.addEventListener("popstate", openLink);
+    window.addEventListener("hashchange", openLink);
+    return () => {
+      window.removeEventListener("popstate", openLink);
+      window.removeEventListener("hashchange", openLink);
+    };
+  }, [loading, revealMessage]);
 
   return <main className="live-shell" data-theme={resolvedTheme}>
     <LiveUpdateNotice />
@@ -297,13 +321,13 @@ export function LiveFeed({ isAdmin = false, botName = "Announcements", channelNa
       {searching ? !searchLoading && !searchError && !searchResults.length && <div className="live-empty"><strong>No matches found</strong><p>Try a different word or choose Everything.</p></div> : !loading && !error && !messages.length && <div className="live-empty"><strong>Nothing here yet</strong><p>{filter === "all" ? "Announcements appear the moment they’re sent." : "No messages in this category yet. Try Everything."}</p></div>}
       {groups.map(group => <section key={group.day} className="live-day">
         <div className="live-day-divider"><span>{group.day}</span></div>
-        {group.items.map(message => <article id={`live-message-${message.id}`} className={`live-message${message.hidden ? " is-hidden" : ""}${highlighted === message.id ? " is-highlighted" : ""}`} key={message.id}>
+        {group.items.map(message => <article id={`live-message-${message.id}`} tabIndex={-1} className={`live-message${message.hidden ? " is-hidden" : ""}${highlighted === message.id ? " is-highlighted" : ""}`} key={message.id}>
             {message.replyTo && <button type="button" className="live-reply-preview" disabled={message.replyTo.unavailable} onClick={() => void revealMessage(message.replyTo!.id)} aria-label={message.replyTo.unavailable ? "Original announcement unavailable" : `View announcement from ${message.replyTo.senderName || botName}`}>
               <span aria-hidden="true">↪</span><strong>{message.replyTo.senderName || botName}</strong><span>{message.replyTo.message ? replyExcerpt(message.replyTo.message) : "Original announcement unavailable"}</span>
             </button>}
           {(message.senderAvatarUrl || avatarUrl) ? <img className="live-avatar" src={message.senderAvatarUrl || avatarUrl!} alt="" width={40} height={40} referrerPolicy="no-referrer" /> : <div className="live-avatar" aria-hidden="true">{(message.senderName || botName).slice(0, 1).toUpperCase()}</div>}
           <div className="live-message-body">
-            <div className="live-message-meta"><strong>{message.senderName || botName}</strong>{message.human ? <span className="live-human">HUMAN</span> : <span className="live-bot">BOT</span>}{message.type && <span className={`live-type live-type-${message.type}`}>{message.type === "event" ? "Event" : message.type === "reminder" ? "Reminder" : "Daily"}</span>}<time dateTime={message.sentAt} title={timestamp(message.sentAt)}>{clock(message.sentAt)}</time>
+            <div className="live-message-meta"><strong>{message.senderName || botName}</strong>{message.human ? <span className="live-human">HUMAN</span> : <span className="live-bot">BOT</span>}{message.type && <span className={`live-type live-type-${message.type}`}>{message.type === "event" ? "Event" : message.type === "reminder" ? "Reminder" : "Daily"}</span>}<a className="live-message-link" href={announcementLink(message.id)} aria-label={`Open announcement from ${timestamp(message.sentAt)}`} title="Link to this announcement"><time dateTime={message.sentAt}>{clock(message.sentAt)}</time></a>
               {isAdmin && !message.hidden && <button type="button" className="live-message-action" onClick={() => {
                 setReplyingTo({ id: message.id, message: message.message, senderName: message.senderName || botName });
                 window.requestAnimationFrame(() => document.getElementById("quick-message")?.focus());

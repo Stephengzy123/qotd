@@ -186,5 +186,10 @@ export async function getCalendarEvents(encryptedUrl: string | null | undefined,
 }
 
 export function calendarHeading(titles: string[]) {
-  return titles.map((title) => `## ${title}`).join("\n");
+  return titles.map((title) => {
+    // Flex days have no numbered rotation; keep the imported title intact
+    // elsewhere and simplify only the heading used in outgoing announcements.
+    const heading = /^\s*(?:Day\s*(?:\d+|x)\s*[-:]?\s*)?(?:\(\s*XB\s*\)|XB)\s*$/i.test(title) ? "Flex Day" : title;
+    return `## ${heading}`;
+  }).join("\n");
 }

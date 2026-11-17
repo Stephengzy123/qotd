@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useId, useRef, useState, type ReactNode } from "react";
+
+import { formSnapshot } from "@/lib/form-snapshot";
 
 type ComposerDialogProps = {
   buttonLabel: string;
@@ -15,6 +17,7 @@ type ComposerDialogProps = {
 export function ComposerDialog({ buttonLabel, title, description, className = "primary", children }: ComposerDialogProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const initialValues = useRef<string | null>(null);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -23,10 +26,16 @@ export function ComposerDialog({ buttonLabel, title, description, className = "p
     return () => document.body.classList.remove("dialog-open");
   }, [open]);
 
+  useLayoutEffect(() => {
+    const fields = dialog.current?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>("input, textarea, select");
+    initialValues.current = open && fields ? formSnapshot(fields) : null;
+  }, [open]);
+
   function close() {
     const form = dialog.current?.querySelector("form");
-    const dirty = form && Array.from(form.querySelectorAll<HTMLTextAreaElement | HTMLInputElement>("textarea[name=announcement], textarea[name=message], input[name=eventTitle]")).some((field) => field.value.trim());
-    if (dirty && !window.confirm("Discard this announcement?")) return;
+    const fields = form?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>("input, textarea, select");
+    const dirty = fields && initialValues.current !== null && formSnapshot(fields) !== initialValues.current;
+    if (dirty && !window.confirm("Close without saving your changes?")) return;
     dialog.current?.close();
   }
 

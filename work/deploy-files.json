@@ -1,0 +1,1364 @@
+{
+  "framework": {
+    "name": "Next.js",
+    "slug": "nextjs"
+  },
+  "basePath": "/Users/stephengzy/Documents/Codex/2026-09-09/create-an-image-of",
+  "fileCount": 199,
+  "totalSize": 870406,
+  "ignoredCount": 10,
+  "ignored": [
+    ".env.cloudflare-transfer",
+    ".env.example",
+    ".env.local",
+    ".git",
+    ".gitignore",
+    ".next",
+    ".vercel",
+    "node_modules",
+    "tsconfig.tsbuildinfo",
+    "work"
+  ],
+  "directories": [
+    {
+      "path": "app",
+      "fileCount": 70,
+      "size": 295703
+    },
+    {
+      "path": "components",
+      "fileCount": 49,
+      "size": 184743
+    },
+    {
+      "path": "lib",
+      "fileCount": 38,
+      "size": 173356
+    },
+    {
+      "path": "scripts",
+      "fileCount": 23,
+      "size": 107972
+    },
+    {
+      "path": "package-lock.json",
+      "fileCount": 1,
+      "size": 52990
+    },
+    {
+      "path": "public",
+      "fileCount": 6,
+      "size": 21589
+    },
+    {
+      "path": "README.md",
+      "fileCount": 1,
+      "size": 17837
+    },
+    {
+      "path": "db",
+      "fileCount": 1,
+      "size": 10713
+    },
+    {
+      "path": "docs",
+      "fileCount": 1,
+      "size": 2487
+    },
+    {
+      "path": "package.json",
+      "fileCount": 1,
+      "size": 734
+    },
+    {
+      "path": "tsconfig.json",
+      "fileCount": 1,
+      "size": 699
+    },
+    {
+      "path": "AGENTS.md",
+      "fileCount": 1,
+      "size": 678
+    },
+    {
+      "path": "next.config.ts",
+      "fileCount": 1,
+      "size": 460
+    },
+    {
+      "path": "next-env.d.ts",
+      "fileCount": 1,
+      "size": 288
+    },
+    {
+      "path": "vercel.json",
+      "fileCount": 1,
+      "size": 83
+    },
+    {
+      "path": ".vercelignore",
+      "fileCount": 1,
+      "size": 63
+    },
+    {
+      "path": "CLAUDE.md",
+      "fileCount": 1,
+      "size": 11
+    },
+    {
+      "path": "outputs",
+      "fileCount": 1,
+      "size": 0
+    }
+  ],
+  "largestFiles": [
+    {
+      "path": "app/globals.css",
+      "size": 63757,
+      "mode": 33188,
+      "sha": "5796905cf5f7260610ce2f4397cef7827377c93b"
+    },
+    {
+      "path": "package-lock.json",
+      "size": 52990,
+      "mode": 33188,
+      "sha": "91e33d8d7797efc3a9ab2f601f91ef5d2babbc3a"
+    },
+    {
+      "path": "app/actions.ts",
+      "size": 32899,
+      "mode": 33188,
+      "sha": "b6981c703956cfd87f479ad444c32e46be349a95"
+    },
+    {
+      "path": "lib/db.ts",
+      "size": 32138,
+      "mode": 33188,
+      "sha": "de16712a1e10079a6c4534efbdb2930fd8ce2a9e"
+    },
+    {
+      "path": "components/live-feed.tsx",
+      "size": 26470,
+      "mode": 33188,
+      "sha": "ce54bab00674ee5fd3df0faaba686e62d0fd8ada"
+    },
+    {
+      "path": "app/live/live.css",
+      "size": 24382,
+      "mode": 33188,
+      "sha": "55f201bfd5e6556a992155cdf5719367c1e55bc3"
+    },
+    {
+      "path": "README.md",
+      "size": 17837,
+      "mode": 33188,
+      "sha": "b5e6e18bec5854e62a1aec42171bea4a435bad1a"
+    },
+    {
+      "path": "lib/qotd.ts",
+      "size": 16513,
+      "mode": 33188,
+      "sha": "e5da72dce3a4ceff525c75df8525f63d031d17ba"
+    },
+    {
+      "path": "components/admin-calendar.tsx",
+      "size": 13531,
+      "mode": 33188,
+      "sha": "1528e2346084019650a6c356825eecb6e6f4553c"
+    },
+    {
+      "path": "app/admin/calendar/page.tsx",
+      "size": 12696,
+      "mode": 33188,
+      "sha": "4196606c5daae10496f6d8546e1acf35f9415971"
+    }
+  ],
+  "files": [
+    {
+      "path": ".vercelignore",
+      "size": 63,
+      "mode": 33188,
+      "sha": "eb4ed47cd784c5a072a481840498a9e2a1ed46e0"
+    },
+    {
+      "path": "AGENTS.md",
+      "size": 678,
+      "mode": 33188,
+      "sha": "8a38a9be445fb29e9ce77bb23d1086eb2dc3d656"
+    },
+    {
+      "path": "app/__preview-test",
+      "size": 0,
+      "mode": 16877
+    },
+    {
+      "path": "app/account/actions.ts",
+      "size": 775,
+      "mode": 33188,
+      "sha": "2ba0d3110574831b4530f8b0629313f1f6f15208"
+    },
+    {
+      "path": "app/account/page.tsx",
+      "size": 2313,
+      "mode": 33188,
+      "sha": "8e7344215b69327eb49828cb69d8142e470bab8e"
+    },
+    {
+      "path": "app/actions.ts",
+      "size": 32899,
+      "mode": 33188,
+      "sha": "b6981c703956cfd87f479ad444c32e46be349a95"
+    },
+    {
+      "path": "app/admin/accounts/[id]/page.tsx",
+      "size": 5282,
+      "mode": 33188,
+      "sha": "3adc63dea162c517fde44d9e281392656ad17161"
+    },
+    {
+      "path": "app/admin/accounts/page.tsx",
+      "size": 4605,
+      "mode": 33188,
+      "sha": "8e036d4622b80dda7402557542f34e44ca7499a5"
+    },
+    {
+      "path": "app/admin/analytics/page.tsx",
+      "size": 1454,
+      "mode": 33188,
+      "sha": "cddc4d913c74c8195a8181298fd1b51f1600e0dd"
+    },
+    {
+      "path": "app/admin/approved/page.tsx",
+      "size": 5572,
+      "mode": 33188,
+      "sha": "f37cf4329ff8958f217ccdc57f935baccedaea79"
+    },
+    {
+      "path": "app/admin/calendar/actions.ts",
+      "size": 6713,
+      "mode": 33188,
+      "sha": "34040e0df99cd6bbb1f6dcab2ed9a6676bc96a53"
+    },
+    {
+      "path": "app/admin/calendar/export/actions.ts",
+      "size": 2035,
+      "mode": 33188,
+      "sha": "023bdc23ca3df5676904765a4fdb98e2d7cd1017"
+    },
+    {
+      "path": "app/admin/calendar/export/page.tsx",
+      "size": 1843,
+      "mode": 33188,
+      "sha": "2e8e4919f603dbc5cacb9b2fe3d2c290d610bc16"
+    },
+    {
+      "path": "app/admin/calendar/page.tsx",
+      "size": 12696,
+      "mode": 33188,
+      "sha": "4196606c5daae10496f6d8546e1acf35f9415971"
+    },
+    {
+      "path": "app/admin/clubs/[id]/page.tsx",
+      "size": 6449,
+      "mode": 33188,
+      "sha": "5b535cfa179bd1ffe7408722120a267badaf12f3"
+    },
+    {
+      "path": "app/admin/clubs/actions.ts",
+      "size": 6550,
+      "mode": 33188,
+      "sha": "3dc7c24c62e01ec8696ef9633100e15f9a3dfca7"
+    },
+    {
+      "path": "app/admin/clubs/page.tsx",
+      "size": 2130,
+      "mode": 33188,
+      "sha": "c10877c63b5d8efe147d90a172f0203ef3c2497b"
+    },
+    {
+      "path": "app/admin/logs/page.tsx",
+      "size": 9449,
+      "mode": 33188,
+      "sha": "628dae978f0a1d1b3b96b28a1fc3188f4593f3ed"
+    },
+    {
+      "path": "app/admin/page.tsx",
+      "size": 4269,
+      "mode": 33188,
+      "sha": "14f4821057a874a8ced19755cca8b222c3bb162a"
+    },
+    {
+      "path": "app/admin/pending/page.tsx",
+      "size": 4038,
+      "mode": 33188,
+      "sha": "65664efc7d44a45f0217b34b1ac26c9231ec25cd"
+    },
+    {
+      "path": "app/admin/quick-action.ts",
+      "size": 4607,
+      "mode": 33188,
+      "sha": "cb212e662aec3561f5bfa9607a2f12e8af939a79"
+    },
+    {
+      "path": "app/admin/reports/page.tsx",
+      "size": 3105,
+      "mode": 33188,
+      "sha": "b3fc99cf1beefa2b5517802e08e0acac3abb9c19"
+    },
+    {
+      "path": "app/admin/sends/page.tsx",
+      "size": 2144,
+      "mode": 33188,
+      "sha": "157327e94da4a1589fe48c488fae72d32e5b91c6"
+    },
+    {
+      "path": "app/admin/settings/cache-actions.ts",
+      "size": 2034,
+      "mode": 33188,
+      "sha": "00c755063e00b7354fc581b76791583b177c8222"
+    },
+    {
+      "path": "app/admin/settings/page.tsx",
+      "size": 9570,
+      "mode": 33188,
+      "sha": "44cef959d5f05a6b56fd6c385b21f8cb77db27c6"
+    },
+    {
+      "path": "app/admin/timetable/actions.ts",
+      "size": 1456,
+      "mode": 33188,
+      "sha": "a292182a140bce1d428e079fe61328032b2441e3"
+    },
+    {
+      "path": "app/admin/timetable/page.tsx",
+      "size": 3424,
+      "mode": 33188,
+      "sha": "f078c3496a880b07cd4f96a1424781c7c8ca09ed"
+    },
+    {
+      "path": "app/admin/webhooks/actions.ts",
+      "size": 3594,
+      "mode": 33188,
+      "sha": "388960a095ea240998d14363ccdf1b816feb50f2"
+    },
+    {
+      "path": "app/admin/webhooks/page.tsx",
+      "size": 3099,
+      "mode": 33188,
+      "sha": "56a2a30028707dbb754c8e46a64feabe1fc5b85a"
+    },
+    {
+      "path": "app/api/calendar-preview/route.ts",
+      "size": 1392,
+      "mode": 33188,
+      "sha": "b775c969e579754d6b14f8007beed2333043cdf8"
+    },
+    {
+      "path": "app/api/calendar/[feed]/route.ts",
+      "size": 1859,
+      "mode": 33188,
+      "sha": "b9f850786987c90668fe6d283e82f57293bff195"
+    },
+    {
+      "path": "app/api/calendar/timetable/[token]/route.ts",
+      "size": 2160,
+      "mode": 33188,
+      "sha": "d1b379ae28cf069b9ed45ba946779669a8b0a67b"
+    },
+    {
+      "path": "app/api/cron/daily-standard/route.ts",
+      "size": 83,
+      "mode": 33188,
+      "sha": "09ffb9700794b7cbab7791fe8dec4a4f4edf7ccd"
+    },
+    {
+      "path": "app/api/cron/daily/route.ts",
+      "size": 2605,
+      "mode": 33188,
+      "sha": "746dd2d6cd325209d5ae0568cac0e3a2434fc8d0"
+    },
+    {
+      "path": "app/api/live-update/route.ts",
+      "size": 457,
+      "mode": 33188,
+      "sha": "0392ebadd2f0265179d3ae810423fa1ad5c95687"
+    },
+    {
+      "path": "app/api/live/route.ts",
+      "size": 2096,
+      "mode": 33188,
+      "sha": "b0357f28461b2ad1f39eccea1ba4ff00966e7cf4"
+    },
+    {
+      "path": "app/api/passkeys/login/route.ts",
+      "size": 1230,
+      "mode": 33188,
+      "sha": "ef5f84cb61205140d663340a3202888a02895144"
+    },
+    {
+      "path": "app/api/passkeys/register/route.ts",
+      "size": 1489,
+      "mode": 33188,
+      "sha": "85dd01079d5f3ecf87b6a8bdf234e2e254cf6ec1"
+    },
+    {
+      "path": "app/api/push/preferences/route.ts",
+      "size": 2140,
+      "mode": 33188,
+      "sha": "d44df46bf93f435beb14e87c006e564edd6db5d0"
+    },
+    {
+      "path": "app/api/push/route.ts",
+      "size": 3191,
+      "mode": 33188,
+      "sha": "5c76377bcef1ef1df2558750e1758a4f1a3cb253"
+    },
+    {
+      "path": "app/api/school-context/route.ts",
+      "size": 3739,
+      "mode": 33188,
+      "sha": "e973cea9c0ef577abab0ddc011a2b1d7483cd1b3"
+    },
+    {
+      "path": "app/club/actions.ts",
+      "size": 1815,
+      "mode": 33188,
+      "sha": "453835d9df1b00ee9ac234be99e3ff3750b74f48"
+    },
+    {
+      "path": "app/club/page.tsx",
+      "size": 3886,
+      "mode": 33188,
+      "sha": "43d8720ee13bbac3635f2b3362eca579c3f1ee20"
+    },
+    {
+      "path": "app/contribute/page.tsx",
+      "size": 3298,
+      "mode": 33188,
+      "sha": "55e45082ec79b45b18cfff9c83042e0f4f4b3ac8"
+    },
+    {
+      "path": "app/error.tsx",
+      "size": 1636,
+      "mode": 33188,
+      "sha": "2a23f45dea6c4b8b40ed5906bccee923947a6360"
+    },
+    {
+      "path": "app/export-fixture",
+      "size": 0,
+      "mode": 16877
+    },
+    {
+      "path": "app/global-error.tsx",
+      "size": 292,
+      "mode": 33188,
+      "sha": "25bed21aa60dd18babf28cd265a1f39c5aa43d9f"
+    },
+    {
+      "path": "app/globals.css",
+      "size": 63757,
+      "mode": 33188,
+      "sha": "5796905cf5f7260610ce2f4397cef7827377c93b"
+    },
+    {
+      "path": "app/layout.tsx",
+      "size": 564,
+      "mode": 33188,
+      "sha": "05cc5b68c11de36908fa439c18853e3ef9914c82"
+    },
+    {
+      "path": "app/live/actions.ts",
+      "size": 1431,
+      "mode": 33188,
+      "sha": "06a6aebc85652b31d2ed26e981ce63c1a7a00d3c"
+    },
+    {
+      "path": "app/live/calendar/calendar.css",
+      "size": 1358,
+      "mode": 33188,
+      "sha": "a56d5c820f0401736de83657a4cf61d5125a67c4"
+    },
+    {
+      "path": "app/live/calendar/page.tsx",
+      "size": 3331,
+      "mode": 33188,
+      "sha": "9a462f1bf1564da07d6fdb2965ea21c1dd4cd9f1"
+    },
+    {
+      "path": "app/live/day-preview",
+      "size": 0,
+      "mode": 16877
+    },
+    {
+      "path": "app/live/live.css",
+      "size": 24382,
+      "mode": 33188,
+      "sha": "55f201bfd5e6556a992155cdf5719367c1e55bc3"
+    },
+    {
+      "path": "app/live/lunch-preview",
+      "size": 0,
+      "mode": 16877
+    },
+    {
+      "path": "app/live/page.tsx",
+      "size": 1339,
+      "mode": 33188,
+      "sha": "c9fa52e363d2574ce7fc8770f8815704693b06f0"
+    },
+    {
+      "path": "app/live/report/page.tsx",
+      "size": 735,
+      "mode": 33188,
+      "sha": "45abdcef0e7d7edf6452db7e0fdcf1e6cfa8879d"
+    },
+    {
+      "path": "app/live/suggest/page.tsx",
+      "size": 343,
+      "mode": 33188,
+      "sha": "41f694306d050d72bc52569cf855991e6a3a0ef9"
+    },
+    {
+      "path": "app/live/timetable/actions.ts",
+      "size": 4815,
+      "mode": 33188,
+      "sha": "2101b4028c6ddc9bcf5cc081aa68bab6e66658fb"
+    },
+    {
+      "path": "app/live/timetable/page.tsx",
+      "size": 1187,
+      "mode": 33188,
+      "sha": "8698dd657193ffd4c544075eab427612da9e5dbd"
+    },
+    {
+      "path": "app/live/ui-preview",
+      "size": 0,
+      "mode": 16877
+    },
+    {
+      "path": "app/login/page.tsx",
+      "size": 1425,
+      "mode": 33188,
+      "sha": "8a368b4239327e88dd95f22527e2fa149e2ed09f"
+    },
+    {
+      "path": "app/page.tsx",
+      "size": 232,
+      "mode": 33188,
+      "sha": "047be39a4c2f2b0c020194e30b6f617663c82dec"
+    },
+    {
+      "path": "app/preview-test",
+      "size": 0,
+      "mode": 16877
+    },
+    {
+      "path": "app/report/actions.ts",
+      "size": 2858,
+      "mode": 33188,
+      "sha": "94f75c434dcb592a6796a40bbc803bc108521cd3"
+    },
+    {
+      "path": "app/report/page.tsx",
+      "size": 515,
+      "mode": 33188,
+      "sha": "59a267031c135865f9e12c7cb350fcb4332cdada"
+    },
+    {
+      "path": "app/search-fixture",
+      "size": 0,
+      "mode": 16877
+    },
+    {
+      "path": "app/setup/[token]/page.tsx",
+      "size": 2055,
+      "mode": 33188,
+      "sha": "1cd18912c76532f84289f1eafcacbaea723aae52"
+    },
+    {
+      "path": "app/setup/actions.ts",
+      "size": 1132,
+      "mode": 33188,
+      "sha": "22055a2dc40c8563a726d8cc0e01ce7910bf9225"
+    },
+    {
+      "path": "app/update-history/actions.ts",
+      "size": 2509,
+      "mode": 33188,
+      "sha": "6efe3e463a2a799ba928a8c54044b0b02526ba47"
+    },
+    {
+      "path": "app/update-history/page.tsx",
+      "size": 4090,
+      "mode": 33188,
+      "sha": "6962856ac853214affbefb98d0288851ca8ca6f5"
+    },
+    {
+      "path": "app/update-history/update-history.css",
+      "size": 2172,
+      "mode": 33188,
+      "sha": "9c9e3b28c7a15bf26968de7a32776fd50a7b4069"
+    },
+    {
+      "path": "CLAUDE.md",
+      "size": 11,
+      "mode": 33188,
+      "sha": "c140473a3a5fbe89301c99d9d0d1b76c5971f2c3"
+    },
+    {
+      "path": "components/admin-calendar.tsx",
+      "size": 13531,
+      "mode": 33188,
+      "sha": "1528e2346084019650a6c356825eecb6e6f4553c"
+    },
+    {
+      "path": "components/admin-entry-fields.tsx",
+      "size": 6123,
+      "mode": 33188,
+      "sha": "2d170ba02a95f20b47082be6299dc23c5fd7dbb6"
+    },
+    {
+      "path": "components/admin-rail.tsx",
+      "size": 346,
+      "mode": 33188,
+      "sha": "e1d235a0f6c4b3d5854894b6b114e44489ac7e3e"
+    },
+    {
+      "path": "components/admin-shell.tsx",
+      "size": 3582,
+      "mode": 33188,
+      "sha": "8f9aa8756f0a39d018d9d3c964573949c2fb2251"
+    },
+    {
+      "path": "components/admin-theme-toggle.tsx",
+      "size": 1760,
+      "mode": 33188,
+      "sha": "b0e498cca8bcacb3f6c95db123cbb55475af3702"
+    },
+    {
+      "path": "components/announcement-composer.tsx",
+      "size": 4550,
+      "mode": 33188,
+      "sha": "6f21d3fbc136912663a0ed606d88fc3124694dc2"
+    },
+    {
+      "path": "components/announcement-form.tsx",
+      "size": 1974,
+      "mode": 33188,
+      "sha": "22224446caba313a1a9250be07a6509a02c6570a"
+    },
+    {
+      "path": "components/announcement-preview.tsx",
+      "size": 3467,
+      "mode": 33188,
+      "sha": "deeb8eb65fba30a0d47cbaf9c63de426a9489e2d"
+    },
+    {
+      "path": "components/announcement-template-editor.tsx",
+      "size": 1920,
+      "mode": 33188,
+      "sha": "fbbf9fe3daf166feda770161d53cf326fd690799"
+    },
+    {
+      "path": "components/app-topbar.tsx",
+      "size": 1089,
+      "mode": 33188,
+      "sha": "07caeee42566381e8b4fdc0f8c9c4dc893697637"
+    },
+    {
+      "path": "components/approved-question-actions.tsx",
+      "size": 2475,
+      "mode": 33188,
+      "sha": "e634499b5fca96ce9c743226911702a0c308ecd0"
+    },
+    {
+      "path": "components/audience-snapshot.tsx",
+      "size": 4340,
+      "mode": 33188,
+      "sha": "c764e82d09d0849b3e03dc2ad19c70c4e1651689"
+    },
+    {
+      "path": "components/calendar-day-view.tsx",
+      "size": 4653,
+      "mode": 33188,
+      "sha": "7d38269eecd300f28af97e2b6b7aef6c5b3e325b"
+    },
+    {
+      "path": "components/calendar-embed-copy.tsx",
+      "size": 836,
+      "mode": 33188,
+      "sha": "6b90bb4b731da77217936d273f57764984555041"
+    },
+    {
+      "path": "components/calendar-subscriptions.tsx",
+      "size": 2496,
+      "mode": 33188,
+      "sha": "065f1f7c761e4f42787578dcecf298bfd6c5ff40"
+    },
+    {
+      "path": "components/club-composer.tsx",
+      "size": 3275,
+      "mode": 33188,
+      "sha": "551cfd45cf0153fe7c1c78e6adc18d45c0833391"
+    },
+    {
+      "path": "components/club-post-list.tsx",
+      "size": 2090,
+      "mode": 33188,
+      "sha": "4d51483a1db7cdc0dfca83ed0089d2c123465b55"
+    },
+    {
+      "path": "components/composer-dialog.tsx",
+      "size": 2289,
+      "mode": 33188,
+      "sha": "6c6dac9f685176d54de1b16dc1e401d891a2642c"
+    },
+    {
+      "path": "components/contributor-announcements.tsx",
+      "size": 4590,
+      "mode": 33188,
+      "sha": "5b11cbe676c98ee40bd9df5a146d9870761f4539"
+    },
+    {
+      "path": "components/copy-button.tsx",
+      "size": 734,
+      "mode": 33188,
+      "sha": "4958c8377a9794498f74cc46b6ac379126ffddef"
+    },
+    {
+      "path": "components/create-account-dialog.tsx",
+      "size": 6275,
+      "mode": 33188,
+      "sha": "b15177002efccf1b12dc2f8f53409352660f78bc"
+    },
+    {
+      "path": "components/delivery-settings-fields.tsx",
+      "size": 1365,
+      "mode": 33188,
+      "sha": "7123de6fc14c51826f2e5d2d0a155dd1f1c19e34"
+    },
+    {
+      "path": "components/discord-preview.tsx",
+      "size": 8611,
+      "mode": 33188,
+      "sha": "e0b90fac16661be373a2c0284f6e60834f964337"
+    },
+    {
+      "path": "components/issue-report-form.tsx",
+      "size": 2132,
+      "mode": 33188,
+      "sha": "f4450d140cd8476c161bbe27eda796c957b265c4"
+    },
+    {
+      "path": "components/live-calendar.tsx",
+      "size": 5476,
+      "mode": 33188,
+      "sha": "8833ed2fcdec9de72fd9a345dbdf6f282e7ef1a7"
+    },
+    {
+      "path": "components/live-channel-name.tsx",
+      "size": 1620,
+      "mode": 33188,
+      "sha": "31518a6f68b2fa4ffdc7c0f31d4353fb694ffb53"
+    },
+    {
+      "path": "components/live-feed.tsx",
+      "size": 26470,
+      "mode": 33188,
+      "sha": "ce54bab00674ee5fd3df0faaba686e62d0fd8ada"
+    },
+    {
+      "path": "components/live-feedback-page.tsx",
+      "size": 1503,
+      "mode": 33188,
+      "sha": "81a987b262f4a3d2f686de5471d4fb2aec9f3f8e"
+    },
+    {
+      "path": "components/live-install.tsx",
+      "size": 4084,
+      "mode": 33188,
+      "sha": "0429ab8d6fd13e3c1d6e6ea60e183579f668ca93"
+    },
+    {
+      "path": "components/live-notifications.tsx",
+      "size": 5805,
+      "mode": 33188,
+      "sha": "b67fe5792c1a0f65459a508dce7517c08ea693fb"
+    },
+    {
+      "path": "components/live-theme-shell.tsx",
+      "size": 910,
+      "mode": 33188,
+      "sha": "ecdc519d675a3c91b4a2eefb2db44072923ff45b"
+    },
+    {
+      "path": "components/live-update-notice.tsx",
+      "size": 2264,
+      "mode": 33188,
+      "sha": "fa8fdb6ceeb999c89aa058f5a665d6dba65c3f41"
+    },
+    {
+      "path": "components/markdown-editor.tsx",
+      "size": 9276,
+      "mode": 33188,
+      "sha": "8926d3e4a30030938d93971e95334deee8115feb"
+    },
+    {
+      "path": "components/message-preview.tsx",
+      "size": 807,
+      "mode": 33188,
+      "sha": "e44f5e70c5eaf32a89d716d08d52c648e811d663"
+    },
+    {
+      "path": "components/mode-badge.tsx",
+      "size": 1181,
+      "mode": 33188,
+      "sha": "df9685ca9017358c7b73dbe0e73115bba2eca58e"
+    },
+    {
+      "path": "components/notice-toast.tsx",
+      "size": 893,
+      "mode": 33188,
+      "sha": "b6af5471c5af5c83e96cc6b618402ac561972338"
+    },
+    {
+      "path": "components/notice.tsx",
+      "size": 305,
+      "mode": 33188,
+      "sha": "dac0386101e870e6d507adee75a3846555571825"
+    },
+    {
+      "path": "components/passkey-login.tsx",
+      "size": 1730,
+      "mode": 33188,
+      "sha": "adf13e28a65129615a9019fc2213107896ce6109"
+    },
+    {
+      "path": "components/passkey-manager.tsx",
+      "size": 3380,
+      "mode": 33188,
+      "sha": "e3dd71783e33bf6cd046ca340ffdbc03994878e8"
+    },
+    {
+      "path": "components/pending-button.tsx",
+      "size": 1045,
+      "mode": 33188,
+      "sha": "93f3400929f2b94a06e34281798b82281edb4f82"
+    },
+    {
+      "path": "components/personal-timetable-export.tsx",
+      "size": 11137,
+      "mode": 33188,
+      "sha": "2e329c8dda60c236256af35c94dc1a1defa1c0c6"
+    },
+    {
+      "path": "components/public-calendar-with-timetable.tsx",
+      "size": 1892,
+      "mode": 33188,
+      "sha": "d1d48f61cc9d028d520ba2e33d1f83791f6cfd25"
+    },
+    {
+      "path": "components/public-timetable-page.tsx",
+      "size": 1559,
+      "mode": 33188,
+      "sha": "1970cb14d2e714700a4b0c5cd016e9eb9b4f8421"
+    },
+    {
+      "path": "components/quick-announcement.tsx",
+      "size": 4509,
+      "mode": 33188,
+      "sha": "c74e4d5ecf68fcd5fe57f71f070cd20e1ec8f94d"
+    },
+    {
+      "path": "components/rich-text-editor.tsx",
+      "size": 6184,
+      "mode": 33188,
+      "sha": "21c763bdf3cd2b6b1bbff308c45c8d81c9360f8e"
+    },
+    {
+      "path": "components/send-schedule-settings.tsx",
+      "size": 1502,
+      "mode": 33188,
+      "sha": "9c57147f91c53818fff879eb3a86c8b0f7f948bd"
+    },
+    {
+      "path": "components/timetable-editor.tsx",
+      "size": 4666,
+      "mode": 33188,
+      "sha": "f6fe903c791284b1e193d17334b2c82cfb314489"
+    },
+    {
+      "path": "components/webhook-picker.tsx",
+      "size": 751,
+      "mode": 33188,
+      "sha": "d67886870d96373a385e25b60964011f89bc0f7b"
+    },
+    {
+      "path": "components/webhook-profile.tsx",
+      "size": 1291,
+      "mode": 33188,
+      "sha": "24f056b32927f1842026707c6b94c7559739d33a"
+    },
+    {
+      "path": "db/schema.sql",
+      "size": 10713,
+      "mode": 33188,
+      "sha": "bc20a0d0fbd4407145b072b5154bf5741baa714f"
+    },
+    {
+      "path": "docs/personal-timetable-exports.md",
+      "size": 2487,
+      "mode": 33188,
+      "sha": "6d35141aa8078f99ee07d0d1789afb105ead1bba"
+    },
+    {
+      "path": "lib/accounts.ts",
+      "size": 6860,
+      "mode": 33188,
+      "sha": "d4e4055d5deaf49d33c30652e7025562208cb802"
+    },
+    {
+      "path": "lib/admin-calendar.ts",
+      "size": 6444,
+      "mode": 33188,
+      "sha": "5c455eefcf5c40de432ede7e60cbfc526a358041"
+    },
+    {
+      "path": "lib/admin-data.ts",
+      "size": 5419,
+      "mode": 33188,
+      "sha": "11742a8bf9bbb93958adf4e9650ab7f0b25d1384"
+    },
+    {
+      "path": "lib/auth.ts",
+      "size": 4253,
+      "mode": 33188,
+      "sha": "cfd68f71dbabac841d676c0d908ec39f11defe97"
+    },
+    {
+      "path": "lib/calendar-fallback.ts",
+      "size": 2448,
+      "mode": 33188,
+      "sha": "c6bc6e73fccdb2b38be95c6dac7793e06fd27dcd"
+    },
+    {
+      "path": "lib/calendar-link-target.ts",
+      "size": 1245,
+      "mode": 33188,
+      "sha": "0a426c4435f657aaa50ec31fc40832abf31c8fcc"
+    },
+    {
+      "path": "lib/calendar-subscription.ts",
+      "size": 2707,
+      "mode": 33188,
+      "sha": "41294cf755591dfe53bd0c702e2ccf22ac9b6353"
+    },
+    {
+      "path": "lib/calendar.ts",
+      "size": 7632,
+      "mode": 33188,
+      "sha": "ec8040dd1e35bf82e4339d2719a13ef944059944"
+    },
+    {
+      "path": "lib/clubs.ts",
+      "size": 8782,
+      "mode": 33188,
+      "sha": "f89d696449a74afd9091f17f534ed0a598430945"
+    },
+    {
+      "path": "lib/db.ts",
+      "size": 32138,
+      "mode": 33188,
+      "sha": "de16712a1e10079a6c4534efbdb2930fd8ce2a9e"
+    },
+    {
+      "path": "lib/delivery-clock.ts",
+      "size": 1599,
+      "mode": 33188,
+      "sha": "72dac3496efce678817f2a6ee359f6b0eb0034ed"
+    },
+    {
+      "path": "lib/delivery-settings.ts",
+      "size": 1607,
+      "mode": 33188,
+      "sha": "4716a495b00477059e27ba0a6d5516c138d4d81d"
+    },
+    {
+      "path": "lib/discord-rich-text.ts",
+      "size": 11825,
+      "mode": 33188,
+      "sha": "07725f18f3de61535df88064c931a4468f9ac721"
+    },
+    {
+      "path": "lib/form-snapshot.ts",
+      "size": 763,
+      "mode": 33188,
+      "sha": "065fcf35d504312eed1e9e0ef746e3339eb9791c"
+    },
+    {
+      "path": "lib/live-messages.ts",
+      "size": 4794,
+      "mode": 33188,
+      "sha": "3df5c4e32167d23b853e44fa7717d724fd595788"
+    },
+    {
+      "path": "lib/live-text.ts",
+      "size": 541,
+      "mode": 33188,
+      "sha": "df43169a8a68193cebaf14f161ec91d28013c312"
+    },
+    {
+      "path": "lib/log-details.ts",
+      "size": 817,
+      "mode": 33188,
+      "sha": "1a7e46c8525191aa0131fd0bac806fda3f73d9ae"
+    },
+    {
+      "path": "lib/log-kinds.ts",
+      "size": 737,
+      "mode": 33188,
+      "sha": "d465a60fd19894f2657d802dc02e049722b8de23"
+    },
+    {
+      "path": "lib/log.ts",
+      "size": 1380,
+      "mode": 33188,
+      "sha": "6d0ab5711b01f63840715af469740bdd3934c147"
+    },
+    {
+      "path": "lib/lunch-menu.ts",
+      "size": 7989,
+      "mode": 33188,
+      "sha": "3c31c833905aa155b11a8382924cc0321761519c"
+    },
+    {
+      "path": "lib/passkeys.ts",
+      "size": 7250,
+      "mode": 33188,
+      "sha": "1c6e3ef454c5a066379265a19c23e4a2a3f8e8db"
+    },
+    {
+      "path": "lib/personal-timetable.ts",
+      "size": 4528,
+      "mode": 33188,
+      "sha": "200d13b3611fd7a95ff3bb8c17567573d7bc48bf"
+    },
+    {
+      "path": "lib/public-data.ts",
+      "size": 2486,
+      "mode": 33188,
+      "sha": "b1c35bb835dc30d775ec38d35af39f40cbce1e8a"
+    },
+    {
+      "path": "lib/push-preferences.ts",
+      "size": 1372,
+      "mode": 33188,
+      "sha": "b35b2fba899a114e8e1a3b6ab498ad9a98d78b37"
+    },
+    {
+      "path": "lib/push-validation.ts",
+      "size": 1081,
+      "mode": 33188,
+      "sha": "493294569cb1faf181cc055a2ea5e4be5cdb2a29"
+    },
+    {
+      "path": "lib/qotd.ts",
+      "size": 16513,
+      "mode": 33188,
+      "sha": "e5da72dce3a4ceff525c75df8525f63d031d17ba"
+    },
+    {
+      "path": "lib/quick-message.ts",
+      "size": 130,
+      "mode": 33188,
+      "sha": "8b1200df4af2c7af9cf6c21f8111fbe870ca880a"
+    },
+    {
+      "path": "lib/request-origin.ts",
+      "size": 471,
+      "mode": 33188,
+      "sha": "0a9cd0abd73fd643a105198cbedc440a354eb69b"
+    },
+    {
+      "path": "lib/revalidate.ts",
+      "size": 571,
+      "mode": 33188,
+      "sha": "b14abcec18e1718ad53f995d6fd67a3501ede745"
+    },
+    {
+      "path": "lib/scheduled-delivery.ts",
+      "size": 3901,
+      "mode": 33188,
+      "sha": "cad93f20e730b2edae199d8087234955efa8cd4a"
+    },
+    {
+      "path": "lib/school-links.ts",
+      "size": 1174,
+      "mode": 33188,
+      "sha": "eff0ee085e60951890fb61acd5670a9782874378"
+    },
+    {
+      "path": "lib/security.ts",
+      "size": 1767,
+      "mode": 33188,
+      "sha": "dc0fb095ec2091f0de49ecd7fbcf3cb94f845804"
+    },
+    {
+      "path": "lib/shared-cache.ts",
+      "size": 5349,
+      "mode": 33188,
+      "sha": "43d190704b70b63694d7ca0df7d878f1256bf39d"
+    },
+    {
+      "path": "lib/timetable-personalization.ts",
+      "size": 491,
+      "mode": 33188,
+      "sha": "3009914cd2ae3fae8ebf01535af3cf3a7f38c84e"
+    },
+    {
+      "path": "lib/timetable.ts",
+      "size": 7224,
+      "mode": 33188,
+      "sha": "0f2132c391d59045e3b88c836dd84e80f8be8e2c"
+    },
+    {
+      "path": "lib/web-push.ts",
+      "size": 3096,
+      "mode": 33188,
+      "sha": "580cac61235a6a6b3832c98b6db7944999f05d73"
+    },
+    {
+      "path": "lib/webhook-destinations.ts",
+      "size": 3860,
+      "mode": 33188,
+      "sha": "6f097cfaa56db67a7ccdb5141e7c6203172c588d"
+    },
+    {
+      "path": "lib/webhook-details.ts",
+      "size": 2112,
+      "mode": 33188,
+      "sha": "ac3579049b0defe0545edc872a43500b606acb41"
+    },
+    {
+      "path": "next-env.d.ts",
+      "size": 288,
+      "mode": 33188,
+      "sha": "915946e261450f4fb6aab2ca862c8b440b748240"
+    },
+    {
+      "path": "next.config.ts",
+      "size": 460,
+      "mode": 33188,
+      "sha": "07a523edf6cbeb528ef24492995f950c649a4005"
+    },
+    {
+      "path": "outputs",
+      "size": 0,
+      "mode": 16877
+    },
+    {
+      "path": "package-lock.json",
+      "size": 52990,
+      "mode": 33188,
+      "sha": "91e33d8d7797efc3a9ab2f601f91ef5d2babbc3a"
+    },
+    {
+      "path": "package.json",
+      "size": 734,
+      "mode": 33188,
+      "sha": "02617982152cedee199d763d0b0eccca981371c8"
+    },
+    {
+      "path": "public/live-icon-180.png",
+      "size": 3279,
+      "mode": 33188,
+      "sha": "526ef401779ff0ce43c1060a64f6c0ed4274b94f"
+    },
+    {
+      "path": "public/live-icon-192.png",
+      "size": 2641,
+      "mode": 33188,
+      "sha": "20cfbed7db52aa60ba8ae6316b740cc9960360fa"
+    },
+    {
+      "path": "public/live-icon-512.png",
+      "size": 11435,
+      "mode": 33188,
+      "sha": "6e1eedf55636359f4a1060a7a21747bb482a12b2"
+    },
+    {
+      "path": "public/live-icon.svg",
+      "size": 338,
+      "mode": 33188,
+      "sha": "52385ed6028a9aa2242f5e183f545f71e71ec829"
+    },
+    {
+      "path": "public/live-sw.js",
+      "size": 3255,
+      "mode": 33188,
+      "sha": "00dedc2831f3bea25d54f163cc72d7498513305f"
+    },
+    {
+      "path": "public/live.webmanifest",
+      "size": 641,
+      "mode": 33188,
+      "sha": "619342ef1612d6186ec3c0382408e6f96cfdb9c9"
+    },
+    {
+      "path": "README.md",
+      "size": 17837,
+      "mode": 33188,
+      "sha": "b5e6e18bec5854e62a1aec42171bea4a435bad1a"
+    },
+    {
+      "path": "scripts/generate-live-icons.cjs",
+      "size": 443,
+      "mode": 33188,
+      "sha": "5a6eed65b01c08c413011de8ac796cd4f95b14b9"
+    },
+    {
+      "path": "scripts/hash-password.mjs",
+      "size": 218,
+      "mode": 33188,
+      "sha": "5f9fd51db0cc979e054ae7a9f429cc355d5a2c1e"
+    },
+    {
+      "path": "scripts/test-announcement-errors.cjs",
+      "size": 5259,
+      "mode": 33188,
+      "sha": "6920c7a9b4bc5653e4a0b374d493b6ac3992f7de"
+    },
+    {
+      "path": "scripts/test-calendar-fallback.cjs",
+      "size": 5755,
+      "mode": 33188,
+      "sha": "32d196627c0258d2249bec00c33917b9de279185"
+    },
+    {
+      "path": "scripts/test-calendar-subscription.cjs",
+      "size": 2546,
+      "mode": 33188,
+      "sha": "2d12e68671027db951efeda0db3acf3402d5e5e7"
+    },
+    {
+      "path": "scripts/test-database-cache.cjs",
+      "size": 10510,
+      "mode": 33188,
+      "sha": "76e5943e93878f09411419f18e41b2b423572205"
+    },
+    {
+      "path": "scripts/test-delivery-settings.cjs",
+      "size": 4114,
+      "mode": 33188,
+      "sha": "cce94c57441d7a45921db5c7676d53bc7be5aa91"
+    },
+    {
+      "path": "scripts/test-form-snapshot.cjs",
+      "size": 2015,
+      "mode": 33188,
+      "sha": "1a4c480d9f8bbb4e2c295a9d5952c53a6be8237a"
+    },
+    {
+      "path": "scripts/test-issue-reports.cjs",
+      "size": 2503,
+      "mode": 33188,
+      "sha": "572f26a6301ead38c78f7950559b84e5fcec4abb"
+    },
+    {
+      "path": "scripts/test-live-search.cjs",
+      "size": 3953,
+      "mode": 33188,
+      "sha": "b109bc099655174f92ffd30b57d19d28cf524198"
+    },
+    {
+      "path": "scripts/test-live-update.cjs",
+      "size": 5825,
+      "mode": 33188,
+      "sha": "9cbd9571206adadc2a19d59247e03512486e0e65"
+    },
+    {
+      "path": "scripts/test-log-details.cjs",
+      "size": 2084,
+      "mode": 33188,
+      "sha": "727b6e04b34c303fb5400b15dfd5c4a1d76fd6dd"
+    },
+    {
+      "path": "scripts/test-personal-timetable.cjs",
+      "size": 8948,
+      "mode": 33188,
+      "sha": "ea6eafd980d8e7d2854f76099a3ef21c86e86c47"
+    },
+    {
+      "path": "scripts/test-public-timetable-and-push-preferences.cjs",
+      "size": 6380,
+      "mode": 33188,
+      "sha": "2c6d36cff59e6c9e48032318091f1fe814e2c0da"
+    },
+    {
+      "path": "scripts/test-quick-announcement.cjs",
+      "size": 6110,
+      "mode": 33188,
+      "sha": "4c5ba6d925588ba0290bc8c5f3642d9aa3b208c0"
+    },
+    {
+      "path": "scripts/test-rich-text.cjs",
+      "size": 7266,
+      "mode": 33188,
+      "sha": "5fbd2a31303d788417251359f34e225047d8c5a1"
+    },
+    {
+      "path": "scripts/test-scheduled-overrides.cjs",
+      "size": 2068,
+      "mode": 33188,
+      "sha": "0c9935a2e1def3c026548fa184b35c9b6bbb1164"
+    },
+    {
+      "path": "scripts/test-school-context.cjs",
+      "size": 4183,
+      "mode": 33188,
+      "sha": "3c5cc1337c0173b9dd5177d2b7e8988bf944471e"
+    },
+    {
+      "path": "scripts/test-school-links.cjs",
+      "size": 4754,
+      "mode": 33188,
+      "sha": "90f1c21ab1758b2ed497be423c10a518e1bc44b4"
+    },
+    {
+      "path": "scripts/test-send-options.cjs",
+      "size": 6488,
+      "mode": 33188,
+      "sha": "f36e6a803355f617315f14265365fc6261867463"
+    },
+    {
+      "path": "scripts/test-timetable.cjs",
+      "size": 5607,
+      "mode": 33188,
+      "sha": "d226a472ff7be890adca51dd1d307c74cc053536"
+    },
+    {
+      "path": "scripts/test-web-push.cjs",
+      "size": 4664,
+      "mode": 33188,
+      "sha": "106ecacbee70baa757e579af408d9fd6ddffac87"
+    },
+    {
+      "path": "scripts/test-webhook-destinations.cjs",
+      "size": 6279,
+      "mode": 33188,
+      "sha": "8bd82f6205003c6d4433c4f6ab17d7d73e0ab02a"
+    },
+    {
+      "path": "tsconfig.json",
+      "size": 699,
+      "mode": 33188,
+      "sha": "407ebd91167f136a6ccfe9854d977a1226b8e6fe"
+    },
+    {
+      "path": "vercel.json",
+      "size": 83,
+      "mode": 33188,
+      "sha": "e50f560bcbe2403a7e67ae636b7e9bde5bdb21f1"
+    }
+  ]
+}

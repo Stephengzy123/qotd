@@ -792,3 +792,5 @@ body.dialog-open { overflow: hidden; }
 .personal-export-link .form-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .75rem; }
 @media (max-width: 760px) { .personal-class-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 400px) { .personal-class-grid { grid-template-columns: 1fr; } }
+
+.announcement-form-fields { display: contents; border: 0; padding: 0; margin: 0; min-width: 0; }

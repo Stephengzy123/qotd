@@ -87,15 +87,16 @@ export async function cachedRead<T>(name: string, load: () => Promise<T>, maxAge
   }
 }
 
-export async function readScheduleHint(): Promise<{ revision: string | null; nextCheckAt: number | null }> {
+// v2 expires wake times calculated before evening rotation recovery was fixed.
+export async function readScheduleHint(): Promise<{ revision: string | null; nextCheckAt: number | null; checkedAt: number | null }> {
   try {
     const store = redis();
     const revision = await cacheRevision("schedule");
-    if (!store || !revision) return { revision: null, nextCheckAt: null };
-    if (await store.get(key("schedule:editing"))) return { revision: null, nextCheckAt: null };
-    const hint = await store.get<{ revision: string; nextCheckAt: number }>(key("schedule:next"));
-    return { revision, nextCheckAt: hint?.revision === revision && Number.isFinite(hint.nextCheckAt) ? hint.nextCheckAt : null };
-  } catch { return { revision: null, nextCheckAt: null }; }
+    if (!store || !revision) return { revision: null, nextCheckAt: null, checkedAt: null };
+    if (await store.get(key("schedule:editing"))) return { revision: null, nextCheckAt: null, checkedAt: null };
+    const hint = await store.get<{ revision: string; nextCheckAt: number; checkedAt?: number }>(key("schedule:next:v2"));
+    return { revision, nextCheckAt: hint?.revision === revision && Number.isFinite(hint.nextCheckAt) ? hint.nextCheckAt : null, checkedAt: hint?.revision === revision && Number.isFinite(hint.checkedAt) ? hint.checkedAt! : null };
+  } catch { return { revision: null, nextCheckAt: null, checkedAt: null }; }
 }
 
 export async function prepareScheduleChange() {
@@ -113,8 +114,8 @@ export async function prepareScheduleChange() {
   }
 }
 
-export async function writeScheduleHint(revision: string | null, nextCheckAt: number) {
+export async function writeScheduleHint(revision: string | null, nextCheckAt: number, checkedAt = Date.now()) {
   if (!revision) return;
-  try { await redis()?.set(key("schedule:next"), { revision, nextCheckAt }, { ex: 2 * 86400 }); }
+  try { await redis()?.set(key("schedule:next:v2"), { revision, nextCheckAt, checkedAt }, { ex: 2 * 86400 }); }
   catch { console.warn("[cache] Could not save the next delivery check time."); }
 }

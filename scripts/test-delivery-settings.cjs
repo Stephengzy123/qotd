@@ -55,7 +55,7 @@ const actions = load("app/actions.ts", {
   editable = false;
   assert.match((await actions.saveDeliverySettingsAction({}, form)).error, /sent or removed/);
   form.set("destination", "forged");
-  assert.match((await actions.saveDeliverySettingsAction({}, form)).error, /valid send destination/);
+  assert.match((await actions.saveDeliverySettingsAction({}, form)).error, /under Send to/);
   cacheDown = true; form.set("destination", "live"); editable = true;
   const priorWrites = writes.length;
   assert.match((await actions.saveDeliverySettingsAction({}, form)).error, /Scheduling cache unavailable/);

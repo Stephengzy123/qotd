@@ -1,0 +1,25 @@
+from pathlib import Path
+root=Path('/Users/stephengzy/Documents/Codex/2026-11-15/get-x20/mysgs-ai/website')
+p=root/'src/sources/connectors/grade-announcements.js';t=p.read_text().replace('return { id: `slide:', "return { dateScope: dates.length ? 'explicit' : 'undated', id: `slide:");p.write_text(t)
+p=root/'src/sources/index.js';t=p.read_text().replace('url: typeof d.url', "dateScope: ['explicit','undated'].includes(d.dateScope) ? d.dateScope : undefined,\n      url: typeof d.url");p.write_text(t)
+p=root/'src/knowledge/index.js';t=p.read_text().replace('    updatedAt: d.updatedAt,\n  })));','    updatedAt: d.updatedAt,\n    dateScope: d.dateScope,\n  })));');p.write_text(t)
+p=root/'src/ai/tools.js';t=p.read_text();t=t.replace("input_schema: { type: 'object', properties: { grade: {type:'integer', minimum:8, maximum:12} } },", "input_schema: { type: 'object', properties: { grade: {type:'integer', minimum:8, maximum:12}, scope:{type:'string',enum:['dates','all'],description:'dates (default) reads slides with explicit event/deadline dates. all includes undated policies and reminders; never infer dates for those from another slide.'} } },");t=t.replace("Read the complete connected grade announcements deck, including", "Read connected grade announcements, including");t=t.replace('Reads all slides together so a keyword search cannot omit the calendar.', 'Defaults to dates scope: includes every explicitly dated slide, rather than ranking keyword hits. Use all scope to read general policies, recurring activities and undated reminders.');t=t.replace('  const gradeData = (grade) => {', "  const gradeData = (grade, scope = 'dates') => {");t=t.replace('    const slides = gradeAnnouncementDocs(grade);', '''    const allSlides = gradeAnnouncementDocs(grade);
+    const dated = slide => slide.dateScope === 'explicit' || (!slide.dateScope && /Explicit date references/.test(slide.text));
+    const slides = scope === 'all' ? allSlides : allSlides.filter(dated);''');t=t.replace('return { available: Boolean(slides.length), slides_read: slides.length,', "return { available: Boolean(allSlides.length), scope, slides_read: slides.length, total_slides:allSlides.length, omitted_undated_slides:allSlides.length-slides.length,");t=t.replace("slides.length ? 'Complete indexed deck, calendar first. Read explicit dates before claiming no events. Retrieval time is not publication time.'", "allSlides.length ? 'Dated slides establish calendar dates. Other slides may describe different weeks. Never attach an undated reminder or event name to a dated event on another slide. Date scope deliberately excludes undated material; use all scope only when needed for general announcements. Retrieval time is not publication time.'");t=t.replace("url:slide.source.url, content:", "url:slide.source.url, date_evidence:dated(slide) ? 'Explicit date references present; use only dates actually written for each item.' : 'UNDATED: not evidence of a date, current week, or event identity on another slide.', content:");t=t.replace("gradeData(Number.isInteger(input.grade) ? input.grade : grades[0])", "gradeData(Number.isInteger(input.grade) ? input.grade : grades[0], input.scope === 'all' ? 'all' : 'dates')");p.write_text(t)
+p=root/'src/ai/agent.js';t=p.read_text().replace('It reads the entire grade deck including Calendar at a glance.', 'Its dates scope reads explicitly dated slides, including Calendar at a glance. Use all scope for general announcements; undated relative reminders are not current calendar evidence. Never combine an event name or uniform requirement from an undated slide with an assembly date on another slide.');p.write_text(t)
+# Make synthetic calendar evidence explicit in fixtures; test default exclusion and all-scope availability.
+for name in ['test/grade-retrieval.test.js','test/grade-agent.test.js']:
+ p=root/name;t=p.read_text().replace("id:'calendar',title:", "id:'calendar',dateScope:'explicit',title:");
+ if name.endswith('grade-retrieval.test.js'):
+  t=t.replace("assert.equal(direct.slides_read,3)","assert.equal(direct.slides_read,1)").replace("assert.equal(fallback.slides_read,3)","assert.equal(fallback.slides_read,1)")
+  t=t.replace("assert.ok(direct.citation_sources", "const full=await runTool('get_grade_announcements',{grade:9,scope:'all'},{sources:[]});\n assert.equal(full.slides_read,3);assert.match(full.slides[1].date_evidence,/UNDATED/);\n assert.ok(direct.citation_sources")
+ p.write_text(t)
+p=root/'test/grade-announcements.test.js';t=p.read_text().replace('assert.match(doc.text,/2026-11-27/);',"assert.equal(doc.dateScope,'explicit'); assert.match(doc.text,/2026-11-27/);");t+='''
+
+test('undated relative reminders never gain a calendar date from another slide',()=>{
+ const input=structuredClone(snapshot);
+ input.slides=[{id:'old',title:'Head of grade',text:'This Friday is our Remembrance Day assembly. Last week before mid-term break.',blocks:[]}];
+ const [doc]=snapshotDocs(input,source);
+ assert.equal(doc.dateScope,'undated');assert.ok(!doc.text.includes('Explicit date references'));
+});
+''';p.write_text(t)

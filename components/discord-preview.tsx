@@ -112,12 +112,13 @@ export function DiscordMarkdown({ value, highlight = "" }: { value: string; high
     return block.split("\n").map((line, lineIndex) => {
       // Text copied into the editor can contain a BOM or an invisible
       // zero-width character before or inside Discord's block marker.
-      const syntaxLine = line.replace(/[\uFEFF\u200B\u200C\u200D]/g, "").trimStart();
+      const cleanLine = line.replace(/[\uFEFF\u200B\u200C\u200D]/g, "");
+      const syntaxLine = cleanLine.trimStart();
       const heading = syntaxLine.match(/^(#{1,3})\s+(.+)$/);
       const subtext = syntaxLine.match(/^-#\s+(.+)$/);
       const quote = syntaxLine.match(/^(>>>|>)\s?(.*)$/);
-      const bullet = syntaxLine.match(/^(\s*)[-*]\s+(.+)$/);
-      const numbered = syntaxLine.match(/^(\s*)\d+[.)]\s+(.+)$/);
+      const bullet = cleanLine.match(/^(\s*)[-*]\s+(.+)$/);
+      const numbered = cleanLine.match(/^(\s*)(\d+)[.)]\s+(.+)$/);
       const key = `${blockIndex}-${lineIndex}`;
       if (heading) return <div className={`discord-heading h${heading[1].length}`} key={key}>{renderInline(heading[2], key)}</div>;
       if (subtext) return <div className="discord-subtext" key={key}>{renderInline(subtext[1], key)}</div>;
@@ -127,7 +128,7 @@ export function DiscordMarkdown({ value, highlight = "" }: { value: string; high
       }
       if (multilineQuote) return <div className="discord-quote" key={key}>{line ? renderInline(line, key) : <br />}</div>;
       if (bullet) return <div className="discord-bullet" style={{ paddingLeft: `${0.75 + bullet[1].length * 0.35}rem` }} key={key}>• {renderInline(bullet[2], key)}</div>;
-      if (numbered) return <div className="discord-bullet" style={{ paddingLeft: `${0.75 + numbered[1].length * 0.35}rem` }} key={key}>1. {renderInline(numbered[2], key)}</div>;
+      if (numbered) return <div className="discord-bullet" style={{ paddingLeft: `${0.75 + numbered[1].length * 0.35}rem` }} key={key}>{numbered[2]}. {renderInline(numbered[3], key)}</div>;
       return <div className="discord-line" key={key}>{line ? renderInline(line, key) : <br />}</div>;
     });
   });

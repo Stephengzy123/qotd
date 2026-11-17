@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { AdminCalendarEvent } from "@/lib/admin-calendar";
 import { DiscordMarkdown } from "@/components/discord-preview";
+import { calendarItemLink } from "@/lib/school-links";
 import { CalendarDayView, type DailyPeriod } from "@/components/calendar-day-view";
 
 type CalendarCell = { value: string; day: number; current: boolean };
@@ -45,12 +46,12 @@ function layoutWeek(cells: CalendarCell[], events: AdminCalendarEvent[]) {
   return { cells, segments, laneCount: laneEnds.length };
 }
 
-export function AdminCalendar({ events, today, rangeStart, rangeEnd, timetable, personalizedTimetable = false, editTimetableHref, initialView }: { events: AdminCalendarEvent[]; today: string; rangeStart: string; rangeEnd: string; timetable?: Record<string, DailyPeriod[]>; personalizedTimetable?: boolean; editTimetableHref?: string; initialView?: "day" | "month" }) {
+export function AdminCalendar({ events, today, rangeStart, rangeEnd, timetable, personalizedTimetable = false, editTimetableHref, initialView, initialDate, initialEventId }: { events: AdminCalendarEvent[]; today: string; rangeStart: string; rangeEnd: string; timetable?: Record<string, DailyPeriod[]>; personalizedTimetable?: boolean; editTimetableHref?: string; initialView?: "day" | "month"; initialDate?: string; initialEventId?: string }) {
   const [view, setView] = useState<"day" | "week" | "month" | "list">(initialView || (timetable ? "day" : "month"));
-  const [anchor, setAnchor] = useState(today);
+  const [anchor, setAnchor] = useState(initialDate || today);
   useEffect(() => { if ((initialView === "month" || !timetable) && window.matchMedia("(max-width: 700px), (max-width: 1000px) and (pointer: coarse)").matches) setView("week"); }, [timetable, initialView]);
-  const [month, setMonth] = useState(today.slice(0, 7));
-  const [selected, setSelected] = useState<AdminCalendarEvent | null>(null);
+  const [month, setMonth] = useState((initialDate || today).slice(0, 7));
+  const [selected, setSelected] = useState<AdminCalendarEvent | null>(() => events.find(event => event.id === initialEventId) || null);
   const dialog = useRef<HTMLElement>(null);
   const singleEventsByDate = useMemo(() => {
     const grouped = new Map<string, AdminCalendarEvent[]>();
@@ -148,6 +149,7 @@ export function AdminCalendar({ events, today, rangeStart, rangeEnd, timetable, 
       {selected.details ? <div className="calendar-detail-copy discord-preview"><DiscordMarkdown value={selected.details} /></div> : null}
       {selected.items ? <div className="lunch-detail-list">{selected.items.map((item, index) => <div key={`${item.category}-${index}`}><strong>{item.category}</strong><span>{item.dish}</span></div>)}</div> : null}
       {selected.meta ? <p className="hint">{selected.meta}</p> : null}
+      <a className="secondary" href={calendarItemLink(selected)}>Link to this item</a>{" "}
       <a className="secondary" href={`/live/report?category=calendar&context=${encodeURIComponent(`${selected.title} (${selected.date}${selected.endDate ? ` to ${selected.endDate}` : ""}) [${selected.id}]`.slice(0, 500))}`}>Report an issue</a>
     </section></div> : null}
   </>;

@@ -1,3 +1,4 @@
+import { AnnouncementForm } from "@/components/announcement-form";
 import { webhookOptions } from "@/lib/webhook-destinations";
 import { DeliverySettingsFields } from "@/components/delivery-settings-fields";
 import { addApprovedQuestionAction } from "@/app/actions";
@@ -35,7 +36,7 @@ export default async function ApprovedPage({ searchParams }: { searchParams: Pro
   const eventMinimumDate = addDays(pacificParts().localDate, 1);
   const announcementMinimumDate = minimumAnnouncementDate();
   const addDialog = <ComposerDialog buttonLabel="＋ Add approved item" title="Add an approved item" description="Goes straight to the Approved queue and sends on its calculated date." className="primary">
-    <form action={addApprovedQuestionAction} className="contribution-form"><AdminEntryFields idPrefix="quick-add" announcementMinimumDate={announcementMinimumDate} eventMinimumDate={eventMinimumDate} announcementTemplate={templates.announcementTemplate} eventTemplate={templates.eventTemplate} /><DeliverySettingsFields destinations={destinations} /><div className="form-footer"><p>Skips contributor review.</p><PendingButton className="primary" pendingText="Adding…">Add to Approved</PendingButton></div></form>
+    <AnnouncementForm action={addApprovedQuestionAction} className="contribution-form"><AdminEntryFields idPrefix="quick-add" announcementMinimumDate={announcementMinimumDate} eventMinimumDate={eventMinimumDate} announcementTemplate={templates.announcementTemplate} eventTemplate={templates.eventTemplate} /><DeliverySettingsFields destinations={destinations} /><div className="form-footer"><p>Skips contributor review.</p><PendingButton className="primary" pendingText="Adding…">Add to Approved</PendingButton></div></AnnouncementForm>
   </ComposerDialog>;
 
   return <AdminShell page="approved" username={session.username} title="Approved" description="Everything scheduled to go out, in send order. Send early, unapprove, or delete from here." notice={params} actions={addDialog}>

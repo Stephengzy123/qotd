@@ -34,6 +34,12 @@ async function fail(path: string, actor: Actor | null, action: string, message: 
   redirect(messageUrl(path, "error", message));
 }
 
+// Announcement forms render expected errors in place so drafts stay mounted.
+async function rejectAnnouncement(actor: Actor, action: string, message: string, details: Record<string, unknown> = {}) {
+  await logEvent({ action, actor: actor.username, role: actor.role, success: false, details: { ...details, reason: message } });
+  return { error: message };
+}
+
 function daysEarlyValue(formData: FormData) {
   const raw = String(formData.get("daysEarly") ?? "0");
   if (!/^\d{1,3}$/.test(raw)) return null;
@@ -81,7 +87,7 @@ export async function submitQuestionAction(formData: FormData) {
   const session = await requireRole("contributor");
   const action = "submit_announcement";
   if (formData.get("checkedAnnouncements") !== "yes") {
-    await fail("/contribute", session, action, "Check the scheduled and recently sent announcements, then confirm that your submission is not repetitive.");
+    return await rejectAnnouncement(session, action, "Check the scheduled and recently sent announcements, then confirm that your submission is not repetitive.");
   }
   const type = parseAnnouncementType(formData.get("type"));
   const announcement = String(formData.get("announcement") || "").trim();
@@ -92,21 +98,21 @@ export async function submitQuestionAction(formData: FormData) {
   const note = String(formData.get("note") || "").trim();
   const details = { type, scheduledDate, occurrenceDate, occurrenceEndDate, eventTitle: type !== "announcement" ? eventTitle : undefined, length: announcement.length };
   if (announcement.length < 8 || announcement.length > 1500) {
-    await fail("/contribute", session, action, "Announcements must be between 8 and 1,500 characters.", details);
+    return await rejectAnnouncement(session, action, "Announcements must be between 8 and 1,500 characters.", details);
   }
-  if (type === "announcement" && !isValidAnnouncementDate(scheduledDate)) await fail("/contribute", session, action, "Choose an announcement date whose previous-day 6 PM publishing window has not passed.", details);
-  if (type !== "announcement" && !isValidFuturePacificDate(scheduledDate)) await fail("/contribute", session, action, "Choose a valid future publish date.", details);
-  if (type !== "announcement" && (eventTitle.length < 1 || eventTitle.length > 200)) await fail("/contribute", session, action, "Event and reminder titles must be between 1 and 200 characters.", details);
-  if (type === "event" && (!occurrenceDate || !isValidFuturePacificDate(occurrenceDate) || occurrenceDate < scheduledDate)) await fail("/contribute", session, action, "Choose an event occurrence date on or after its publish date.", details);
-  if (type === "event" && invalidOccurrenceRange(occurrenceDate, occurrenceEndDate)) await fail("/contribute", session, action, "Choose an end date on or after the event start date, or leave it blank for a single-day event.", details);
-  if (note.length > 500) await fail("/contribute", session, action, "Notes must be 500 characters or fewer.", details);
+  if (type === "announcement" && !isValidAnnouncementDate(scheduledDate)) return await rejectAnnouncement(session, action, "Choose a later announcement date. Announcements send at 6 PM Pacific the evening before.", details);
+  if (type !== "announcement" && !isValidFuturePacificDate(scheduledDate)) return await rejectAnnouncement(session, action, "Choose tomorrow or a later date for publication.", details);
+  if (type !== "announcement" && (eventTitle.length < 1 || eventTitle.length > 200)) return await rejectAnnouncement(session, action, "Event and reminder titles must be between 1 and 200 characters.", details);
+  if (type === "event" && (!occurrenceDate || !isValidFuturePacificDate(occurrenceDate) || occurrenceDate < scheduledDate)) return await rejectAnnouncement(session, action, "Choose an event occurrence date on or after its publish date.", details);
+  if (type === "event" && invalidOccurrenceRange(occurrenceDate, occurrenceEndDate)) return await rejectAnnouncement(session, action, "Choose an end date on or after the event start date, or leave it blank for a single-day event.", details);
+  if (note.length > 500) return await rejectAnnouncement(session, action, "Notes must be 500 characters or fewer.", details);
   const ipHash = await clientHash();
   const sql = await dbReady();
   const recent = Number((await sql`
     select count(*)::int as count from questions
     where submitter_ip_hash = ${ipHash} and created_at > now() - interval '1 hour'
   `)[0].count);
-  if (recent >= 8) await fail("/contribute", session, action, "You’ve submitted several announcements recently. Please try again in a little while.", { ...details, recentSubmissions: recent });
+  if (recent >= 8) return await rejectAnnouncement(session, action, "You’ve submitted several announcements recently. Please try again in a little while.", { ...details, recentSubmissions: recent });
   const inserted = await sql<{ id: string }[]>`insert into questions (question, contributor_note, scheduled_date, question_type, event_title, event_occurrence_date, event_occurrence_end_date, submitter_ip_hash) values (${announcement}, ${note || null}, ${scheduledDate}, ${type}, ${type !== "announcement" ? eventTitle : null}, ${occurrenceDate}, ${occurrenceEndDate}, ${ipHash}) returning id`;
   await logEvent({ action, actor: session.username, role: session.role, details: { ...details, id: inserted[0]?.id, hasNote: Boolean(note) } });
   await sendPendingNotification(announcement, scheduledDate, type, type !== "announcement" ? eventTitle : null);
@@ -128,23 +134,27 @@ export async function reviewQuestionAction(formData: FormData) {
   const status = intent === "approve" ? "approved" : intent === "reject" ? "rejected" : "pending";
   const action = intent === "approve" ? "approve_announcement" : intent === "reject" ? "reject_announcement" : "edit_announcement";
   const details = { id, type, scheduledDate, occurrenceDate, occurrenceEndDate, eventTitle: type !== "announcement" ? eventTitle : undefined, daysEarly: requestedDaysEarly, length: announcement.length };
-  if (!id || announcement.length < 8 || announcement.length > 1500) await fail("/admin/pending", session, action, "Check the announcement length and try again.", details);
+  if (!id) return await rejectAnnouncement(session, action, "We couldn’t identify this announcement. Reopen it from the list and try again.", details);
+  if (announcement.length < 8 || announcement.length > 1500) return await rejectAnnouncement(session, action, "Announcements must be between 8 and 1,500 characters, including formatting.", details);
   const sql = await dbReady();
-  const delivery = status !== "rejected" ? await readDeliverySettings(formData).catch(error => fail("/admin/pending", session, action, error.message)) : null;
+  const delivery = status !== "rejected" ? await readDeliverySettings(formData).catch(error => ({ error: error.message as string })) : null;
+  if (delivery && "error" in delivery) return await rejectAnnouncement(session, action, delivery.error);
   let updated: { id: string }[];
   if (status === "rejected") {
     await prepareScheduleChange();
     updated = await sql<{ id: string }[]>`update questions set question = ${announcement}, status = 'rejected', updated_at = now() where id = ${id} and status <> 'sent' returning id`;
   } else {
-    const daysEarly = type === "announcement" ? (requestedDaysEarly ?? await fail("/admin/pending", session, action, "Days early must be between 0 and 365.", details)) : 0;
-    if (type === "announcement" && !isValidAnnouncementDate(scheduledDate, new Date(), daysEarly)) await fail("/admin/pending", session, action, "Choose an announcement date whose calculated 6 PM publishing window has not passed.", details);
-    if (type !== "announcement" && !isValidFuturePacificDate(scheduledDate)) await fail("/admin/pending", session, action, "Choose a valid future publish date.", details);
-    if (type !== "announcement" && (eventTitle.length < 1 || eventTitle.length > 200)) await fail("/admin/pending", session, action, "Event and reminder titles must be between 1 and 200 characters.", details);
-    if (type === "event" && (!occurrenceDate || !isValidFuturePacificDate(occurrenceDate) || occurrenceDate < scheduledDate)) await fail("/admin/pending", session, action, "Choose an event occurrence date on or after its publish date.", details);
-    if (type === "event" && invalidOccurrenceRange(occurrenceDate, occurrenceEndDate)) await fail("/admin/pending", session, action, "Choose an end date on or after the event start date, or leave it blank for a single-day event.", details);
+    if (type === "announcement" && requestedDaysEarly === null) return await rejectAnnouncement(session, action, "Days early must be between 0 and 365.", details);
+    const daysEarly = type === "announcement" ? requestedDaysEarly! : 0;
+    if (type === "announcement" && !isValidAnnouncementDate(scheduledDate, new Date(), daysEarly)) return await rejectAnnouncement(session, action, "Choose a later announcement date or reduce Days early. The current send date has already passed the 6 PM Pacific cutoff.", details);
+    if (type !== "announcement" && !isValidFuturePacificDate(scheduledDate)) return await rejectAnnouncement(session, action, "Choose tomorrow or a later date for publication.", details);
+    if (type !== "announcement" && (eventTitle.length < 1 || eventTitle.length > 200)) return await rejectAnnouncement(session, action, "Event and reminder titles must be between 1 and 200 characters.", details);
+    if (type === "event" && (!occurrenceDate || !isValidFuturePacificDate(occurrenceDate) || occurrenceDate < scheduledDate)) return await rejectAnnouncement(session, action, "Choose an event occurrence date on or after its publish date.", details);
+    if (type === "event" && invalidOccurrenceRange(occurrenceDate, occurrenceEndDate)) return await rejectAnnouncement(session, action, "Choose an end date on or after the event start date, or leave it blank for a single-day event.", details);
     await prepareScheduleChange();
     updated = await sql<{ id: string }[]>`update questions set question = ${announcement}, scheduled_date = ${scheduledDate}, question_type = ${type}, event_title = ${type !== "announcement" ? eventTitle : null}, event_occurrence_date = ${occurrenceDate}, event_occurrence_end_date = ${occurrenceEndDate}, days_early = ${daysEarly}, delivery_destination = ${delivery!.destination}, remove_pings = ${delivery!.removePings}, discord_webhook_ids = ${delivery!.webhookIds}::text[], status = ${status}, updated_at = now() where id = ${id} and status <> 'sent' returning id`;
   }
+  if (!updated.length) return await rejectAnnouncement(session, action, "This announcement has already been sent or removed. Your edits are still here.", details);
   await logEvent({ action, actor: session.username, role: session.role, success: updated.length > 0, details: { ...details, updated: updated.length > 0 } });
   await revalidatePath("/admin", "layout");
   redirect(messageUrl("/admin/pending", "ok", status === "approved" ? "Announcement approved." : status === "rejected" ? "Announcement rejected." : "Changes saved."));
@@ -160,17 +170,19 @@ export async function addApprovedQuestionAction(formData: FormData) {
   const occurrenceEndDate = eventOccurrenceEndValue(formData, type);
   const requestedDaysEarly = daysEarlyValue(formData);
   const action = "add_approved_announcement";
-  const delivery = await readDeliverySettings(formData).catch(error => fail("/admin/approved", session, action, error.message));
+  const delivery = await readDeliverySettings(formData).catch(error => ({ error: error.message as string }));
+  if ("error" in delivery) return await rejectAnnouncement(session, action, delivery.error);
   const details = { type, scheduledDate, occurrenceDate, occurrenceEndDate, eventTitle: type !== "announcement" ? eventTitle : undefined, daysEarly: requestedDaysEarly, length: announcement.length };
   if (announcement.length < 8 || announcement.length > 1500) {
-    await fail("/admin/approved", session, action, "Announcements must be between 8 and 1,500 characters.", details);
+    return await rejectAnnouncement(session, action, "Announcements must be between 8 and 1,500 characters.", details);
   }
-  const daysEarly = type === "announcement" ? (requestedDaysEarly ?? await fail("/admin/approved", session, action, "Days early must be between 0 and 365.", details)) : 0;
-  if (type === "announcement" && !isValidAnnouncementDate(scheduledDate, new Date(), daysEarly)) await fail("/admin/approved", session, action, "Choose an announcement date whose calculated 6 PM publishing window has not passed.", details);
-  if (type !== "announcement" && !isValidFuturePacificDate(scheduledDate)) await fail("/admin/approved", session, action, "Choose a valid future publish date.", details);
-  if (type !== "announcement" && (eventTitle.length < 1 || eventTitle.length > 200)) await fail("/admin/approved", session, action, "Event and reminder titles must be between 1 and 200 characters.", details);
-  if (type === "event" && (!occurrenceDate || !isValidFuturePacificDate(occurrenceDate) || occurrenceDate < scheduledDate)) await fail("/admin/approved", session, action, "Choose an event occurrence date on or after its publish date.", details);
-  if (type === "event" && invalidOccurrenceRange(occurrenceDate, occurrenceEndDate)) await fail("/admin/approved", session, action, "Choose an end date on or after the event start date, or leave it blank for a single-day event.", details);
+  if (type === "announcement" && requestedDaysEarly === null) return await rejectAnnouncement(session, action, "Days early must be between 0 and 365.", details);
+  const daysEarly = type === "announcement" ? requestedDaysEarly! : 0;
+  if (type === "announcement" && !isValidAnnouncementDate(scheduledDate, new Date(), daysEarly)) return await rejectAnnouncement(session, action, "Choose a later announcement date or reduce Days early. The current send date has already passed the 6 PM Pacific cutoff.", details);
+  if (type !== "announcement" && !isValidFuturePacificDate(scheduledDate)) return await rejectAnnouncement(session, action, "Choose tomorrow or a later date for publication.", details);
+  if (type !== "announcement" && (eventTitle.length < 1 || eventTitle.length > 200)) return await rejectAnnouncement(session, action, "Event and reminder titles must be between 1 and 200 characters.", details);
+  if (type === "event" && (!occurrenceDate || !isValidFuturePacificDate(occurrenceDate) || occurrenceDate < scheduledDate)) return await rejectAnnouncement(session, action, "Choose an event occurrence date on or after its publish date.", details);
+  if (type === "event" && invalidOccurrenceRange(occurrenceDate, occurrenceEndDate)) return await rejectAnnouncement(session, action, "Choose an end date on or after the event start date, or leave it blank for a single-day event.", details);
   await prepareScheduleChange();
   const sql = await dbReady();
   const inserted = await sql<{ id: string }[]>`
@@ -186,7 +198,7 @@ export async function addApprovedQuestionAction(formData: FormData) {
 export async function unapproveQuestionAction(formData: FormData) {
   const session = await requireRole("admin");
   const id = String(formData.get("id") || "");
-  if (!/^[0-9a-f-]{36}$/i.test(id)) await fail("/admin/approved", session, "unapprove_announcement", "Invalid announcement.", { id });
+  if (!/^[0-9a-f-]{36}$/i.test(id)) await fail("/admin/approved", session, "unapprove_announcement", "We couldn’t identify this announcement. Reopen it from the list and try again.", { id });
   await prepareScheduleChange();
   const sql = await dbReady();
   const updated = await sql`update questions set status = 'pending', updated_at = now() where id = ${id} and status = 'approved' returning id`;
@@ -198,7 +210,7 @@ export async function unapproveQuestionAction(formData: FormData) {
 export async function deleteApprovedQuestionAction(formData: FormData) {
   const session = await requireRole("admin");
   const id = String(formData.get("id") || "");
-  if (!/^[0-9a-f-]{36}$/i.test(id)) await fail("/admin/approved", session, "delete_announcement", "Invalid announcement.", { id });
+  if (!/^[0-9a-f-]{36}$/i.test(id)) await fail("/admin/approved", session, "delete_announcement", "We couldn’t identify this announcement. Reopen it from the list and try again.", { id });
   await prepareScheduleChange();
   const sql = await dbReady();
   const deleted = await sql<{ question: string }[]>`delete from questions where id = ${id} and status = 'approved' returning question`;
@@ -399,7 +411,7 @@ async function persistDeliverySettings(id: string, form: FormData) {
 export async function saveDeliverySettingsAction(_previous: { success?: string; error?: string }, form: FormData) {
   const session = await requireRole("admin");
   const id = String(form.get("id") || "");
-  if (!/^[0-9a-f-]{36}$/i.test(id)) return { error: "Invalid announcement." };
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return { error: "We couldn’t identify this announcement. Reopen it from the list and try again." };
   const result = await persistDeliverySettings(id, form);
   await logEvent({ action: "save_delivery_settings", actor: session.username, role: session.role, success: !result.error, details: { id } });
   await revalidatePath("/admin", "layout");

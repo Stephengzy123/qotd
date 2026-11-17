@@ -1,0 +1,9 @@
+{
+  "timeZone": "America/Vancouver",
+  "runtimeVersion": "V8",
+  "exceptionLogging": "STACKDRIVER",
+  "oauthScopes": ["https://www.googleapis.com/auth/presentations.readonly"],
+  "dependencies": {
+    "enabledAdvancedServices": [{"userSymbol": "Slides", "serviceId": "slides", "version": "v1"}]
+  }
+}

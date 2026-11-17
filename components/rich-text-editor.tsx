@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type KeyboardEvent } from "react";
-import { htmlToMarkdown, markdownToHtml } from "@/lib/discord-rich-text";
+import { clipboardHtmlToMarkdown, htmlToMarkdown, markdownToHtml } from "@/lib/discord-rich-text";
 
 type Command = { label: string; title: string; shortcut?: string; className?: string; run: (editor: HTMLDivElement) => void };
 
@@ -65,10 +65,10 @@ const COMMANDS: Command[] = [
   { label: "Tx", title: "Clear formatting", run: () => { exec("removeFormat"); exec("unlink"); exec("formatBlock", "div"); } },
 ];
 
-type RichTextEditorProps = { id: string; label: string; value: string; onChange: (markdown: string) => void };
+type RichTextEditorProps = { describedBy?: string; invalid?: boolean; id: string; label: string; value: string; onChange: (markdown: string) => void };
 
 // A contenteditable surface that keeps the Markdown string as its real value.
-export function RichTextEditor({ id, label, value, onChange }: RichTextEditorProps) {
+export function RichTextEditor({ id, label, value, onChange, describedBy, invalid }: RichTextEditorProps) {
   const editorRef = useRef<HTMLDivElement>(null);
   const lastEmitted = useRef<string | null>(null);
   const lastHtml = useRef("");
@@ -109,9 +109,11 @@ export function RichTextEditor({ id, label, value, onChange }: RichTextEditorPro
   }
 
   function onPaste(event: React.ClipboardEvent<HTMLDivElement>) {
-    // Paste as plain text so outside styling never leaks into the message.
     event.preventDefault();
-    exec("insertText", event.clipboardData.getData("text/plain"));
+    const html = event.clipboardData.getData("text/html");
+    const markdown = html ? clipboardHtmlToMarkdown(html) : "";
+    if (markdown) exec("insertHTML", markdownToHtml(markdown));
+    else exec("insertText", event.clipboardData.getData("text/plain"));
     emit();
   }
 
@@ -120,7 +122,7 @@ export function RichTextEditor({ id, label, value, onChange }: RichTextEditorPro
       <div className="format-toolbar" role="toolbar" aria-label="Formatting">
         {COMMANDS.map((command) => <button type="button" key={command.title} className={command.className} title={command.shortcut ? `${command.title} (⌘/Ctrl+${command.shortcut.toUpperCase()})` : command.title} aria-label={command.title} onMouseDown={(event) => event.preventDefault()} onClick={() => run(command)}>{command.label}</button>)}
       </div>
-      <div ref={editorRef} id={id} className="rich-editor" contentEditable suppressContentEditableWarning role="textbox" aria-label={label} aria-multiline="true" onInput={emit} onBlur={emit} onKeyDown={onKeyDown} onPaste={onPaste} />
+      <div ref={editorRef} id={id} className="rich-editor" contentEditable suppressContentEditableWarning role="textbox" aria-describedby={describedBy} aria-invalid={invalid} aria-label={label} aria-multiline="true" onInput={emit} onBlur={emit} onKeyDown={onKeyDown} onPaste={onPaste} />
     </>
   );
 }

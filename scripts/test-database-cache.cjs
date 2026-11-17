@@ -1,16 +1,16 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const ts = require('typescript');
-function load(file, deps, DateType = Date) {
+function load(file, deps, DateType = Date, IntlType = Intl) {
   const exports = {};
-  new Function('require', 'exports', 'Date', ts.transpileModule(fs.readFileSync(file, 'utf8'), {
+  new Function('require', 'exports', 'Date', 'Intl', ts.transpileModule(fs.readFileSync(file, 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText)(name => {
     if (name === 'server-only') return {};
     if (name === 'node:crypto') return require(name);
     if (!(name in deps)) throw Error(`Unexpected import ${name}`);
     return deps[name];
-  }, exports, DateType);
+  }, exports, DateType, IntlType);
   return exports;
 }
 
@@ -74,8 +74,12 @@ function load(file, deps, DateType = Date) {
     assert.equal(failures, 2, 'A failed cold load also backs off');
 
     const hint = await cache.readScheduleHint();
+    const revisionKey = [...values.keys()].find(key => key.endsWith('schedule:revision'));
+    values.set(revisionKey.replace('schedule:revision', 'schedule:next'), { revision: hint.revision, nextCheckAt: 999999 });
+    assert.equal((await cache.readScheduleHint()).nextCheckAt, null, 'Ignore wake times from before rotation recovery was fixed');
     await cache.writeScheduleHint(hint.revision, 12345);
     assert.equal((await cache.readScheduleHint()).nextCheckAt, 12345);
+    assert.equal((await cache.readScheduleHint()).checkedAt, now);
     await cache.invalidateSharedCache('schedule');
     assert.equal((await cache.readScheduleHint()).nextCheckAt, null, 'Editing a schedule expires the old wake time');
     await cache.writeScheduleHint(hint.revision, 99999);
@@ -106,6 +110,27 @@ function load(file, deps, DateType = Date) {
   assert.equal(new Date(clock.nextPacificDelivery(new Date('2026-11-01T08:00:00Z'), 6)).toISOString(), '2026-11-01T14:00:00.000Z');
   await clock.rememberNextDelivery('r1', new Date('2026-09-24T20:00:00Z'));
   assert.equal(new Date(recorded.at(-1)[1]).toISOString(), '2026-09-24T23:05:00.000Z', 'Exact sends wake before the next default send');
+
+  const permanentBcIntl = {
+    DateTimeFormat: function(locale, options) {
+      return new Intl.DateTimeFormat(locale, { ...options, timeZone: options.timeZone === 'America/Vancouver' ? 'Etc/GMT+7' : options.timeZone });
+    },
+  };
+  const permanentBcClock = load('lib/delivery-clock.ts', {
+    '@/lib/db': {}, '@/lib/shared-cache': {},
+  }, Date, permanentBcIntl);
+  assert.equal(new Date(permanentBcClock.nextPacificDelivery(new Date('2026-11-17T01:00:00Z'))).toISOString(), '2026-11-17T02:00:00.000Z', 'Wake for 6 PM U.S. Pacific even when Vancouver stays UTC-7');
+  assert.equal(permanentBcClock.scheduleHintCanSkip({nextCheckAt: Date.parse('2026-11-17T14:00:00Z'), checkedAt: Date.parse('2026-11-17T01:01:00Z')}, new Date('2026-11-17T02:00:00Z')), false, 'A 6 PM Vancouver check cannot suppress the later U.S. Pacific send');
+
+  const evening = new Date('2026-11-17T03:00:00Z');
+  const tomorrowMorning = Date.parse('2026-11-17T14:00:00Z');
+  assert.equal(clock.scheduleHintCanSkip({ nextCheckAt: tomorrowMorning }, evening), false, 'Legacy hints cannot skip daily delivery');
+  assert.equal(clock.scheduleHintCanSkip({ nextCheckAt: tomorrowMorning, checkedAt: Date.parse('2026-11-16T14:05:00Z') }, evening), false, 'Morning cache cannot suppress the next 6 PM window');
+  assert.equal(clock.scheduleHintCanSkip({ nextCheckAt: tomorrowMorning, checkedAt: Date.parse('2026-11-17T02:05:00Z') }, evening), true, 'A completed evening check can sleep until morning');
+  assert.equal(clock.scheduleHintCanSkip({ nextCheckAt: tomorrowMorning, checkedAt: Date.parse('2026-11-18T02:05:00Z') }, evening), false, 'Future check times are invalid');
+  assert.equal(clock.scheduleHintCanSkip({ nextCheckAt: Date.parse('2026-11-17T01:00:00Z'), checkedAt: Date.parse('2026-11-17T00:00:00Z') }, evening), false);
+  assert.equal(clock.scheduleHintCanSkip({ nextCheckAt: Date.parse('2026-11-02T14:00:00Z'), checkedAt: Date.parse('2026-11-01T14:05:00Z') }, new Date('2026-11-02T02:00:00Z')), false, 'Fall DST still wakes for 6 PM');
+  assert.equal(clock.scheduleHintCanSkip({ nextCheckAt: Date.parse('2026-11-18T02:00:00Z'), checkedAt: Date.parse('2026-11-17T02:05:00Z') }, new Date('2026-11-17T14:00:00Z')), false, 'Evening cache cannot suppress the next 6 AM window');
 
   const order = [];
   const revalidation = load('lib/revalidate.ts', {
@@ -147,11 +172,11 @@ function load(file, deps, DateType = Date) {
   const cron = load('app/api/cron/daily/route.ts', {
     'next/server': { NextResponse: { json: (body, options) => Response.json(body, options) } },
     '@/lib/shared-cache': {
-      readScheduleHint: async () => ({ revision: 'r1', nextCheckAt }),
+      readScheduleHint: async () => ({ revision: 'r1', nextCheckAt, checkedAt: Date.now() - 1000 }),
       invalidateSharedCache: async () => {},
       writeScheduleHint: async (...args) => cooldowns.push(args),
     },
-    '@/lib/delivery-clock': { rememberNextDelivery: async () => { updates++; } },
+    '@/lib/delivery-clock': { rememberNextDelivery: async () => { updates++; }, scheduleHintCanSkip: clock.scheduleHintCanSkip },
     '@/lib/scheduled-delivery': { sendDueAnnouncements: async () => { deliveries++; if (deliveryFails) throw Error('DB down'); return { success: true, sent: 0, failures: [] }; } },
     '@/lib/lunch-menu': { syncLunchMenus: async () => { menuChecks++; return { skipped: true, changed: 0 }; } },
     '@/lib/log': { logEvent: async () => {} },

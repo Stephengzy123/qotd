@@ -1,0 +1,692 @@
+{
+  "title": "Clubs Catalogue 2026-27",
+  "spreadsheetId": "1lz-ZpFgNaocKsw3gKtPDQiqH2_ygjsarXYIGQHFeSxc",
+  "sheet": "Clubs Description",
+  "sheetId": 0,
+  "range": "A1:I66",
+  "sourceUrl": "https://docs.google.com/spreadsheets/d/1lz-ZpFgNaocKsw3gKtPDQiqH2_ygjsarXYIGQHFeSxc/edit?gid=0",
+  "importedOn": "2026-11-16",
+  "values": [
+    [
+      "Club Name",
+      "Club Leader",
+      "Sponsor",
+      "Contact",
+      "Time",
+      "Location",
+      "Grades",
+      "Description",
+      "Extra Info"
+    ],
+    [
+      "STEM & ACADEMICS"
+    ],
+    [
+      "AI Club",
+      "David Shilletto",
+      "Ms. Liu",
+      "david.shilletto30@stgeorges.bc.ca",
+      "Friday Start of Lunch",
+      "No, Preferably on a lower floor in the Tang or Brown buildings.",
+      "8, 9, 10, 11, 12",
+      "The AI club is a club to build things using AI. AI is an ever changing technology and the AI club's goal is to teach members how to use it to build things while being safe and having fun. This year's themes are agents (personal AI assistance) and ML (machine learning) , two very important topics which change the world as AI evolves. Agents are powerful \"robots\" which work until their goal is completed. They can make videogames and apps with just one prompt, fully making, testing and shipping out these ideas into products which members can test and have fun with. While machine learning is the backbone to AI, finding patterns in datasets and environments trains computers how to do tasks which evolve into LLMs like ChatGPT. This club is project oriented. During every meeting, members learn and explore new things that they can make from video games and websites to making apps and agents. All buildings are oriented so members can use powerful AI agents to build these amazing projects. AI is the best technology of our lifetime and the AI club is here to teach how to harness the power."
+    ],
+    [
+      "AI Foundry",
+      "Syon Bhushan, Stephen Gu, Atharv Gupta",
+      "Mr. Teichroeb",
+      "syon.bhushan30@stgeorges.bc.ca",
+      "Friday Start of Lunch",
+      "B216",
+      "8, 9, 10, 11, 12",
+      "AI Foundry is a student-led club at St. George's School, run by students, for students. AI is our connecting thread. Our aim is to give students from Grade 8 to Grade 12 a clear path to understand AI, build with it, and apply it, while growing as leaders, communicators, and entrepreneurs. No coding experience is needed to join, and advanced members have room to keep going for years. Our motto: Prompt it. Code it. Build it. The club is organized into four streams, each run by a student lead. In AI Building, members create apps, websites, and games using AI-assisted development tools. In AI and Robotics, members program sensors and build AI-powered robots. The Events stream runs our speakers, Demo Day, and hackathon, and the Media stream produces our newsletter and podcast. Our 32 weekly sessions follow a progression. Members start with foundations: how to work effectively with leading AI systems such as ChatGPT and Claude, how to check whether AI output is accurate, and how to use AI responsibly, including hallucinations, bias, privacy, and academic integrity. They then build their own projects, learn how AI works, including neural networks, large language models, computer vision, and AI agents, and explore how AI is used in healthcare, science, and industry. The year ends with independent projects and competitions. Key events include guest speakers who use AI in their careers, a Mid-Year Demo Day where members present their work, and the annual Vibe Code Hackathon, a school-wide event. Members also enter AI, coding, and robotics competitions to represent St. George's.",
+      "API credits are available! Come to club, and projects will be given API (and more for consistent membership)"
+    ],
+    [
+      "Bricks and Beyond Club",
+      "Daniel Wong, Alex Wong",
+      "Ms. Konopaki",
+      "daniel.wong28@stgeorges.bc.ca and alex.wong28@stgeorges.bc.ca",
+      "Monday Connection Block",
+      "We would prefer B216. B216 has been booked for us by Ms. Konopaki",
+      "8, 9, 10, 11, 12",
+      "Bricks and Beyond Club aims to build and foster a sense of creativity for those interested in building and designing with Lego. We hope to provide funding and skills for students to bring their own ideas to life. Students will learn how to independently design their own builds via Lego's own CAD program Studio 2.0. In addition to this, we intend on teaching students how to share their creativity showing them how to develop their own instructions for building their models. Participants will also learn the skill of building on a budget, a key factor in making sure their ideas come to life. Hopefully, Lego may even become a method of expression for our students, and they may contribute to the school's artistic environment",
+      "Students may spend time designing their own models on Studio 2.0 or free build with our supply of Lego"
+    ],
+    [
+      "Bugs Club",
+      "Thomas Sankey Lewin, Co-Leader: Doyoung Lee",
+      "Mr. Calderwood",
+      "thomas.sankeylewin27@stgeorges.bc.ca",
+      "Monday Connection Block, Friday After School",
+      "B204",
+      "8, 9, 10, 11, 12",
+      "Bug Club is a student-led club at St. George’s School dedicated to exploring the fascinating world of insects and biodiversity. Members will help care for a colony of stick insects, maintain terrariums, observe insect behaviour, and explore local insect biodiversity in Pacific Spirit Park. We organize nature walks and educational outreach activities with a local preschool to promote awareness of the important role insects play in our ecosystems. Our goal is to inspire curiosity about the natural world while encouraging conservation and environmental stewardship. No prior knowledge is needed, just curiosity and a willingness to learn!",
+      "Meeting time can change based on availability"
+    ],
+    [
+      "Chemistry Club",
+      "Aaron Bai, Cleavon Wang",
+      "Ms. Murray-Hoenig",
+      "aaron.bai28@stgeorges.bc.ca",
+      "Monday End of Lunch, Tuesday End of Lunch",
+      "B201, already booked",
+      "8, 9, 10, 11, 12",
+      "In Chemistry Club, we observe chemical phenomena and question their origins. We perform exciting chemical demonstrations and help you conduct hands-on experiments that you won’t find in class. We also explore the underlying chemical concepts, which build on the chemical foundation that you acquire in class. You will deepen your chemical understanding, learn to view the natural world through a chemist’s lens, and take part in the beauty and excitement of doing chemistry!",
+      "We will be running some chemistry experiments and labs every few sessions and will coordinate accordingly."
+    ],
+    [
+      "Cognitive Sciences Club",
+      "Max Bu",
+      "Ms Darwin",
+      "max.bu28@stgeorges.bc.ca",
+      "Monday Connection Block",
+      "Brown 316",
+      "8, 9, 10, 11, 12",
+      "The Cognitive Science Club explores one of the most fascinating questions we can ask: HOW DOES THE BRAIN MAKE US WHO WE ARE? Our club aims to provide an interdisciplinary space where students explore how the brain shapes learning, behavior, and decision-making. By combining neuroscience, psychology, and emerging technologies, the club encourages students to think critically about the science of the mind and its real-world applications. Throughout the year, we will turn fascinating research into hands-on experiences through experiments, games, discussions, and demonstrations. From the science of lying to memory, perception, mental health and artificial intelligence, the club aims to make the science of the mind both engaging and relevant to everyday life. The club will also provide opportunities for students to pursue their interests beyond regular meetings, including forming teams to participate in competitions and events such as the Brain Bee and other neuroscience and cognitive science competitions."
+    ],
+    [
+      "Competitive Programming Club",
+      "Aston Wan, Nathan Dai, Ethan Sun",
+      "Ms. Murray-Hoenig",
+      "aston.wan28@stgeorges.bc.ca",
+      "Tuesday Start of Lunch, Friday Start of Lunch",
+      "B207 / B205 (Ms. Murray-Hoenig has booked them already)",
+      "8, 9, 10, 11, 12",
+      "The Competitive Programming Club is the perfect place to learn, collaborate, and build a community. We provide guidance, teach important algorithms, and build a solid foundation to support students targeting major contests, such as the USACO and CCC. We will also discuss problems together to practice our critical thinking."
+    ],
+    [
+      "Computer Science Club",
+      "Aaron Bai, William Wong, Syon Bhushan",
+      "Ms. Murray Hoenig",
+      "william.wong29@stgeorges.bc.ca",
+      "Thursday Start of Lunch",
+      "We have already booked B207",
+      "8, 9, 10, 11, 12",
+      "Build foundational programming skills and reinforce algorithms for both new and experienced students. Explore unique applications of computer science, including AI and deep neural networks. Develop video games. Prepare members for coding contests and competitions. Consistent attendance will be awarded through pins and prizes."
+    ],
+    [
+      "Design & Human Performance Club (THE DHP)",
+      "Alexandros Tsamis, Christopher Paizakis",
+      "Mr Mulhall",
+      "alexandros.tsamis27@stgeorges.bc.ca",
+      "Thursday Connection Block",
+      "Brown 2nd floor",
+      "8, 9, 10",
+      "The club will combine architecture, sports, and kinesiology. Students will design sports spaces such as arenas, gyms, training facilities, locker rooms, and courts. We will focus on how the design of these spaces affects athletes, movement, and performance.",
+      "The club will explore the connection between architecture, sports, and kinesiology. Students will design sports-related spaces such as gyms, hockey arenas, training facilities, locker rooms, courts, and athletic centres. Meetings will include architectural sketching, floor plans, model making, and design challenges focused on creating spaces for athletes and human performance. We will also explore how the design of a space affects movement, training, comfort, and performance."
+    ],
+    [
+      "Engineering Club",
+      "Eason Jia, Benjamin Han, Dean Shi",
+      "Ms. Pan",
+      "eason.jia28@stgeorges.bc.ca",
+      "Monday Connection Block",
+      "T314",
+      "8, 9, 10, 11, 12",
+      "The St. George’s Engineering Club gives students hands-on experience with different fields of engineering through design challenges and projects. Members will design, build, test, and improve solutions while developing teamwork, creativity, and problem-solving skills.",
+      "Feel free to come by even if you have zero experience!"
+    ],
+    [
+      "IT and Cybersecurity Club",
+      "Anthony Song, Simon Xu",
+      "Adam Rodriguez",
+      "anthony.song29@stgeorges.bc.ca",
+      "Monday Connection Block, Tuesday Start of Lunch",
+      "Common Areas around Brown 2nd floor but anything works",
+      "8, 9, 10, 11, 12",
+      "IT and Cybersecurity club focus on a diffrent field than raw computer science , we explore networks, systems and ethical hacking from hands of practices. We will host CTF's and challenges revolving the world of technology. Members will practice skills such as indentifying vulnerabilites using linux systems, solvng challenges aswell as approaching how a real hackers or defenders of implement security. Our club will also participate in the Canada Cybersecurity competition ''Cybertitan\" and other cybersecurity competitions during the year. This is a begginner friendly club that anyone can join that will have hands on practice while working in a team.",
+      "Meet at a common area dosean't have to be a specific classroom"
+    ],
+    [
+      "KineticCon",
+      "Julian Han, Ethan Wang",
+      "Mr. Scribani",
+      "julian.han28@stgeorges.bc.ca",
+      "Thursday Connection Block",
+      "B216",
+      "8, 9, 10, 11",
+      "We wish to explore the science of human movement, like how the body generates force, absorbs impact, and adapts. Through real world examples such as sports, everyday motion, and injuries, we can teach them injury prevention, the hidden mechanics behind motion(walking and running), and also the common mistakes we make while playing sports like not stretching. The club aims to make biomechanics and kinesiology super accessible and enjoyable for students.",
+      "We will have weekly meetings and will go over some topics related to Sports, Injury prevention, and everyday movement and activities. Since there are countless athletes at our school I wanted to also spread awarness about the common injuries that occur to athletes, and how to prevent them. I am also part of the Health and Wellness student governement team so creating this club would allow me to promote physical health well being and create a more safe and enjoyable environment."
+    ],
+    [
+      "Math Club",
+      "Jack Wang, Zack Zhou, Yuxin Zhu",
+      "Mr. Benny",
+      "jack.wang28@stgeorges.bc.ca",
+      "Tuesday Start of Lunch",
+      "T214",
+      "8, 9, 10, 11, 12",
+      "Most people think of math as boring. At math club, students will discover the complete opposite. Whether it is critical AMC preparation, exciting PvP Math Challenger style questions (with prizes!), or deep research-based questions, each person will find something new and interesting. Instead of a single focus throughout the year, math club will be exploring various topics so students of all ages and skill levels can participate. We will be learning techniques not taught in the curriculum, so be ready to push your limits above and beyond through fun math!"
+    ],
+    [
+      "MedicAIm",
+      "Jackie Liu, Jacob Yan",
+      "Mr. Crompton",
+      "jackie.liu28@stgeorges.bc.ca",
+      "Monday Connection Block, Monday Start of Lunch, Friday Start of Lunch",
+      "TBD",
+      "8, 9, 10, 11, 12",
+      "MedicAIm aims to help St. George’s students understand how artificial intelligence is used in healthcare, while at the same time examining the ethical questions it raises. Through critical workshops, student-led inquiry, and guided research projects, this club will encourage members to consider how healthcare-based AI can support human wellbeing while protecting privacy, promoting fairness and advocacy, and maintaining accountability. Our primary objectives are to: Deliver introductory workshops that establishes a solid foundation and understanding regarding AI in healthcare and its ethical challenges; Explore existing and upcoming applications of these tools; Guide students on independent or group research projects, where they can explore a variety of pre-selected topics, as well as engage in presentations, surveys, interviews, etc. Promote leadership opportunities where members of the club can coordinate desired activities that support their interest. Overtime, MedicAIm aims to seek mentorship from professional researchers and healthcare professionals and support student educational projects and other exploratory prototypes.",
+      "Our meetings will be open to all grades, and will be flexible in terms of content covered."
+    ],
+    [
+      "Non-competitive Math Club",
+      "Michael Zhu, Daniel Fang",
+      "Mr. Paul",
+      "michael.zhu30@stgeorges.bc.ca",
+      "Thursday Connection Block",
+      "B215",
+      "8, 9",
+      "Non-Competitive Math Club is a non-stressful environment for students to freely develop their passion for contests and problems in mathematics. Students are welcomed to seek help with math-related questions in or outside of school. We’re open to everyone of any skill level!"
+    ],
+    [
+      "Physics Club",
+      "Chris Niu, Edwin Jiao",
+      "Mr.Moens",
+      "edwin.jiao29@stgeorges.bc.ca",
+      "Tuesday Start of Lunch",
+      "T201",
+      "8, 9, 10, 11, 12",
+      "The Physics Club aims to expand members’ physics knowledge and develop problem-solving, practical, and teamwork skills through shared learning, discussions, and hands-on projects. Activities include Quizzics, Fermi estimation problems, labs with measurement and data analysis, and pre-build challenges. Selected active members will represent St. George’s School at the UBC Physics Olympics, a major provincial physics team competition."
+    ],
+    [
+      "Project Studio",
+      "Jack Dai, Connor Klann, Trison Chong",
+      "Mr. Forseth",
+      "jack.dai28@stgeorges.bc.ca",
+      "Monday Connection Block, Thursday Connection Block",
+      "Any classroom",
+      "8, 9, 10, 11, 12",
+      "Project Studio gives St. George's students the time, structure, and community to turn their own ideas into real projects. Whether it's an app, a website, or a physical prototype, members can work on something they truly care about and see it through from idea to finished product.",
+      "The first two or three will be spent brainstorming and narrowing project ideas down to something achievable. After that, each weekly meeting starts with a quick check-in where members share their progress and anything they're stuck on, followed by work time with feedback from peers. Each season ends with a demo where members present what they built and discuss with peers. Projects can range from apps and websites to physical prototypes, and members can work solo or in small teams."
+    ],
+    [
+      "Psychology Club",
+      "Tiger Han",
+      "Mr. Moens",
+      "tiger.han28@stgeorges.bc.ca",
+      "Tuesday Start of Lunch",
+      "T2",
+      "8, 9, 10, 11, 12",
+      "The Psychology Club gives students a weekly space to learn how people think, feel, and behave, and to apply that to their own lives. Each 30-minute meeting covers one concept, such as cognitive biases, procrastination, attachment, stress, or persuasion, followed by a hands-on activity like a group experiment, discussion, or case analysis. Objectives: build basic psychology literacy, teach evidence-based strategies for studying, stress, and communication, correct common myths about mental health, and introduce psychology as a field of study and career. The club is open to all grades with no prior knowledge needed.",
+      "Weekly 30-minute meetings on Tuesday at the start of lunch. Each session has one psychology idea and one hands-on activity, like an experiment or group discussion. Drop-in friendly and open to all grades. No prior knowledge needed"
+    ],
+    [
+      "Saints Hackers",
+      "Adrian Pun and Asher Memon",
+      "Mr. Rodrigues",
+      "adrian.pun27@stgeorges.bc.ca",
+      "Thursday Connection Block",
+      "Brown Second Floor",
+      "9, 10, 11, 12",
+      "Saints Hackers is a club designed to help coders, new and experienced alike, succeed at Hackathons. Saints Hackers focuses on offering Hackathon opportunities to students, developing the key skills needed to succeed at Hackathons, and working on mini-projects to refine such skills through real-life applications. Our mission is to make coding and software development more accessible to everyone at Saints."
+    ],
+    [
+      "Science Fair, Research, and Innovation Club",
+      "Wilson Li, Warren Chen",
+      "Ms. Murray-Hoenig",
+      "warren.chen27@stgeorges.bc.ca",
+      "Thursday Connection Block",
+      "Second floor brown",
+      "8, 9, 10, 11, 12",
+      "The Innovation, Research, and Science Fair Club at St. George’s School aims to fully prepare students with the skills and knowledge necessary to excel in science fairs, guiding them from identifying innovative research problems to confidently presenting their projects. Beyond helping students develop their scientific and presentation abilities, we hope to inspire them to join the Science Fair co-curricular program, continue refining their work, and participate actively in the school fair. Our club focuses on teaching the mindset needed to identify relevant and innovative scientific problems, while also guiding students in writing effective project reports and designing project boards that visually engage and communicate their ideas clearly. We will provide valuable tips for improving public speaking and presentation skills, with an emphasis on confidently articulating scientific findings. To ensure hands-on practice, we will host mock science fair sessions, giving students the opportunity to present their projects to different audiences and gain experience. In addition, we will provide resources and workshops on the rules, guidelines, and best practices for science fairs, focusing on the mindset required for success—time management, handling feedback, and building resilience. The club will also invite past science fair participants to share their experiences and tips for achieving success."
+    ],
+    [
+      "Spotlight: STEM Publication",
+      "Christopher Li, Alvin Sheng, Sion Shin",
+      "Ms. Murray",
+      "alvin.sheng27@stgeorges.bc.ca",
+      "Thursday Connection Block",
+      "Brown 2nd floor. Supervising teacher is in the process of bookings.",
+      "8, 9, 10, 11, 12",
+      "The Spotlight: STEM Publication is an online exhibition of STEM student work including innovations, research essays, or creative media. We spotlight works by both various individuals and clubs, which are all accessible on our online platform: stemspotlight.ca Join our club for extra support with documenting your STEM results and discussing them with like-minded peers!"
+    ],
+    [
+      "Stem Competition Club",
+      "Ryan Zhu, Aston Wan",
+      "Ms. Murray-Hoenig",
+      "ryan.zhu28@stgeorges.bc.ca",
+      "Tuesday Start of Lunch, Friday Start of Lunch",
+      "B211, and I have emailed Ms. Murray",
+      "8, 9, 10, 11, 12",
+      "STEM Competition Club aims to target general competition preparation, specifically in math, physics, coding, and AI competitions. General lectures on topics or problem sets will be provided every Monday; solutions will be covered on Friday the same week. Any student participating will be able to either hone their competitive STEM skills or develop interest in other areas of science.",
+      "Will focus on math, physics, coding, and AI competitions. Both heads have had experience in at least some of these (I do math and physics, Aston does all four)"
+    ],
+    [
+      "The Failure Files",
+      "Ethan Xia",
+      "Antonia San Martin",
+      "ethan.xia28@stgeorges.bc.ca",
+      "Thursday Connection Block",
+      "T307",
+      "8, 9, 10, 11, 12",
+      "The Failure Files is a weekly student-led club where members study notable failures across STEM, business, and policy. Through an interdisciplinary lens, members analyze why smart leaders and technologies fail, extract lessons for better decision-making, and consider failure’s social consequences. The club maintains shared case files and insights, and it develops critical thinking, public speaking, and resilience by treating failure as something to study rather than fear."
+    ],
+    [
+      "COMMUNITY, HEALTH & SOCIAL OUTREACH"
+    ],
+    [
+      "Accessible Trails Club",
+      "William Park",
+      "Ms. Shrestha",
+      "william.park28@stgeorges.bc.ca",
+      "Thursday Connection Block",
+      "No",
+      "8, 9, 10, 11, 12",
+      "The Accessible Trails Club is a student-led group working to make parks and trails in Greater Vancouver easier to find and navigate for people with disabilities. Our objectives are to research accessibility barriers in outdoor spaces, to gather first-hand information about local parks and trails (surface type, slope, width, signage, wayfinding, rest areas, and entrances), and to share our findings with the school community and the public. We also want to raise awareness at St. George's about accessibility and inclusion in outdoor recreation, and give students a way to contribute to a real community issue."
+    ],
+    [
+      "Ecology Community Outreach Club",
+      "Rohin Dhiman, Oscar Everett",
+      "Lisa Denholm",
+      "oscar.everett27@stgeorges.bc.ca",
+      "Monday Connection Block",
+      "Rm 218",
+      "8, 9, 10, 11, 12",
+      "Creating opportunities for community outreach and engagement in support of sustainability and our environment, Eco Community Outreach Club gathers action-minded students to create impact in our community."
+    ],
+    [
+      "Global affairs society (formerly Current affairs club)",
+      "George Callaghan",
+      "Len Gurr",
+      "george.callaghan27@stgeorges.bc.ca",
+      "Monday Connection Block",
+      "No prefrence",
+      "8, 9, 10, 11, 12",
+      "The Global Affairs Society, formerly the Current Affairs Club, is refocusing to have a stronger impact in our community and to get students more actively engaged in politics. The society will meet twice monthly to prepare for relevant events we attend together and then reflect, beginning with upcoming public seminars at UBC. These events will take place on the weekends between the two monthly club meetings",
+      "a lot of the club will happen out of school hours"
+    ],
+    [
+      "Humans of Saints",
+      "Mattias Chiu, Timothy Liu, Teddy Liu",
+      "Ms. McLean and Ms. Shrestha",
+      "timothy.liu29@stgeorges.bc.ca",
+      "Tuesday Start of Lunch, Friday Start of Lunch",
+      "heads meeting room (tang first floor)",
+      "8, 9, 10, 11, 12",
+      "Aim: Humans of Saints is a student-led club that celebrates the people of St. George's through interviews and short form content (Instagram Reels). Objectives: Include voices from every grade so all students feel seen and represented; Publish one to two interviews each month featuring people around the school; Strengthen student-teacher relationships by showing the people behind the scenes; Document school life through grade events, socials, and special occasions; We build skills such as interview planning, filming, and video editing that students often don't get to experience around the school.",
+      "0"
+    ],
+    [
+      "Music Outreach Society (MOS)",
+      "Ayan Modi",
+      "Mr. Murray",
+      "ayan.modi28@stgeorges.bc.ca",
+      "Monday Connection Block",
+      "It will M2. The space is available all day, so we should be ok.",
+      "8, 9, 10, 11, 12",
+      "The idea behind MOS is for high school musicians all around Vancouver to perform in senior. We will collaborate with musicians from other high schools around Vancouver.",
+      "Music Outreach Society (MOS) is a club that prepares to perform in senior homes. This club collaborates with other high schools around Vancouver to share our love of music with our elders. We will try to meet weekly to prepare small ensemble or solo repetoir."
+    ],
+    [
+      "Physical Development Club",
+      "Daniel Ding",
+      "Mr. Costello",
+      "daniel.ding28@stgeorges.bc.ca",
+      "Monday Connection Block, Monday Start of Lunch",
+      "B306 or B206",
+      "8, 9, 10, 11",
+      "The aim of the Physical Development Club is to create an open space for students seeking to improve their physical health and capabilities. Our clubs goal is to offer structured information to members which gives them the knowledge required to make educational decisions in their daily lives to maximise their performance in sports or improve their physical health. In Physical Development Club, we hope to be able to help anyone who has their own physical goals and is aiming on self-improvement.",
+      "Meetings will keep the room clean and tidy. We will ensure to leave the room in a better condition than it was in before we entered it."
+    ],
+    [
+      "Public Health and Policies",
+      "Zachary Lam, Tarik Lammam",
+      "Ms. Nykilchyk",
+      "zac.lam28@stgeorges.bc.ca",
+      "Thursday Connection Block",
+      "B206",
+      "8, 9, 10, 11, 12",
+      "The Public Health and Policies Club aims to create an engaging, inclusive space where St. George's students can learn about and discuss vital health issues affecting our lives and communities. Our objectives are to build health awareness through group discussions, use fun tools like Kahoots and Quizlets to test knowledge, and empower members to share creative project ideas that drive positive change. Ultimately, the club focuses on building teamwork, leadership, and critical thinking while making learning interactive."
+    ],
+    [
+      "Saints Sprouts",
+      "George Huang",
+      "Ms. Holmen",
+      "george.huang28@stgeorges.bc.ca",
+      "Tuesday Start of Lunch",
+      "The space that we will be utilizing is the garden at the farside of Garcia field.",
+      "8, 9, 10, 11, 12",
+      "The aim of the club is to create and maintain a productive school garden that connects students with nature, and promotes environmental sustainability. Throughout the year, students would learn gardening skills such as planting, harvesting, and soil care. They will also gain the oppurtunity to plant a variety of plants and crops that they can bring home."
+    ],
+    [
+      "Volunteering & Service Club",
+      "Juno Kim and Hanson Yuan",
+      "Ms. Holmen (tentative)",
+      "juno.kim27@stgeorges.bc.ca",
+      "Monday Connection Block",
+      "We have no preference.",
+      "8, 9, 10, 11, 12",
+      "The Volunteering & Service Club is an asset that connects St. George’s students with volunteering opportunities in the community. Finding various events, sharing them with members, and encouraging students (and teachers) to get involved allows the school community to volunteer together, representing the school as one united association to build strong(er) ties with local organizations. Through these experiences, students practice and build key values like empathy by understanding others’ needs and responsibility by committing to their roles. We hope to inspire others to join to make volunteering an important yet rewarding part of school life.",
+      "Sometimes, our club eats snacks and we (as club leaders) will need to get permission from someone to do this in our classroom."
+    ],
+    [
+      "CULTURE & LANGUAGE"
+    ],
+    [
+      "Beyond the crest",
+      "Jiasen Zheng, Henry Chuang",
+      "Mrs. Wessler",
+      "jiasen.zheng28@stgeorges.bc.ca",
+      "Thursday Connection Block",
+      "B215",
+      "8, 9, 10, 11, 12",
+      "Beyond the Crest is a student-led publication dedicated to giving St. George’s students opportunities to explore journalism, writing, photography, videography, design, and multimedia storytelling. Our aim is to document and share the stories, ideas, achievements, and experiences that shape our school community from a student perspective. Throughout the year, members will collaborate to produce interviews, feature stories, sports journalism, opinion pieces, academic writing, photojournalism, and multimedia content. BTC also aims to help students develop practical skills in interviewing, research, editing, photography, graphic design, and publication. Ultimately, we hope to create a platform where students can pursue their individual interests while contributing to a publication that represents the diversity of experiences and perspectives within St. George’s."
+    ],
+    [
+      "Christian Fellowship Club",
+      "Jeffrey Yang, Spencer Ho, Aaron Castro",
+      "Ms. S. Chan",
+      "jeffrey.yang29@stgeorges.bc.ca",
+      "Monday Connection Block",
+      "B312",
+      "8, 9, 10, 11, 12",
+      "The Christian Fellowship Club provides students at St. George’s School with a welcoming environment to deepen their faith, explore Scripture, learn more about Jesus Christ, and build meaningful relationships with fellow believers. Whether you are a Christian looking to grow in your faith or simply curious to learn more about Christianity, the club aims to create a community where everyone feels welcome. Our goal is to walk alongside one another in our faith journeys, grow in our understanding of what it means to follow Christ, and remind each other that no one has to navigate their faith alone.",
+      "We will be using Christian Religious texts during our sessions. (Mr. Gurr has approved)"
+    ],
+    [
+      "Classics Club",
+      "Marcus Palffy, Torin Simmons, Albert Que",
+      "Mr. Backhouse",
+      "marcus.palffy27@stgeorges.bc.ca",
+      "Thursday Connection Block",
+      "T302",
+      "8, 9, 10, 11, 12",
+      "We're relaunching Latin Club as the Classics Club, opening it up to the whole school instead of just students taking Latin. The goal is to give people a way into Greek and Roman mythology, history, and culture with zero background needed — no Latin, no prior classics knowledge. We'll run it through interactive meetings, guest talks from university professors, and activities built around mythology and ancient culture, so it's something people join because it's fun, not because they're already in the language class.",
+      "An incredible experience"
+    ],
+    [
+      "Ethical Escapades",
+      "Pierce Simmons and Henry Lazare and Jackson Thal",
+      "Ms. Nider",
+      "pierce.simmons28@stgeorges.bc.ca",
+      "Monday End of Lunch",
+      "Preferably on B4 because our sponsor teacher has requested such.",
+      "8, 9, 10, 11, 12",
+      "The aim of the club is to engage students in critical thinking when assessing ethical dilemmas, often related to Jewish culture. Tied to this will be lessons on Jewish culture given by a representative from the Shara Tzedeck Synagogue.",
+      "We will have a guest speaker come for each meeting. His name is Noem Fogel and he will give a presentation."
+    ],
+    [
+      "Linguistics Club",
+      "Allen Ding, Daniel Qian, Ethan Wang",
+      "Mr. Backhouse",
+      "allen.ding28@stgeorges.bc.ca",
+      "Monday Start of Lunch, Thursday Connection Block",
+      "In the past, we have usually met in T316, so meeting in the same place would be best. However, it's not a problem if we have to use a different room.",
+      "8, 9, 10, 11, 12",
+      "Linguistics Club provides a space for members to learn about ideas and topics in linguistics, a field not commonly encountered in high school. Although students engage with grammar concepts through language classes, linguistics promotes a deeper understanding and appreciation of language, something that we so often use, but rarely actually understand. Connections will be drawn to other fields of study, such as psychology, sociology, history, cognitive science, mathematics, computer science, etc., highlighting the interdisciplinary nature of this subject. Members will also be exposed to linguistics problems that demand critical thinking and problem-solving, participating in training sessions for the North American Computational Linguistics Open Competition if desired.",
+      "Members choose which session they would like to attend."
+    ],
+    [
+      "SGS Philosophy Club",
+      "Tim Chen, Osborn Song",
+      "Ms. Nider",
+      "tim.chen27@stgeorges.bc.ca",
+      "Monday Connection Block",
+      "B4, furthest down to the left with the windows, I've asked supervising teacher",
+      "8, 9, 10, 11, 12",
+      "Our goal is to provide a forum in which students can ask philosophical questions, discuss philosophical concepts, and practice multivalent critical thinking about those concepts. Students will be exposed to various topics in philosophy through the use of real-life examples, short arguments, debates, thought experiments, and readings. We strive to foster critical thinking, productive disagreement, curiosity, and the skill to construct and deconstruct an argument using reason.",
+      "Mostly spent discussing philosophies"
+    ],
+    [
+      "War History and Analyzation Club",
+      "Marvin Lang, Cole Bukovinsky, Gavin Ma",
+      "Mr. Bilykh",
+      "cole.bukovinsky30@stgeorges.bc.ca",
+      "Monday Connection Block, Thursday Connection Block",
+      "Robotics Space",
+      "8, 9, 10, 11, 12",
+      "This club will be focused on educating students about different wars and how they impacted the course of history. We will also talk in detail and analyze numerous major battles and how decisions made by generals can turn the tide of war and decide who comes out on top. We also build model kits of all sorts, but the main focus of the kits will be centered around the events in history that we discuss."
+    ],
+    [
+      "Writing Club",
+      "Stephen Gu, Owen Liang, Co-Leader: Matthew Fu",
+      "Ms. Woodruff",
+      "stephen.gu30@stgeorges.bc.ca",
+      "Thursday Connection Block",
+      "B315",
+      "8, 9, 10, 11",
+      "Writing extends far beyond what is seen in school. In Writing Club, we aim to help students become more persuasive and effective writers, whether they are writing scientific papers or stories—or even text messages. We will build an understanding of what makes writing effective and convincing by analyzing other works. We will also explore many elements of style such as diction, syntax, structure, and more. Furthermore, we hope we can assist you if you need any help or support in writing contests."
+    ],
+    [
+      "SPORTS & RECREATION"
+    ],
+    [
+      "Barber Club",
+      "Francesco Coltellaro, Trevor Chong",
+      "Brian Lee",
+      "francesco.coltellaro27@stgeorges.bc.ca",
+      "Thursday Connection Block",
+      "Yes it has been checked",
+      "8, 9, 10, 11, 12",
+      "The Barber Club aims to provide students at St. George’s School with a creative and hands-on environment to learn the fundamentals of barbering, grooming, and personal style. The club will develop practical skills such as haircutting techniques, styling, hygiene, professionalism, and communication while encouraging creativity, confidence, and attention to detail. Through collaborative practice and school-appropriate activities, members will build valuable skills, foster teamwork, and develop a greater appreciation for the art and craft of barbering."
+    ],
+    [
+      "Card Games Club",
+      "Ollie O'Young, Yuxin Zhu",
+      "Ms. Flood",
+      "ollie.oyoung29@stgeorges.bc.ca",
+      "Thursday Connection Block",
+      "T206",
+      "8, 9, 10, 11, 12",
+      "To make a welcoming and inclusive environment at St. George's School where students across grades can connect, develop strategic thinking skills, and build cross grade community through the medium of tabletop and card games."
+    ],
+    [
+      "Chess Club",
+      "Princeton Chau, Noble Wen",
+      "Dr. Amarshi or Ms. Kpac",
+      "princeton.chau28@stgeorges.bc.ca",
+      "Thursday Connection Block",
+      "Preferably 2nd floor of brown, but not 4th floor.",
+      "8, 9, 10, 11, 12",
+      "My aim is to create an environment where students across different grades can connect, compete, and develop their own leadership skills. My aim is also to create and improve relationships with other schools via chess and chess tournaments.",
+      "requires chess board and set"
+    ],
+    [
+      "Chess Club",
+      "Ryan Yu, Henry Fan",
+      "Ember Konopaki",
+      "ryan.yu28@stgeorges.bc.ca",
+      "Thursday Connection Block, Friday Start of Lunch",
+      "Tang learning place around there",
+      "8, 9, 10, 11, 12",
+      "The SGS Chess Club aims to create a welcoming community where students of all skill levels can enjoy chess, improve their abilities, and participate in friendly competition. Through our regular weekly meetings, members can play against one another, discuss strategies, and learn from more experienced players. Beginners will have opportunities to learn the rules and basic tactics, while experienced players can challenge themselves through competitive games and analysis. Our objectives are to make chess more accessible at St. George’s, connect students across different grades, and establish a consistent opportunity for both recreational and competitive play. We also hope to organize more internal tournaments and develop a team to represent the school in matches against other schools. We already have an interschool tournament planned in November, and we are looking to expand that in the future."
+    ],
+    [
+      "D&D Club",
+      "Cooper Metcalf, Eoin Nixon",
+      "Ms. Lather",
+      "cooper.metcalf28@stgeorges.bc.ca",
+      "Wednesday After School",
+      "B204",
+      "8, 9, 10, 11, 12",
+      "To inspire the values of imagination and teamwork into the members of the club."
+    ],
+    [
+      "Fantasy Basketball",
+      "Andy Chen",
+      "Mr. Povalyaev",
+      "andy.chen28@stgeorges.bc.ca",
+      "Tuesday Start of Lunch",
+      "We did B212 last year, we might change this year because Mr. Vidic always does his restest there. But someone around B2. I am going to talk to Mr. P.",
+      "8, 9, 10, 11",
+      "The Fantasy Basketball Club brings students together through a shared interest in basketball in a fun and welcoming environment. Members can manage fantasy teams, discuss NBA players and games, and develop skills such as decision making, communication, and sports analysis."
+    ],
+    [
+      "Football Enthusiasts Club",
+      "Yousef Soliman, Joshua Wong",
+      "Amanda Kennedy",
+      "joshua.wong27@stgeorges.bc.ca",
+      "Thursday Connection Block",
+      "We don't have a preferred room but would be happy to use B207 again like last year.",
+      "8, 9, 10, 11, 12",
+      "Create a welcoming space for all students interested in soccer, regardless of skill level. Build community through shared passion for soccer. Encourage cross-grade connections. Discuss and analyze soccer news."
+    ],
+    [
+      "Go/Weiqi Club (SPRING)",
+      "Lucas Xing, Roy Li",
+      "Ms. Pan (still tentative, may begin club later in term 2 or 3)",
+      "lucas.xing30@stgeorges.bc.ca",
+      "Monday Connection Block",
+      "TBD",
+      "8, 9, 10, 11, 12",
+      "This club is for both experienced players and anyone who wants to learn more about go. Each meeting, we will be able to learn the rules, techniques/strategies, as well as play actual games to improve throughout the year.",
+      "- will bring materials for the actual game (kind of like chess boards & pieces)"
+    ],
+    [
+      "Hockey shot improvement club",
+      "Alan Qiu",
+      "Mr. Ruttenburg",
+      "alan.qiu29@stgeorges.bc.ca",
+      "Monday Connection Block, Thursday Connection Block",
+      "Garcia field on the fence",
+      "8, 9, 10, 11",
+      "The Hockey Shooting Club aims to help players of all skill levels improve their shot power, accuracy, and release speed through targeted weekly practice drills. Members will refine fundamental techniques—including wrist shots, snap shots, and slap shots—in a supportive, team-focused environment. Our goal is to build on-ice confidence, promote sportsmanship, and help every athlete elevate their overall game.",
+      "bring hockey stick"
+    ],
+    [
+      "Motorsports Club",
+      "Jacob Tsiandoulas",
+      "Marc Crompton",
+      "jacob.tsiandoulas27@stgeorges.bc.ca",
+      "Thursday Connection Block",
+      "B201. I have done this club in 3 rooms, over multiple years, B201 is best. Please. Thank you.",
+      "8, 9, 10, 11, 12",
+      "Cars and racing are among the most common hobbies in the world, I take it very seriously. As leader of the Club, I work for upwards of 2 hours a week researching and making a presentation to teach and expand my people horizons. I do this out of sheer passion for my hobby.",
+      "Constant high attendance, consistently the same 6 - 12 people."
+    ],
+    [
+      "Rowing club",
+      "James Wasson",
+      "Will crothers",
+      "james.wasson27@stgeorges.bc.ca",
+      "Friday End of Lunch",
+      "b207",
+      "11, 12",
+      "Improve current rowers through film review and inspire and teach new rowers."
+    ],
+    [
+      "Rubik's Cube Club",
+      "Shayan Choudhury",
+      "Mr. Moens",
+      "shayan.choudhury28@stgeorges.bc.ca",
+      "Thursday Connection Block",
+      "T201",
+      "8, 9, 10, 11, 12",
+      "The aim of the club is to provide students with an opportunity to learn, practice and develop their Rubik’s Cube solving skills in a supportive environment. Objectives: Teach students how to solve Rubik’s Cubes, from beginner methods to more advanced techniques; Help members improve their solving speed, efficiency and problem-solving skills; Provide opportunities for students to practice with others and learn from more experienced cubers; Introduce students interested in competitive cubing to competition techniques and preparation; Encourage an interest in problem-solving, spatial reasoning and logical thinking through cubing."
+    ],
+    [
+      "Saints Fencing Collective",
+      "Matthew Wang, Kingston Wang",
+      "Igor Bilykh",
+      "matthew.wang29@stgeorges.bc.ca",
+      "Tuesday End of Lunch",
+      "Lower Great Hall (OG)",
+      "8, 9, 10, 11, 12",
+      "The Saints Fencing Collective is a student-run interest club at St. George's School dedicated to introducing fencing to the broader student body. We aim to build a lasting fencing community at Saints. Co-founded by Matthew Wang and Kingston Wang, the club meets weekly on Tuesdays at the start of lunch. Fencing is one of the least accessible sports for students to try on their own. Equipment is expensive, instruction is scarce outside dedicated clubs, and most students never get a low-stakes opportunity to see whether they enjoy it. The Saints Fencing Collective exists to close that gap within the school.",
+      "N/A"
+    ],
+    [
+      "Sports Analytics Club",
+      "Chris Pearson, Jahan Nijjar",
+      "Ms. Nider",
+      "chris.pearson29@stgeorges.bc.ca",
+      "Thursday Connection Block, Thursday Start of Lunch",
+      "No, Just want a single room open.",
+      "8, 9, 10, 11, 12",
+      "A deeper understanding towards every single sport aswell as understanding the underlying analytics and what they mean."
+    ],
+    [
+      "Sports Analytics Club (SPRING)",
+      "Matthew Fu",
+      "Mr. Gurr",
+      "matthew.fu30@stgeorges.bc.ca",
+      "Friday End of Lunch",
+      "No",
+      "8, 9, 10, 11",
+      "The Sports Analytics Club brings together mathletes and athletes at St. George's School. Members use math, coding, and data to analyze school team games and turn the results into insights for coaches and players, while building practical skills in statistics and programming."
+    ],
+    [
+      "Sports science & training club",
+      "Minsoo Lee, Tony Zhang",
+      "Paul Proznic",
+      "minsoo.lee29@stgeorges.bc.ca",
+      "Monday Connection Block",
+      "Fitness Center",
+      "10",
+      "The club will be open to students with different levels of athletic experience and will encourage participation from both competitive athletes and students who are simply interested in exercise, health, and sports science"
+    ],
+    [
+      "Volleyball Club",
+      "Markus Duhme, Matthew Fu",
+      "Christian Duhme",
+      "markus.duhme28@stgeorges.bc.ca",
+      "Monday Connection Block, Monday Start of Lunch",
+      "One of the gyms",
+      "8, 9, 10, 11, 12",
+      "To allow Volleyball players of all skill levels a place to practice and have fun."
+    ],
+    [
+      "Weightlifting & Bodybuilding Club",
+      "Josh Tsai, Jerry Xu",
+      "Connor Palmer",
+      "josh.tsai27@stgeorges.bc.ca",
+      "Thursday Connection Block",
+      "Fitness Center, yes we have checked with Connor already and it is the same place as last year.",
+      "8, 9, 10, 11, 12",
+      "The weightlifting and bodybuilding club aims to make the gym a more welcoming place through running group lifting sessions, teaching members about nutrition, lifting technique and other aspects of lifting, and create a friendly community of people who want to get into better shape and learn more about factors outside lifting."
+    ],
+    [
+      "BUSINESS & FINANCE"
+    ],
+    [
+      "Saints Financial Analyst Club",
+      "Jun Shimmura, Brandon Tse",
+      "Ms. Nykilchyk",
+      "jun.shimmura28@stgeorges.bc.ca",
+      "Tuesday Start of Lunch",
+      "Last year was B205",
+      "8, 9, 10, 11",
+      "The Saints Financial Analysts Club (SFAC) exists to give students hands-on experience with investing and financial analysis. Our core objective is to run a simulated investment fund where members research companies, build investment theses, and make decisions with real accountability, using virtual capital so the stakes are educational rather than financial."
+    ],
+    [
+      "St. George’s business education club",
+      "Finn Borritt, Asher Rentz",
+      "Mr. P",
+      "finn.borritt27@stgeorges.bc.ca",
+      "Wednesday Start of Lunch",
+      "We do not have a preference for a room.",
+      "10, 11, 12",
+      "The Business Education Club will help students learn more about different areas of business and the careers within them. We will bring in speakers, including St. George’s alumni, to talk about their jobs, the area of business they work in, and how they got there. The goal is to give students a better understanding of different business careers and the paths people take to get there.",
+      "We will look to bring in guest speakers throughout the year"
+    ]
+  ],
+  "cellMetadata": [
+    {
+      "row": 7,
+      "column": 3,
+      "note": "Responder updated this value."
+    },
+    {
+      "row": 7,
+      "column": 5,
+      "note": "Responder updated this value."
+    },
+    {
+      "row": 11,
+      "column": 2,
+      "note": "Responder updated this value."
+    },
+    {
+      "row": 15,
+      "column": 2,
+      "note": "Responder updated this value."
+    },
+    {
+      "row": 33,
+      "column": 3,
+      "note": "Responder updated this value."
+    }
+  ]
+}

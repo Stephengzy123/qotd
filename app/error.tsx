@@ -19,13 +19,13 @@ export default function OutagePage() {
           Announcements
         </p>
         <h1 id="outage-title" style={{ margin: "0 0 20px", fontSize: "clamp(28px, 6vw, 40px)", lineHeight: 1.15, color: "#f4f4f5" }}>
-          The site is down right now.
+          This page couldn’t load.
         </h1>
         <p style={{ margin: "0 0 16px", fontSize: 17, lineHeight: 1.7 }}>
-          DM <code style={{ fontFamily: "monospace", color: "#ffffff" }}>_q88_</code> on Discord to report this or get additional information.
+          If trying again doesn’t help, DM <code style={{ fontFamily: "monospace", color: "#ffffff" }}>_q88_</code> on Discord and include what you were doing when this happened.
         </p>
         <p style={{ margin: "0 0 28px", fontSize: 17, lineHeight: 1.7 }}>
-          Join the Discord server <a href="https://discord.gg/4vFxtnHGaG" style={{ color: "#b9c7ff", textDecoration: "underline" }}>here</a> for manual announcements until the site is back up.
+          Join the Discord server <a href="https://discord.gg/4vFxtnHGaG" style={{ color: "#b9c7ff", textDecoration: "underline" }}>here</a> to read or share announcements while you wait.
         </p>
         <button
           type="button"

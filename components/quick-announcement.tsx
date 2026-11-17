@@ -29,7 +29,7 @@ export function QuickAnnouncement({ avatarUrl, compact = false, onSent, destinat
   const preview = quickMessage(message);
   return <section aria-label="Quick announcement" className={compact ? "quick-announcement live-compose" : "panel quick-announcement"}>{!compact && <h2>Quick announcement</h2>}
     <form action={action} onSubmit={event => {
-      if (!window.confirm(destination === "live" ? "Publish now to /live and notify subscribers?" : "Send now to Discord and /live without pings?")) event.preventDefault();
+      if (!window.confirm(destination === "live" ? "Post this message to the live feed now and notify subscribers?" : "Post this message to Discord and the live feed now? No one will be tagged.")) event.preventDefault();
     }}>
       <fieldset disabled={pending}>
         <input type="hidden" name="requestId" value={requestId} />
@@ -46,7 +46,7 @@ export function QuickAnnouncement({ avatarUrl, compact = false, onSent, destinat
         <details open={compact ? undefined : true}><summary>Preview</summary><div className="discord-preview"><div className="quick-identity">{avatarUrl && <img src={avatarUrl} alt="" width={32} height={32} />}<strong>{nickname.trim() || "Nickname"}</strong></div><DiscordMarkdown value={preview} /></div></details>
         <small>{preview.length} / 2,000 characters · No pings, dates, or announcement template.</small>
         <button type="submit" className="primary" disabled={!requestId || !nickname.trim() || !preview || preview.length > 2000}>{pending ? "Sending…" : "Send now"}</button>
-        {result.error && <button type="button" className="secondary" onClick={() => { if (window.confirm("Have you checked Recent sends and Discord? Start a new send attempt?")) setRequestId(crypto.randomUUID()); }}>Start new attempt</button>}
+        {result.error && <button type="button" className="secondary" onClick={() => { if (window.confirm("Try sending this message again? Check Recent sends and Discord first to avoid posting it twice.")) setRequestId(crypto.randomUUID()); }}>Start new attempt</button>}
       </fieldset>
       {result.error && <p role="alert">{result.error}</p>}{result.success && <p role="status">{result.success}</p>}
     </form>

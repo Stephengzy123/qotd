@@ -1,0 +1,42 @@
+const assert = require('node:assert/strict');
+const { chromium } = require('./playwright-system.cjs');
+(async () => {
+ const browser = await chromium.launch({ headless: true });
+ try {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const errors=[];
+  page.on('pageerror', e=>errors.push(e.message));
+  const base='https://announcement-bot.vercel.app';
+  const response=await page.request.get(base+'/api/school-context?from=2026-11-16&to=2026-11-20&resource=all');
+  assert.equal(response.status(),200);
+  const data=await response.json();
+  assert.equal(data.version,1);
+  await page.goto(new URL(data.menus[0].url,base).href);
+  await page.getByRole('dialog').waitFor();
+  assert.equal(await page.locator('#calendar-detail-title').textContent(),'Senior School Lunch');
+  assert.ok((await page.locator('.lunch-detail-list').innerText()).includes(data.menus[0].items[0].dish));
+  console.log('PASS production menu deep link',flush=true);
+  const event=data.events[0];
+  await page.goto(new URL(event.url,base).href);
+  await page.getByRole('dialog').waitFor();
+  assert.equal(await page.locator('#calendar-detail-title').textContent(),event.title);
+  console.log('PASS production event deep link');
+  await page.goto(new URL(data.days[0].url,base).href);
+  await page.locator('[data-calendar-view="day"]').waitFor();
+  console.log('PASS production rotation/day link');
+  const recent=await (await page.request.get(base+'/api/live')).json();
+  const before=recent.messages[0].cursor;
+  const older=await (await page.request.get(base+'/api/live?before='+encodeURIComponent(before))).json();
+  const target=older.messages[0] || recent.messages[0];
+  const isOlder=!recent.messages.some(m=>m.id===target.id);
+  await page.goto(base+'/live?announcement='+target.id+'#live-message-'+target.id);
+  const article=page.locator('#live-message-'+target.id);
+  await article.waitFor();
+  await page.waitForFunction(id=>document.activeElement?.id==='live-message-'+id,target.id);
+  const box=await article.boundingBox();
+  assert.ok(box && box.y<900 && box.y+box.height>0);
+  console.log('PASS production announcement link: exact post loaded, focused and in view; older than first page =',isOlder);
+  assert.deepEqual(errors,[]);
+  console.log(JSON.stringify({production:'verified',menus:data.menus.length,events:data.events.length,schoolDays:data.days.length,browserErrors:errors.length}));
+ } finally { await browser.close(); }
+})().catch(e=>{console.error(e);process.exitCode=1;});

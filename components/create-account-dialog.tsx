@@ -41,7 +41,7 @@ export function CreateAccountDialog({ clubs }: { clubs: ClubOption[] }) {
   }
 
   function close() {
-    if (username.trim() && !window.confirm("Discard this account?")) return;
+    if (username.trim() && !window.confirm("Close without creating the account? The details you entered will be lost.")) return;
     dialog.current?.close();
   }
 

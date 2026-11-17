@@ -3,7 +3,7 @@ import { sendDueAnnouncements } from "@/lib/scheduled-delivery";
 import { logEvent } from "@/lib/log";
 import { syncLunchMenus } from "@/lib/lunch-menu";
 import { invalidateSharedCache, readScheduleHint, writeScheduleHint } from "@/lib/shared-cache";
-import { rememberNextDelivery } from "@/lib/delivery-clock";
+import { rememberNextDelivery, scheduleHintCanSkip } from "@/lib/delivery-clock";
 
 export const runtime = "nodejs";
 
@@ -15,8 +15,10 @@ export async function GET(request: NextRequest) {
   }
   const now = new Date();
   const hint = await readScheduleHint();
-  if (hint.nextCheckAt && hint.nextCheckAt > now.getTime()) {
-    return NextResponse.json({ success: true, skipped: true, reason: "Nothing scheduled yet", nextCheckAt: new Date(hint.nextCheckAt).toISOString() }, { headers: { "Cache-Control": "no-store" } });
+  const skip = scheduleHintCanSkip(hint, now);
+  console.info("[cron] cache decision", JSON.stringify({ cacheAvailable: Boolean(hint.revision), deliveryTimeZone: "America/Los_Angeles", nextCheckAt: hint.nextCheckAt, checkedAt: hint.checkedAt, skipped: skip }));
+  if (skip) {
+    return NextResponse.json({ success: true, skipped: true, reason: "Nothing scheduled yet", nextCheckAt: new Date(hint.nextCheckAt!).toISOString() }, { headers: { "Cache-Control": "no-store" } });
   }
   try {
     const result = await sendDueAnnouncements(now, "cron");

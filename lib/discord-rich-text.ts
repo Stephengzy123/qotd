@@ -1,7 +1,7 @@
 // Converts between Discord Markdown and the HTML used by the rich text editor.
 // The Markdown string stays the source of truth; HTML exists only while editing.
 
-const ESCAPABLE = /[\\*_~`|]/g;
+const ESCAPABLE = /[\\*_~`|\[\]]/g;
 
 function escapeHtml(text: string) {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -10,7 +10,7 @@ function escapeHtml(text: string) {
 function safeHref(value: string) {
   try {
     const url = new URL(value);
-    return url.protocol === "https:" || url.protocol === "http:" ? url.href : null;
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href.replace(/\(/g, "%28").replace(/\)/g, "%29") : null;
   } catch {
     return null;
   }
@@ -56,8 +56,10 @@ export function markdownToHtml(markdown: string) {
   const normalized = markdown.replace(/\r\n?/g, "\n");
   const blocks = protect(normalized).split(/(```(?:[^\n`]*)\n?[\s\S]*?```)/g);
   const html: string[] = [];
-  let listTag: "ul" | "ol" | null = null;
-  const closeList = () => { if (listTag) { html.push(`</${listTag}>`); listTag = null; } };
+  const lists: { tag: "ul" | "ol"; indent: number; next: number }[] = [];
+  const closeList = () => {
+    while (lists.length) html.push(`</li></${lists.pop()!.tag}>`);
+  };
   blocks.forEach((block, blockIndex) => {
     if (block.startsWith("```") && block.endsWith("```")) {
       closeList();
@@ -75,13 +77,28 @@ export function markdownToHtml(markdown: string) {
       const heading = line.match(/^(#{1,3})\s+(.+)$/);
       const subtext = line.match(/^-#\s+(.+)$/);
       const quote = line.match(/^>\s?(.*)$/);
-      const bullet = line.match(/^\s*[-*]\s+(.+)$/);
-      const numbered = line.match(/^\s*\d+[.)]\s+(.+)$/);
-      const item = bullet || numbered;
-      if (item) {
+      const bullet = line.match(/^(\s*)[-*]\s+(.+)$/);
+      const numbered = line.match(/^(\s*)(\d+)[.)]\s+(.+)$/);
+      if (bullet || numbered) {
         const tag = bullet ? "ul" : "ol";
-        if (listTag !== tag) { closeList(); listTag = tag; html.push(`<${tag}>`); }
-        html.push(`<li>${inlineToHtml(item[1])}</li>`);
+        const indent = (bullet || numbered)![1].replace(/\t/g, "    ").length;
+        while (lists.length && lists[lists.length - 1].indent > indent) html.push(`</li></${lists.pop()!.tag}>`);
+        if (lists.length && lists[lists.length - 1].indent === indent) {
+          if (lists[lists.length - 1].tag === tag) html.push("</li>");
+          else html.push(`</li></${lists.pop()!.tag}>`);
+        }
+        if (!lists.length || lists[lists.length - 1].indent < indent) {
+          html.push(`<${tag}${numbered ? ` start="${Number(numbered[2])}"` : ""}>`);
+          lists.push({ tag, indent, next: numbered ? Number(numbered[2]) : 1 });
+        }
+        const list = lists[lists.length - 1];
+        const number = numbered ? Number(numbered[2]) : list.next;
+        html.push(`<li${numbered && number !== list.next ? ` value="${number}"` : ""}>${inlineToHtml(bullet ? bullet[2] : numbered![3])}`);
+        list.next = number + 1;
+        continue;
+      }
+      if (lists.length && line.trim() && (line.match(/^\s*/)?.[0].length || 0) > lists[lists.length - 1].indent) {
+        html.push(`<br>${inlineToHtml(line.trimStart())}`);
         continue;
       }
       closeList();
@@ -154,17 +171,25 @@ function serializeBlock(node: Node, lines: string[]) {
   if (/^h[4-6]$/.test(tag)) { lines.push(`-# ${inlineText().trim()}`); return; }
   if (tag === "blockquote") { for (const line of inlineText().split("\n")) lines.push(`> ${line}`); return; }
   if (tag === "ul" || tag === "ol") {
-    let index = 0;
+    let index = tag === "ol" ? Number(element.getAttribute("start") || 1) - 1 : 0;
     for (const child of Array.from(element.children)) {
       if (child.tagName.toLowerCase() !== "li") continue;
-      index += 1;
+      const explicit = child.getAttribute("value");
+      index = tag === "ol" && explicit !== null && /^-?\d+$/.test(explicit) ? Number(explicit) : index + 1;
       const nested: string[] = [];
       const inlineParts: string[] = [];
       for (const grand of Array.from(child.childNodes)) {
         if (grand.nodeType === Node.ELEMENT_NODE && /^(ul|ol)$/i.test((grand as HTMLElement).tagName)) serializeBlock(grand, nested);
-        else inlineParts.push(serializeInline(grand));
+        else if (grand.nodeType === Node.ELEMENT_NODE && BLOCK_TAGS.test((grand as HTMLElement).tagName)) {
+          const blocks: string[] = [];
+          serializeBlock(grand, blocks);
+          if (inlineParts.length) inlineParts.push("\n");
+          inlineParts.push(blocks.join("\n"));
+        } else inlineParts.push(serializeInline(grand));
       }
-      lines.push(`${tag === "ul" ? "-" : `${index}.`} ${inlineParts.join("").trim()}`);
+      const [first, ...continuation] = inlineParts.join("").trim().split("\n");
+      lines.push(`${tag === "ul" ? "-" : `${index}.`} ${first}`);
+      for (const line of continuation) lines.push(`  ${line}`);
       for (const line of nested) lines.push(`  ${line}`);
     }
     return;
@@ -198,4 +223,12 @@ export function htmlToMarkdown(root: HTMLElement) {
   }
   if (pending) lines.push(escapeLineStart(pending));
   return lines.join("\n").replace(/ /g, " ").replace(/\n{3,}/g, "\n\n").replace(/\s+$/, "");
+}
+
+// Parse clipboard HTML in an inert document, convert supported formatting to
+// Markdown, and rebuild HTML ourselves before insertion. Never insert raw paste.
+export function clipboardHtmlToMarkdown(html: string) {
+  const parsed = new DOMParser().parseFromString(html, "text/html");
+  parsed.querySelectorAll("script, style, iframe, object, embed, svg, math, template, noscript, link, meta").forEach(node => node.remove());
+  return htmlToMarkdown(parsed.body);
 }

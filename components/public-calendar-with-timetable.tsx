@@ -8,7 +8,7 @@ import { personalizeSchedule } from "@/lib/timetable-personalization";
 import type { AdminCalendarEvent } from "@/lib/admin-calendar";
 import type { DailyPeriod } from "@/components/calendar-day-view";
 
-export function PublicCalendarWithTimetable({ events, today, rangeStart, rangeEnd, timetable }: { events: AdminCalendarEvent[]; today: string; rangeStart: string; rangeEnd: string; timetable: Record<string, DailyPeriod[]> }) {
+export function PublicCalendarWithTimetable({ events, today, rangeStart, rangeEnd, timetable, initialDate, initialEventId, initialView = "month" }: { events: AdminCalendarEvent[]; today: string; rangeStart: string; rangeEnd: string; timetable: Record<string, DailyPeriod[]>; initialDate?: string; initialEventId?: string; initialView?: "day" | "month" }) {
   const [classes, setClasses] = useState<Record<string, string> | null>(null);
   useEffect(() => {
     let active = true;
@@ -24,5 +24,5 @@ export function PublicCalendarWithTimetable({ events, today, rangeStart, rangeEn
     return () => { active = false; };
   }, []);
   const shown = classes ? Object.fromEntries(Object.entries(timetable).map(([date, periods]) => [date, personalizeSchedule(periods, classes)])) : timetable;
-  return <AdminCalendar events={events} today={today} rangeStart={rangeStart} rangeEnd={rangeEnd} timetable={shown} personalizedTimetable={Boolean(classes)} editTimetableHref="/live/timetable" initialView="month" />;
+  return <AdminCalendar events={events} today={today} rangeStart={rangeStart} rangeEnd={rangeEnd} timetable={shown} personalizedTimetable={Boolean(classes)} editTimetableHref="/live/timetable" initialView={initialView} initialDate={initialDate} initialEventId={initialEventId} />;
 }

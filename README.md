@@ -60,7 +60,7 @@ Public-content changes expire the shared copies after the database write. A vers
 
 There are no browser-triggered delivery checks. A visible Live tab polls for new messages every 15 seconds while in use, pauses after two minutes without interaction, and checks again when focused or used. Polls can hit CDN/Redis rather than Neon.
 
-Cron reads its next-check timestamp from Redis before contacting Neon. It wakes the database for the next approved exact send, the daily 6 PM delivery/fallback, or the daily 6 AM menu refresh, all using Pacific time with daylight saving changes. Changes to approvals or delivery settings expire that timestamp before saving and briefly prevent concurrent runs from caching the pre-edit schedule. When Redis is configured but unreachable, schedule changes must be retried rather than silently leaving an old wake time. Missing hints are rebuilt from Neon; database failures set a 15-minute retry delay. The cron schedule itself stays at 10-minute intervals. The initial hint and all snapshots need a working database to be created: **caching cannot recover an exhausted allowance or reconstruct unavailable data**. Existing warm copies can continue serving during a database outage. Monitor the Redis store's own command/bandwidth limits as well.
+Cron reads its next-check timestamp from Redis before contacting Neon. It wakes the database for the next approved exact send, the daily 6 PM delivery/fallback, or the daily 6 AM menu refresh, all using U.S. Pacific time (`America/Los_Angeles`) with daylight saving changes. This means 6 PM delivery is at 7 PM in Vancouver during winter now that B.C. stays on UTC−7. The wake-up clock and delivery checks must use the same timezone. Changes to approvals or delivery settings expire that timestamp before saving and briefly prevent concurrent runs from caching the pre-edit schedule. When Redis is configured but unreachable, schedule changes must be retried rather than silently leaving an old wake time. Each hint records when the scheduler last checked delivery. Hints from before the latest 6 AM or 6 PM Pacific window cannot skip that window. Missing or legacy hints are rebuilt from Neon; database failures set a 15-minute retry delay. Runtime logs record the cache decision and why a rotation post was skipped. The cron schedule itself stays at 10-minute intervals. The initial hint and all snapshots need a working database to be created: **caching cannot recover an exhausted allowance or reconstruct unavailable data**. Existing warm copies can continue serving during a database outage. Monitor the Redis store's own command/bandwidth limits as well.
 
 - An **Announcement date** is the date the message is for. It publishes the previous day during the 6 PM Pacific hour.
 - An **Event publish date** is the day its message publishes during the 6 PM Pacific hour. It does not need to match the date of the event.
@@ -85,10 +85,12 @@ Configure both encrypted webhooks and the Discord IDs from the admin page. The n
 
 An optional `webcal://` or HTTPS iCalendar feed can also be saved from the admin page. Its URL is encrypted with `WEBHOOK_ENCRYPTION_KEY`. For regular announcements, `{calendar}` expands to one `## Event title` line for every all-day calendar event on the Announcement date. It disappears when that date has no matching event and is ignored by Event mode.
 
-During the same 6 PM Pacific send window, if tomorrow has all-day calendar entries
-but no approved or sent day announcement, the scheduler publishes a **Block Rotation
+At 6 PM Pacific, if tomorrow has all-day calendar entries but no successful day
+announcement published that evening, the scheduler publishes a **Block Rotation
 for {date}** message to `/live` only, using the SGS emoji and one heading per entry.
-Pending/rejected submissions and event announcements do not suppress this fallback.
+Announcements sent on earlier days, unsent approvals, pending/rejected submissions,
+and event announcements do not suppress this fallback. Missed runs can recover later
+the same evening, before Pacific midnight.
 It notifies live subscribers, never calls the Discord webhook, and has no pings.
 A unique database date prevents duplicate fallback posts from overlapping cron
 checks, including after a fallback is hidden. No calendar entries means
@@ -158,3 +160,45 @@ Verify on an HTTPS preview with isolated data: enable notifications, close the
 tab, send an approved announcement, then click its notification. Also test blocked
 permission, disabling notifications, and a failed Discord send (no push).
 Local safety/worker checks: `node scripts/test-web-push.cjs`.
+
+## Read-only school information API
+
+`GET /api/school-context?from=2026-11-16&to=2026-11-20&resource=all`
+provides the same public school information as the live feed and calendar, as JSON.
+Resources are `all`, `lunch`, `schedule`, `events`, and `announcements`. Dates are
+Pacific `YYYY-MM-DD`, inclusive, with at most 31 days per request; omitted dates
+use today. `search` optionally filters the latest published announcements (up to
+100 characters). Announcements are the latest ten matching public messages, with
+`hasMoreMessages` indicating more exist; they are not filtered by the calendar
+range. `days` contains the actual ordered rotation letters and the configured
+period times. Missing/conflicting rotations produce no schedule rather than a
+guess. Approved event titles follow the existing public calendar policy; unsent
+announcement bodies remain excluded.
+
+The endpoint reuses the existing public Redis/cache readers and returns a 503
+on source failure. It does not send anything, expose credentials, accept private
+calendar tokens, or return hidden announcements, club posts, accounts, or personal
+classes. No extra API key is needed because it only exposes existing public data.
+Run `node scripts/test-school-context.cjs` and `npx tsc --noEmit` to check it.
+
+MySGS AI uses this endpoint when deployed. Its compatibility path can already read
+this app's existing public `/api/live` and calendar exports; bell times require
+the structured endpoint. Its server configuration is `ANNOUNCEMENT_BOT_URL`.
+
+### Direct links to school items
+
+- `/live/calendar?date=2026-11-16&kind=lunch` opens that day's lunch details.
+- `/live/calendar?date=2026-11-16&view=day` opens that day's rotation/schedule.
+- Calendar items provide **Link to this item**. App-owned event links use their
+  stable ID; imported items use their date and title rather than a positional ID.
+  `uid` also resolves the stable public ICS identifier used by MySGS AI.
+- `/live?announcement=DISPATCH_UUID#live-message-DISPATCH_UUID` fetches the exact
+  published announcement if it is older than the loaded feed, scrolls to it,
+  focuses it, and briefly highlights it. Message timestamps provide these links.
+  Hidden or removed messages remain unavailable through the existing public API.
+
+MySGS AI source cards and returned tool records now contain these specific links.
+Until these destination changes are deployed, the production bot still opens its
+existing general pages. No production deployment is required for the local changes.
+Checks: `node scripts/test-school-links.cjs`, `node scripts/test-school-context.cjs`,
+and `npx tsc --noEmit`.

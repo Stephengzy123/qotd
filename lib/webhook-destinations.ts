@@ -32,7 +32,7 @@ export function selectedWebhookIds(form: FormData): string[] | undefined {
 
 export async function resolveWebhooks(ids: string[], accountId?: string) {
   const unique = [...new Set(ids)];
-  if (!unique.length || unique.length > 10) throw new Error("Choose between 1 and 10 Discord destinations.");
+  if (!unique.length || unique.length > 10) throw new Error("Choose between 1 and 10 Discord channels to send to.");
   const available = await availableWebhooks(accountId);
   const selected = unique.map(id => available.find(target => target.id === id));
   if (selected.some(target => !target)) throw new Error("A selected destination is no longer assigned. Reload and choose again.");
@@ -44,7 +44,7 @@ export async function resolveWebhooks(ids: string[], accountId?: string) {
       const value = decryptSecret(target!.webhook_url_encrypted);
       if (!validateDiscordWebhook(value)) throw new Error();
       url = new URL(value);
-    } catch { throw new Error("A selected webhook could not be read. Ask an admin to update it."); }
+    } catch { throw new Error("A selected Discord channel could not be connected. Ask an admin to reconnect it in Webhooks."); }
     const key = url.pathname.match(/\/webhooks\/(\d+)\//)?.[1] || url.pathname;
     if (seen.has(key)) return [];
     seen.add(key);

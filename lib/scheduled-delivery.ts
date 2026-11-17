@@ -31,9 +31,9 @@ export async function sendDueAnnouncements(now = new Date(), trigger: "cron" | "
       if ("error" in result) failures.push(result.error || "Scheduled delivery failed.");
       else { sent += 1; scheduleLivePush(result.dispatchId); if ("warning" in result && result.warning) failures.push(result.warning); }
     }
-    // Recover a delayed 6 PM invocation anywhere in that hour. The unique
-    // fallback-date claim prevents duplicate publication.
-    if (normalWindow) {
+    // Recover a missed 6 PM rotation throughout the same Pacific evening.
+    // The unique date claim prevents duplicate publication on later checks.
+    if (hour >= 18) {
       try {
         const fallback = await sendCalendarFallback(tomorrow, localDate);
         if (fallback) {
@@ -48,7 +48,8 @@ export async function sendDueAnnouncements(now = new Date(), trigger: "cron" | "
     }
     // Minute-level cron requests would otherwise drown the useful activity log.
     if (due.length || sent || failures.length) await logEvent({ action: "scheduled_delivery_run", actor: trigger, role: "system", success: failures.length === 0, details: { localDate, minute, due: due.length, sent, failures } });
-    return { success: failures.length === 0, localDate, tomorrow, sent, failures, skipped: !normalWindow && due.length === 0, reason: !normalWindow && due.length === 0 ? "No exact send is due" : undefined };
+    const skipped = !normalWindow && due.length === 0 && sent === 0 && failures.length === 0;
+    return { success: failures.length === 0, localDate, tomorrow, sent, failures, skipped, reason: skipped ? "No announcement delivery is due" : undefined };
   };
 
   // Cron and the signed-in page-load backup can wake up on the same second.

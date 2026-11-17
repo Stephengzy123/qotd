@@ -70,6 +70,11 @@ function applyTool(tool: Tool, value: string, start: number, end: number) {
 
 export function MarkdownEditor({ id, name, value, onChange, rows = 10, minLength, maxLength, required, label = "Announcement", heading }: MarkdownEditorProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const length = value.trim().length;
+  const lengthError = maxLength !== undefined && length > maxLength
+    ? `${(length - maxLength).toLocaleString()} characters over the limit.`
+    : minLength !== undefined && length > 0 && length < minLength
+      ? `Add ${minLength - length} more characters.` : "";
   const [mode, setMode] = useState<EditorMode>("regular");
 
   useEffect(() => {
@@ -115,7 +120,7 @@ export function MarkdownEditor({ id, name, value, onChange, rows = 10, minLength
         </div>
       </div>
       {mode === "regular" ? <>
-        <RichTextEditor id={id} label={typeof label === "string" ? label : "Message"} value={value} onChange={onChange} />
+        <RichTextEditor id={id} label={typeof label === "string" ? label : "Message"} value={value} onChange={onChange} describedBy={`${id}-length`} invalid={Boolean(lengthError)} />
         {/* The form always submits Markdown, whichever mode is active. */}
         <textarea name={name} value={value} readOnly className="mirror-field" minLength={minLength} maxLength={maxLength} required={required} tabIndex={-1} aria-hidden="true" />
         <p className="hint">Formatting is converted to Discord markup automatically. Switch to Discord markup to see or edit the raw text.</p>
@@ -123,8 +128,11 @@ export function MarkdownEditor({ id, name, value, onChange, rows = 10, minLength
         <div className="format-toolbar" role="toolbar" aria-label="Formatting">
           {TOOLS.map((tool) => <button type="button" key={tool.title} className={tool.className} title={tool.shortcut ? `${tool.title} (⌘/Ctrl+${tool.shortcut.toUpperCase()})` : tool.title} aria-label={tool.title} onMouseDown={(event) => event.preventDefault()} onClick={() => run(tool)}>{tool.label}</button>)}
         </div>
-        <textarea ref={textareaRef} id={id} name={name} rows={rows} minLength={minLength} maxLength={maxLength} required={required} value={value} onChange={(event) => onChange(event.target.value)} onKeyDown={onKeyDown} />
+        <textarea ref={textareaRef} aria-describedby={`${id}-length`} aria-invalid={Boolean(lengthError)} id={id} name={name} rows={rows} minLength={minLength} required={required} value={value} onChange={(event) => onChange(event.target.value)} onKeyDown={onKeyDown} />
       </>}
+      {maxLength !== undefined && <p id={`${id}-length`} className={lengthError ? "send-error" : "hint"} aria-live="polite">
+        {length.toLocaleString()} / {maxLength.toLocaleString()} characters, including Discord formatting. {lengthError}
+      </p>}
       <details className="format-help">
         <summary>Discord formatting</summary>
         <p>Select text and use the toolbar, or type the markers directly in Discord markup mode. <code>⌘/Ctrl+B</code> bold · <code>⌘/Ctrl+I</code> italic · <code>⌘/Ctrl+U</code> underline.</p>
