@@ -1,3 +1,4 @@
+import { NavLink } from "@/components/nav-link";
 import type { Metadata } from "next";
 import { getSession } from "@/lib/auth";
 import { publicUpdateHistory } from "@/lib/public-data";
@@ -16,7 +17,7 @@ export default async function UpdateHistoryPage({ searchParams }: { searchParams
   const isAdmin = session?.role === "admin";
   return <LiveThemeShell>
     <div className="live-feedback-inner">
-      <a className="live-history-back" href="/live">← Live announcements</a>
+      <NavLink className="live-history-back" href="/live">← Live announcements</NavLink>
       <header className="live-history-heading"><span className="live-update-eyebrow">Changes over time</span><h1>Update history</h1><p>What’s changed in Live Announcements and the calendar.</p></header>
       {isAdmin && <section className="panel live-history-editor" aria-labelledby="history-editor-title">
         <h2 id="history-editor-title">Add a history entry</h2>

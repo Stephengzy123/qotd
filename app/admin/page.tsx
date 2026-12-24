@@ -1,3 +1,5 @@
+import { DraftScope } from "@/components/draft";
+import { NavLink } from "@/components/nav-link";
 import { webhookOptions } from "@/lib/webhook-destinations";
 import { ComposerDialog } from "@/components/composer-dialog";
 import { requireRole } from "@/lib/auth";
@@ -31,23 +33,23 @@ export default async function AdminOverviewPage({ searchParams }: { searchParams
     ["Failed this week", counts.failedWeek, "sends"],
   ] as const;
   return <AdminShell page="overview" username={session.username} title="Overview" notice={params}
-    actions={<ComposerDialog buttonLabel="Quick announcement" title="Quick announcement"><QuickAnnouncement destinations={destinations} roleId={settings.mention_role_id} avatarUrl={quickProfile.status === "connected" ? quickProfile.avatarUrl : null} /></ComposerDialog>}>
+    actions={<DraftScope name={`quick:${session.accountId ?? session.username}`}><ComposerDialog buttonLabel="Quick announcement" title="Quick announcement"><QuickAnnouncement destinations={destinations} roleId={settings.mention_role_id} avatarUrl={quickProfile.status === "connected" ? quickProfile.avatarUrl : null} /></ComposerDialog></DraftScope>}>
     <section className="metrics" aria-label="Queue summary">
-      {metrics.map(([label, count, route]) => <a key={label} href={`/admin/${route}`}><span>{label} ↗</span><strong>{count}</strong></a>)}
+      {metrics.map(([label, count, route]) => <NavLink key={label} href={`/admin/${route}`}><span>{label} ↗</span><strong>{count}</strong></NavLink>)}
     </section>
     <div className="overview-grid">
       <section className="panel">
-        <div className="section-title"><h2>Oldest submissions</h2><a href="/admin/pending">Review all →</a></div>
-        {pending.length ? pending.map(post => <a className="overview-post" key={post.id} href={`/admin/pending#post-${post.id}`}>
+        <div className="section-title"><h2>Oldest submissions</h2><NavLink href="/admin/pending">Review all →</NavLink></div>
+        {pending.length ? pending.map(post => <NavLink className="overview-post" key={post.id} href={`/admin/pending#post-${post.id}`}>
           <small>{post.question_type} · {relativeDate(post.created_at)} PT</small>
           <span>{post.question}</span>
-        </a>) : <p className="empty-state">You’re caught up. New submissions will appear here.</p>}
+        </NavLink>) : <p className="empty-state">You’re caught up. New submissions will appear here.</p>}
       </section>
       <section className="panel">
         <h2>Workspace status</h2>
-        <a className="overview-post" href="/admin/settings"><small>Discord delivery</small>{ready ? "Configured" : "Finish setup →"}</a>
-        <a className="overview-post" href="/admin/accounts"><small>Accounts</small>{accounts.length} total · {awaitingSetup} awaiting setup</a>
-        <a className="overview-post" href="/admin/calendar"><small>Calendar</small>View school schedule →</a>
+        <NavLink className="overview-post" href="/admin/settings"><small>Discord delivery</small>{ready ? "Configured" : "Finish setup →"}</NavLink>
+        <NavLink className="overview-post" href="/admin/accounts"><small>Accounts</small>{accounts.length} total · {awaitingSetup} awaiting setup</NavLink>
+        <NavLink className="overview-post" href="/admin/calendar"><small>Calendar</small>View school schedule →</NavLink>
       </section>
     </div>
   </AdminShell>;

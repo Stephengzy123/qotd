@@ -1,4 +1,6 @@
 "use client";
+import { DraftScope } from "@/components/draft";
+import { NavLink } from "@/components/nav-link";
 import { useAppearance } from "./appearance";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
@@ -37,10 +39,10 @@ function replyExcerpt(value: string) {
   return singleLine.length > 170 ? `${singleLine.slice(0, 169)}…` : singleLine;
 }
 
-export function LiveFeed({ isAdmin = false, botName = "Announcements", channelName = "Announcements", avatarUrl = null, roleId = null, destinations = [], calendarEvents = [], calendarToday }: { destinations?: WebhookOption[]; isAdmin?: boolean; botName?: string; channelName?: string; avatarUrl?: string | null; roleId?: string | null; calendarEvents?: CalendarEvent[]; calendarToday: string }) {
+export function LiveFeed({ draftOwner, isAdmin = false, botName = "Announcements", channelName = "Announcements", avatarUrl = null, roleId = null, destinations = [], calendarEvents = [], calendarToday }: { draftOwner?: string; destinations?: WebhookOption[]; isAdmin?: boolean; botName?: string; channelName?: string; avatarUrl?: string | null; roleId?: string | null; calendarEvents?: CalendarEvent[]; calendarToday: string }) {
   const [showHidden, setShowHidden] = useState(false), [changing, setChanging] = useState<string | null>(null);
   const [filter, setFilter] = useState("all");
-  const { theme: resolvedTheme, control } = useAppearance();
+  const { control } = useAppearance();
   const [away, setAway] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]), [hasOlder, setHasOlder] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false), [searchInput, setSearchInput] = useState(""), [searchQuery, setSearchQuery] = useState("");
@@ -244,23 +246,23 @@ export function LiveFeed({ isAdmin = false, botName = "Announcements", channelNa
     } catch { setError("The original announcement could not be opened."); }
   }, [searchQuery]);
 
-  return <main className="live-shell" data-theme={resolvedTheme}>
+  return <main className="live-shell">
     <LiveUpdateNotice />
     <aside className="channel-nav">
-      <a className="channel-home" href="/live"><span aria-hidden="true" />Announcements</a>
+      <NavLink className="channel-home" href="/live"><span aria-hidden="true" />Announcements</NavLink>
       <button className="channel-find" onClick={() => { setSearchOpen(true); searchField.current?.focus(); }}>Search messages <kbd>/</kbd></button>
       <h2>Channels</h2>
       {FILTERS.map(item => <button key={item.value} aria-pressed={filter === item.value} onClick={() => setFilter(item.value)}>
         <span aria-hidden="true">#</span>{item.label}
       </button>)}
       <h2>School</h2>
-      <a href="/live/calendar">Calendar</a>
-      <a href="/live/timetable">My timetable</a>
+      <NavLink href="/live/calendar">Calendar</NavLink>
+      <NavLink href="/live/timetable">My timetable</NavLink>
       <h2>Help</h2>
-      <a href="/live/report">Report an issue</a>
-      <a href="/live/suggest">Suggest a feature</a>
-      <a href="/update-history">What’s new</a>
-      <a className="channel-account" href={isAdmin ? "/admin" : "/"}>{isAdmin ? "Admin workspace" : "Open workspace"} ↗</a>
+      <NavLink href="/live/report">Report an issue</NavLink>
+      <NavLink href="/live/suggest">Suggest a feature</NavLink>
+      <NavLink href="/update-history">What’s new</NavLink>
+      <NavLink className="channel-account" href={isAdmin ? "/admin" : "/"}>{isAdmin ? "Admin workspace" : "Open workspace"} ↗</NavLink>
     </aside>
     <div className="channel-stream">
     <header className="live-header">
@@ -280,16 +282,16 @@ export function LiveFeed({ isAdmin = false, botName = "Announcements", channelNa
         </div>
         <div className="live-toolbar-right">
           <button ref={searchToggle} type="button" className={`live-pill live-search-toggle${searchOpen ? " active" : ""}`} title={searchOpen ? "Close search" : "Search announcements"} aria-label={searchOpen ? "Close search" : "Search announcements"} aria-expanded={searchOpen} aria-controls={searchOpen ? "live-search-form" : undefined} onClick={() => searchOpen ? closeSearch() : setSearchOpen(true)}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg></button>
-          <a href="/live/calendar" className="live-pill live-pill-link">Calendar</a>
+          <NavLink href="/live/calendar" className="live-pill live-pill-link">Calendar</NavLink>
           <details className="live-more" ref={moreMenu}>
             <summary className="live-pill">More <span aria-hidden="true">▾</span></summary>
             <div className="live-more-panel">
               <LiveNotifications />
-              <a href="/live/timetable" className="live-pill">My timetable</a>
+              <NavLink href="/live/timetable" className="live-pill">My timetable</NavLink>
               <LiveInstall />
-              <a href="/live/report" className="live-pill">Report an issue</a>
-              <a href="/live/suggest" className="live-pill">Suggest a feature</a>
-              {isAdmin && <a href="/admin" className="live-pill">Admin</a>}
+              <NavLink href="/live/report" className="live-pill">Report an issue</NavLink>
+              <NavLink href="/live/suggest" className="live-pill">Suggest a feature</NavLink>
+              {isAdmin && <NavLink href="/admin" className="live-pill">Admin</NavLink>}
             </div>
           </details>
           {isAdmin && <div className="live-segmented" role="radiogroup" aria-label="Visibility">
@@ -336,14 +338,14 @@ export function LiveFeed({ isAdmin = false, botName = "Announcements", channelNa
               }}>{changing === message.id ? "Saving…" : message.hidden ? "Restore" : "Hide"}</button>}</div>
             <div className="discord-preview"><DiscordMarkdown value={message.message} highlight={searching ? searchQuery : ""} /></div>
             <a className="live-report-flag" title="Report an issue" aria-label="Report an issue with this message" href={`/live/report?category=announcement&context=${encodeURIComponent(`Announcement ${message.id}: ${message.message.slice(0, 300)}`)}`}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 21V3m0 1c5-4 9 4 14 0v10c-5 4-9-4-14 0" /></svg></a>
-            {message.calendarDate && <div className="live-calendar-cta"><a className="live-pill live-pill-link" href="/live/calendar">View Whole Calendar</a></div>}
+            {message.calendarDate && <div className="live-calendar-cta"><NavLink className="live-pill live-pill-link" href="/live/calendar">View Whole Calendar</NavLink></div>}
           </div>
         </article>)}
       </section>)}
       {searching && searchHasMore && <button type="button" className="live-load live-pill" disabled={searchLoading} onClick={() => void loadSearch(true)}>{searchLoading ? "Loading…" : "More results"}</button>}
     </div></div>
     {!searching && (newMessages || away) && <button type="button" className="live-jump" onClick={() => { stickBottom.current = true; if (viewport.current) viewport.current.scrollTop = viewport.current.scrollHeight; setNewMessages(false); }}>{newMessages ? "New messages" : "Jump to latest"} ↓</button>}
-    {isAdmin && <QuickAnnouncement destinations={destinations} compact roleId={roleId} avatarUrl={avatarUrl} replyTo={replyingTo} onCancelReply={() => setReplyingTo(null)} onSent={() => { setReplyingTo(null); setFilter("all"); setShowHidden(false); stickBottom.current = true; if (filter === "all" && !showHidden) void load("newer"); }} />}
+    {isAdmin && draftOwner && <DraftScope name={`live:${draftOwner}`}><QuickAnnouncement destinations={destinations} compact roleId={roleId} avatarUrl={avatarUrl} replyTo={replyingTo} onCancelReply={() => setReplyingTo(null)} onSent={() => { setReplyingTo(null); setFilter("all"); setShowHidden(false); stickBottom.current = true; if (filter === "all" && !showHidden) void load("newer"); }} /></DraftScope>}
     </div>
   </main>;
 }

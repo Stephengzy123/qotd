@@ -1,3 +1,4 @@
+import { NavLink } from "@/components/nav-link";
 import { CalendarFrame } from "@/components/appearance";
 import type { Metadata } from "next";
 import { AdminCalendar } from "@/components/admin-calendar";
@@ -26,7 +27,7 @@ export default async function PublicCalendarPage({ searchParams }: { searchParam
   }
   return <CalendarFrame embedded={embedded}>
     {embedded ? <AdminCalendar events={events} today={today} rangeStart={start} rangeEnd={end} /> : <PublicCalendarWithTimetable events={events} today={today} rangeStart={start} rangeEnd={end} timetable={timetable} />}
-    {!embedded && <p className="row-buttons"><a href="/live/report?category=calendar">Report a calendar issue</a><a href="/live/suggest">Suggest a feature</a></p>}
+    {!embedded && <p className="row-buttons"><NavLink href="/live/report?category=calendar">Report a calendar issue</NavLink><NavLink href="/live/suggest">Suggest a feature</NavLink></p>}
     {!embedded && <CalendarSubscriptions />}
   </CalendarFrame>;
 }

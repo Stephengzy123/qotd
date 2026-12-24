@@ -1,4 +1,5 @@
 "use server";
+import { savedRevision } from "@/lib/draft-revision";
 import { scheduleLivePush } from "@/lib/web-push";
 
 import { headers } from "next/headers";
@@ -111,7 +112,7 @@ export async function submitQuestionAction(formData: FormData) {
   await logEvent({ action, actor: session.username, role: session.role, details: { ...details, id: inserted[0]?.id, hasNote: Boolean(note) } });
   await sendPendingNotification(announcement, scheduledDate, type, type !== "announcement" ? eventTitle : null);
   await revalidatePath("/admin", "layout");
-  redirect(messageUrl("/contribute", "ok", "Your announcement is ready for review."));
+  redirect(messageUrl("/contribute", "ok", "Your announcement is ready for review.") + savedRevision(formData));
 }
 
 export async function reviewQuestionAction(formData: FormData) {
@@ -147,7 +148,7 @@ export async function reviewQuestionAction(formData: FormData) {
   }
   await logEvent({ action, actor: session.username, role: session.role, success: updated.length > 0, details: { ...details, updated: updated.length > 0 } });
   await revalidatePath("/admin", "layout");
-  redirect(messageUrl("/admin/pending", "ok", status === "approved" ? "Announcement approved." : status === "rejected" ? "Announcement rejected." : "Changes saved."));
+  redirect(messageUrl("/admin/pending", "ok", status === "approved" ? "Announcement approved." : status === "rejected" ? "Announcement rejected." : "Changes saved.") + savedRevision(formData) + "&reviewed=" + encodeURIComponent(id));
 }
 
 export async function addApprovedQuestionAction(formData: FormData) {
@@ -180,7 +181,7 @@ export async function addApprovedQuestionAction(formData: FormData) {
   `;
   await logEvent({ action, actor: session.username, role: session.role, details: { ...details, id: inserted[0]?.id } });
   await revalidatePath("/admin", "layout");
-  redirect(messageUrl("/admin/approved", "ok", "Announcement added to Approved."));
+  redirect(messageUrl("/admin/approved", "ok", "Announcement added to Approved.") + savedRevision(formData));
 }
 
 export async function unapproveQuestionAction(formData: FormData) {

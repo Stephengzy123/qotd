@@ -1,3 +1,4 @@
+import { DraftScope } from "@/components/draft";
 import { postClubMessageAction } from "@/app/club/actions";
 import { requireRole } from "@/lib/auth";
 import { getMembership, listClubMembers, listClubPosts } from "@/lib/clubs";
@@ -8,7 +9,7 @@ import { ClubPostList } from "@/components/club-post-list";
 import { Notice } from "@/components/notice";
 import { webhookOptions } from "@/lib/webhook-destinations";
 
-export default async function ClubPage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string }> }) {
+export default async function ClubPage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string; saved?: string; reviewed?: string }> }) {
   const session = await requireRole("club_leader");
   const params = await searchParams;
   const membership = session.accountId ? await getMembership(session.accountId) : null;
@@ -58,7 +59,7 @@ export default async function ClubPage({ searchParams }: { searchParams: Promise
 
       <section className="section-block">
         <div className="section-title"><h2>New post</h2></div>
-        <form action={postClubMessageAction} className="panel club-composer-panel"><ClubComposer connected={connected} mode="post" destinations={destinations} key={history[0]?.id ?? "new"} clubName={club.name} channelName={profile.status === "connected" ? profile.name : null} /></form>
+        <DraftScope name={`club:${session.accountId ?? session.username}:${club.id}`} receipt={params.saved}><form action={postClubMessageAction} className="panel club-composer-panel"><ClubComposer connected={connected} mode="post" destinations={destinations} key={history[0]?.id ?? "new"} clubName={club.name} channelName={profile.status === "connected" ? profile.name : null} /></form></DraftScope>
       </section>
 
 

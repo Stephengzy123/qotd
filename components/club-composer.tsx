@@ -1,4 +1,5 @@
 "use client";
+import { useDraftField, useDraft, DraftBar } from "@/components/draft";
 
 import { useEffect, useRef, useState } from "react";
 import { DiscordMarkdown } from "@/components/discord-preview";
@@ -15,9 +16,11 @@ type Props = { connected: boolean; mode: "post"; destinations?: WebhookOption[];
 // Free-form post to one club channel: no template, no schedule. Leaders and
 // admins post directly; no club contributor flow.
 export function ClubComposer({ connected, clubName, channelName, destinations = [{ id: "club-default", name: clubName }] }: Props) {
-  const [requestId, setRequestId] = useState("");
+  const draft = useDraft();
+  const [fallbackId, setRequestId] = useState("");
+  const requestId = String(draft?.record?.fields.retryId || draft?.record?.attempt || fallbackId);
   useEffect(() => setRequestId(crypto.randomUUID()), []);
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useDraftField<string>("message", "");
   const root = useRef<HTMLDivElement>(null);
   const length = message.length;
   const ready = !!requestId && connected && message.trim().length > 0 && length <= MAX_LENGTH;
@@ -37,6 +40,7 @@ export function ClubComposer({ connected, clubName, channelName, destinations = 
   return (
     <div className="composer club-composer" ref={root}>
       <div className="composer-main">
+        <DraftBar />
         <input type="hidden" name="requestId" value={requestId} />
         <WebhookPicker options={destinations} />
         <MarkdownEditor id="message" name="message" value={message} onChange={setMessage} maxLength={MAX_LENGTH} required rows={10} heading={<div className="field-heading"><label htmlFor="message">Message</label><span className={length > MAX_LENGTH ? "count over" : "count"}>{length.toLocaleString()} / {MAX_LENGTH.toLocaleString()}</span></div>} />

@@ -9,6 +9,16 @@ export const metadata: Metadata = {
   description: "Collect, review, and schedule Discord announcements.",
 };
 
+// Execute before the body is parsed, including on direct visits to dynamic routes.
+const initialTheme = `(function(){
+  var preference;
+  try { preference = localStorage.getItem("announcement-live-theme") || localStorage.getItem("announcement-admin-theme"); } catch {}
+  var dark = preference === "dark" || (preference !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+})();`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={manrope.variable}><body>{children}</body></html>;
+  return <html lang="en" className={manrope.variable} suppressHydrationWarning>
+    <head><script dangerouslySetInnerHTML={{ __html: initialTheme }} /></head>
+    <body>{children}</body></html>;
 }

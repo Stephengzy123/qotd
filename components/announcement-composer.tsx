@@ -1,16 +1,16 @@
 "use client";
+import { useDraftField } from "@/components/draft";
 
-import { useState } from "react";
 import { AnnouncementPreview } from "@/components/announcement-preview";
 import { MarkdownEditor } from "@/components/markdown-editor";
 
 export function AnnouncementComposer({ announcementMinimumDate, eventMinimumDate, announcementTemplate, eventTemplate }: { announcementMinimumDate: string; eventMinimumDate: string; announcementTemplate: string; eventTemplate: string }) {
-  const [type, setType] = useState<"announcement" | "event" | "reminder">("announcement");
-  const [announcement, setAnnouncement] = useState("");
-  const [eventTitle, setEventTitle] = useState("");
-  const [scheduledDate, setScheduledDate] = useState(announcementMinimumDate);
-  const [occurrenceDate, setOccurrenceDate] = useState(eventMinimumDate);
-  const [occurrenceEndDate, setOccurrenceEndDate] = useState("");
+  const [type, setType] = useDraftField<"announcement" | "event" | "reminder">("type", "announcement");
+  const [announcement, setAnnouncement] = useDraftField<string>("announcement", "");
+  const [eventTitle, setEventTitle] = useDraftField<string>("eventTitle", "");
+  const [scheduledDate, setScheduledDate] = useDraftField<string>("scheduledDate", announcementMinimumDate);
+  const [occurrenceDate, setOccurrenceDate] = useDraftField<string>("occurrenceDate", eventMinimumDate);
+  const [occurrenceEndDate, setOccurrenceEndDate] = useDraftField<string>("occurrenceEndDate", "");
   const minimumDate = type === "announcement" ? announcementMinimumDate : eventMinimumDate;
   const titled = type !== "announcement";
 

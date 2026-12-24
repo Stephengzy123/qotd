@@ -1,3 +1,4 @@
+import { NavLink } from "@/components/nav-link";
 import { LoginFields } from "@/components/login-fields";
 import { getSession, homePath } from "@/lib/auth";
 import { redirect } from "next/navigation";
@@ -26,7 +27,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             </PendingButton>
           </form>
           <PasskeyLogin />
-          <div className="feed-entry">Just here to read? <a href="/live">Open live feed <svg width="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+          <div className="feed-entry">Just here to read? <NavLink href="/live">Open live feed <svg width="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg></NavLink></div>
         </div>
       </section>
       <div className="signin-art" aria-hidden="true" />

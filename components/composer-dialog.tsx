@@ -1,4 +1,5 @@
 "use client";
+import { useDraft } from "@/components/draft";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
@@ -14,6 +15,7 @@ type ComposerDialogProps = {
 // Opens a full-width overlay holding a server-action form. The form itself is
 // rendered by the server page and passed in as children.
 export function ComposerDialog({ minimizable, buttonLabel, title, description, className = "primary", children }: ComposerDialogProps) {
+  const draft = useDraft();
   const dialog = useRef<HTMLDialogElement>(null);
   const [paused, setPaused] = useState(false);
   const dirty = useRef(false);
@@ -27,14 +29,14 @@ export function ComposerDialog({ minimizable, buttonLabel, title, description, c
   }, [open]);
 
   function close() {
-    if (dirty.current && !window.confirm("Discard your changes?")) return;
+    if (dirty.current && (!draft || draft.warning) && !window.confirm("Your changes may not be saved. Close anyway?")) return;
     dirty.current = false;
     setPaused(false);
     dialog.current?.close();
   }
 
   return <>
-    <button type="button" className={className} onClick={() => { setPaused(false); setOpen(true); dialog.current?.showModal(); }}>{paused ? "Resume draft" : buttonLabel}</button>
+    <button type="button" className={className} onClick={() => { setPaused(false); setOpen(true); dialog.current?.showModal(); }}>{paused || draft?.record ? "Resume draft" : buttonLabel}</button>
     <dialog ref={dialog} onInputCapture={() => { dirty.current = true; }} className="composer-dialog" aria-labelledby={titleId} onClose={() => setOpen(false)} onCancel={(event) => { event.preventDefault(); close(); }}>
       <div className="composer-dialog-header">
         <div><h2 id={titleId}>{title}</h2>{description && <p className="hint">{description}</p>}</div>
