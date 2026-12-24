@@ -1,4 +1,5 @@
 "use client";
+import { useAppearance } from "./appearance";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { DiscordMarkdown } from "@/components/discord-preview";
@@ -25,7 +26,6 @@ function clock(value: string) {
   return new Date(value).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
 }
 const FILTERS = [{ value: "all", label: "Everything" }, { value: "announcement", label: "Daily" }, { value: "event", label: "Events" }, { value: "reminder", label: "Reminders" }, { value: "human", label: "Human posts" }];
-const THEMES = [{ value: "system", label: "Auto" }, { value: "light", label: "Light" }, { value: "dark", label: "Dark" }];
 function timestamp(value: string) {
   const date = new Date(value), today = new Date(), yesterday = new Date();
   yesterday.setDate(today.getDate() - 1);
@@ -39,7 +39,9 @@ function replyExcerpt(value: string) {
 
 export function LiveFeed({ isAdmin = false, botName = "Announcements", channelName = "Announcements", avatarUrl = null, roleId = null, destinations = [], calendarEvents = [], calendarToday }: { destinations?: WebhookOption[]; isAdmin?: boolean; botName?: string; channelName?: string; avatarUrl?: string | null; roleId?: string | null; calendarEvents?: CalendarEvent[]; calendarToday: string }) {
   const [showHidden, setShowHidden] = useState(false), [changing, setChanging] = useState<string | null>(null);
-  const [filter, setFilter] = useState("all"), [theme, setTheme] = useState("system"), [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">("light");
+  const [filter, setFilter] = useState("all");
+  const { theme: resolvedTheme, control } = useAppearance();
+  const [away, setAway] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]), [hasOlder, setHasOlder] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false), [searchInput, setSearchInput] = useState(""), [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<Message[]>([]), [searchHasMore, setSearchHasMore] = useState(false);
@@ -69,15 +71,18 @@ export function LiveFeed({ isAdmin = false, botName = "Announcements", channelNa
     return () => { document.removeEventListener("pointerdown", dismiss); document.removeEventListener("keydown", escape); };
   }, []);
 
-  useEffect(() => { try { const saved = localStorage.getItem("announcement-live-theme"); if (saved && ["system", "light", "dark"].includes(saved)) setTheme(saved); } catch {} }, []);
-  useEffect(() => { if (searchOpen) searchField.current?.focus(); }, [searchOpen]);
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const applyTheme = () => setResolvedTheme(theme === "system" ? (mediaQuery.matches ? "dark" : "light") : theme as "light" | "dark");
-    applyTheme();
-    mediaQuery.addEventListener("change", applyTheme);
-    return () => mediaQuery.removeEventListener("change", applyTheme);
-  }, [theme]);
+    function shortcut(event: KeyboardEvent) {
+      if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented ||
+          (event.target as HTMLElement)?.closest("input, textarea, select, [contenteditable]") || document.querySelector("dialog[open]")) return;
+      event.preventDefault();
+      setSearchOpen(true);
+      searchField.current?.focus();
+    }
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  }, []);
+  useEffect(() => { if (searchOpen) searchField.current?.focus(); }, [searchOpen]);
   const load = useCallback(async (direction: "initial" | "older" | "newer") => {
     if (busy.current) return;
     busy.current = true;
@@ -111,7 +116,7 @@ export function LiveFeed({ isAdmin = false, botName = "Announcements", channelNa
   useEffect(() => {
     generation.current++;
     busy.current = false; records.current = []; stickBottom.current = true;
-    setMessages([]); setHasOlder(false); setNewMessages(false);
+    setMessages([]); setAway(false); setHasOlder(false); setNewMessages(false);
     void load("initial");
     let lastActivity = Date.now();
     const activity = () => {
@@ -241,16 +246,30 @@ export function LiveFeed({ isAdmin = false, botName = "Announcements", channelNa
 
   return <main className="live-shell" data-theme={resolvedTheme}>
     <LiveUpdateNotice />
+    <aside className="channel-nav">
+      <a className="channel-home" href="/live"><span aria-hidden="true" />Announcements</a>
+      <button className="channel-find" onClick={() => { setSearchOpen(true); searchField.current?.focus(); }}>Search messages <kbd>/</kbd></button>
+      <h2>Channels</h2>
+      {FILTERS.map(item => <button key={item.value} aria-pressed={filter === item.value} onClick={() => setFilter(item.value)}>
+        <span aria-hidden="true">#</span>{item.label}
+      </button>)}
+      <h2>School</h2>
+      <a href="/live/calendar">Calendar</a>
+      <a href="/live/timetable">My timetable</a>
+      <h2>Help</h2>
+      <a href="/live/report">Report an issue</a>
+      <a href="/live/suggest">Suggest a feature</a>
+      <a href="/update-history">What’s new</a>
+      <a className="channel-account" href={isAdmin ? "/admin" : "/"}>{isAdmin ? "Admin workspace" : "Open workspace"} ↗</a>
+    </aside>
+    <div className="channel-stream">
     <header className="live-header">
       <div className="live-header-row">
         <div className="live-identity">
           {avatarUrl ? <img className="live-avatar live-avatar-lg" src={avatarUrl} alt="" width={44} height={44} referrerPolicy="no-referrer" /> : <div className="live-avatar live-avatar-lg" aria-hidden="true">{botName.slice(0, 1).toUpperCase()}</div>}
-          <div><LiveChannelName initialName={channelName} editable={isAdmin} /><p className="live-sub"><span className="live-dot" aria-hidden="true" />Live · {loading && !messages.length ? "loading" : `${messages.length} loaded${todayCount ? ` · ${todayCount} today` : ""}`}</p></div>
+          <div><LiveChannelName initialName={channelName} editable={isAdmin} /><p className="live-sub"><span className="live-dot" aria-hidden="true" />{FILTERS.find(item => item.value === filter)?.label} · {loading && !messages.length ? "loading" : `${messages.length} loaded${todayCount ? ` · ${todayCount} today` : ""}`}</p></div>
         </div>
-        <button type="button" className="live-pill live-theme-cycle" title="Cycle appearance: Auto → Light → Dark" aria-label={`Appearance: ${THEMES.find(item => item.value === theme)?.label}. Switch to ${THEMES[(THEMES.findIndex(item => item.value === theme) + 1) % THEMES.length].label}`} onClick={() => {
-          const next = THEMES[(THEMES.findIndex(item => item.value === theme) + 1) % THEMES.length].value;
-          setTheme(next); try { localStorage.setItem("announcement-live-theme", next); } catch {}
-        }}><span aria-hidden="true">{theme === "system" ? "◐" : theme === "light" ? "☀" : "☾"}</span>{THEMES.find(item => item.value === theme)?.label}</button>
+        {control}
       </div>
       <div className="live-header-row live-toolbar">
         <select className="live-filter-select" aria-label="Filter messages" value={filter} onChange={event => setFilter(event.target.value)}>
@@ -287,6 +306,7 @@ export function LiveFeed({ isAdmin = false, botName = "Announcements", channelNa
     </header>
     <div ref={viewport} className="live-scroll" tabIndex={0} aria-label={searching ? "Announcement search results" : "Sent messages, oldest first"} onScroll={() => {
       const el = viewport.current!; stickBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
+      setAway(el.scrollHeight - el.scrollTop - el.clientHeight > 300);
       if (stickBottom.current) setNewMessages(false);
       if (!searching && el.scrollTop < 100 && hasOlder && !busy.current) void load("older");
     }}><div ref={content} className="live-content">
@@ -322,7 +342,8 @@ export function LiveFeed({ isAdmin = false, botName = "Announcements", channelNa
       </section>)}
       {searching && searchHasMore && <button type="button" className="live-load live-pill" disabled={searchLoading} onClick={() => void loadSearch(true)}>{searchLoading ? "Loading…" : "More results"}</button>}
     </div></div>
-    {!searching && newMessages && <button type="button" className="live-jump" onClick={() => { stickBottom.current = true; if (viewport.current) viewport.current.scrollTop = viewport.current.scrollHeight; setNewMessages(false); }}>New messages ↓</button>}
+    {!searching && (newMessages || away) && <button type="button" className="live-jump" onClick={() => { stickBottom.current = true; if (viewport.current) viewport.current.scrollTop = viewport.current.scrollHeight; setNewMessages(false); }}>{newMessages ? "New messages" : "Jump to latest"} ↓</button>}
     {isAdmin && <QuickAnnouncement destinations={destinations} compact roleId={roleId} avatarUrl={avatarUrl} replyTo={replyingTo} onCancelReply={() => setReplyingTo(null)} onSent={() => { setReplyingTo(null); setFilter("all"); setShowHidden(false); stickBottom.current = true; if (filter === "all" && !showHidden) void load("newer"); }} />}
+    </div>
   </main>;
 }

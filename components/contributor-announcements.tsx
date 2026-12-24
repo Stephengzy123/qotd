@@ -1,3 +1,4 @@
+import { QueueBrowser } from "@/components/queue-browser";
 import { dbReady } from "@/lib/db";
 import { addDays, displayPacificDateTime, displayScheduledDate, scheduledDateValue } from "@/lib/qotd";
 import { AnnouncementPreview } from "@/components/announcement-preview";
@@ -19,7 +20,7 @@ export async function ContributorAnnouncements({ announcementTemplate, eventTemp
     <div className="section-title"><h2>Check before submitting</h2></div>
     <p>Review the announcements below and use Preview to read the full message. Only submit something that is not already covered.</p>
     <h3>To be sent ({queued.length})</h3>
-    {queued.length ? <div className="approved-list">{queued.map((item, index) => {
+    {queued.length ? <QueueBrowser className="approved-list" items={queued.map(item => ({ kind: item.question_type, text: [item.event_title, item.question].join(" ") }))}>{queued.map((item, index) => {
       const date = scheduledDateValue(item.scheduled_date);
       const event = item.question_type === "event";
       const reminder = item.question_type === "reminder";
@@ -35,13 +36,13 @@ export async function ContributorAnnouncements({ announcementTemplate, eventTemp
           <p className="message-excerpt">{item.question}</p></div>
         <MessagePreview title="Scheduled message"><AnnouncementPreview type={event ? "event" : reminder ? "reminder" : "announcement"} announcement={item.question} eventTitle={item.event_title || ""} scheduledDate={date || ""} announcementTemplate={announcementTemplate} eventTemplate={eventTemplate} /></MessagePreview>
       </article>;
-    })}</div> : <div className="empty-state compact">No announcements are currently scheduled.</div>}
+    })}</QueueBrowser> : <div className="empty-state compact">No announcements are currently scheduled.</div>}
     <h3 className="sent-list-heading">Recently sent</h3>
     <p className="hint">Latest 50 successful sends.</p>
-    {sent.length ? <div className="approved-list">{sent.map((item, index) => <article className="approved-row" key={item.id}>
+    {sent.length ? <QueueBrowser className="approved-list" items={sent.map(item => ({ text: item.message }))}>{sent.map((item, index) => <article className="approved-row" key={item.id}>
       <span className="queue-number">{index + 1}</span>
       <div><strong className="scheduled-label">Sent {new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles", timeZoneName: "short" }).format(new Date(item.created_at))}</strong><p className="message-excerpt">{item.message}</p></div>
       <MessagePreview title="Sent message"><div className="discord-preview"><DiscordMarkdown value={item.message} /></div></MessagePreview>
-    </article>)}</div> : <div className="empty-state compact">No announcements have been sent yet.</div>}
+    </article>)}</QueueBrowser> : <div className="empty-state compact">No announcements have been sent yet.</div>}
   </section>;
 }

@@ -1,3 +1,4 @@
+import { CalendarFrame } from "@/components/appearance";
 import type { Metadata } from "next";
 import { AdminCalendar } from "@/components/admin-calendar";
 import { PublicCalendarWithTimetable } from "@/components/public-calendar-with-timetable";
@@ -23,10 +24,9 @@ export default async function PublicCalendarPage({ searchParams }: { searchParam
     const imported = events.filter(event => event.kind === "imported");
     timetable = Object.fromEntries([...new Set(imported.map(event => event.date))].map(date => [date, scheduleForDate(config, date, rotationForDate(imported, date)?.letters || null)]));
   }
-  return <main className={`public-calendar-page${embedded ? " public-calendar-embed" : ""}`}>
-    {!embedded && <header className="public-calendar-heading"><div><h1>School calendar</h1><p>Block rotations, upcoming events, and Senior School lunch menus. Use Day view for your class schedule.</p></div><div className="public-calendar-actions"><a className="secondary" href="/live/timetable">My timetable</a><a className="secondary" href="/live">Back to live announcements</a></div></header>}
+  return <CalendarFrame embedded={embedded}>
     {embedded ? <AdminCalendar events={events} today={today} rangeStart={start} rangeEnd={end} /> : <PublicCalendarWithTimetable events={events} today={today} rangeStart={start} rangeEnd={end} timetable={timetable} />}
     {!embedded && <p className="row-buttons"><a href="/live/report?category=calendar">Report a calendar issue</a><a href="/live/suggest">Suggest a feature</a></p>}
     {!embedded && <CalendarSubscriptions />}
-  </main>;
+  </CalendarFrame>;
 }
