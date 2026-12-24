@@ -1,4 +1,5 @@
 "use client";
+import { NavLink } from "@/components/nav-link";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DiscordMarkdown } from "@/components/discord-preview";
@@ -47,7 +48,7 @@ export function LiveUpdateNotice() {
       <span className="live-update-eyebrow">What’s new</span>
       <h2 id="live-update-title">{update.title}</h2>
       <div className="discord-preview live-update-description"><DiscordMarkdown value={update.body} /></div>
-      <a className="live-update-history-link" href="/update-history">See full update history here.</a>
+      <NavLink className="live-update-history-link" href="/update-history">See full update history here.</NavLink>
     </div>
     <button type="button" className="live-pill" onClick={() => {
       seenThisSession.current = update.id;

@@ -1,3 +1,4 @@
+import { NavLink } from "@/components/nav-link";
 import type { ReactNode } from "react";
 import { logoutAction } from "@/app/actions";
 import { queueCounts } from "@/lib/admin-data";
@@ -57,12 +58,12 @@ export async function AdminShell({ page, username, title, description, actions, 
             {ADMIN_PAGES.filter(item => group.keys.includes(item.key)).map((item) => {
             const badge = badges[item.key];
             const show = badge && (badge.count > 0 || (item.key !== "sends" && item.key !== "clubs"));
-            return <a key={item.key} href={item.href} className={`rail-link${badge?.attention ? " rail-attention" : ""}`} aria-current={item.key === page ? "page" : undefined}>{item.label}{show && <span className="count-badge">{badge.count}</span>}</a>;
+            return <NavLink key={item.key} href={item.href} className={`rail-link${badge?.attention ? " rail-attention" : ""}`} aria-current={item.key === page ? "page" : undefined}>{item.label}{show && <span className="count-badge">{badge.count}</span>}</NavLink>;
           })}</div>)}
         </nav>
         <div className="rail-section">
-          <a href="/live" className="rail-link">Live feed</a>
-          <a href="/account" className="rail-link">Your account</a>
+          <NavLink href="/live" className="rail-link">Live feed</NavLink>
+          <NavLink href="/account" className="rail-link">Your account</NavLink>
         </div>
         <div className="rail-account"><span title={username}>{username}</span><AdminThemeToggle /><form action={logoutAction}><PendingButton className="text-button" pendingText="…">Sign out</PendingButton></form></div>
       </AdminRail>

@@ -1,4 +1,5 @@
 "use server";
+import { savedRevision } from "@/lib/draft-revision";
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -29,5 +30,5 @@ export async function postClubMessageAction(formData: FormData) {
   if (membership.club_role !== "leader") redirect(messageUrl("error", "Only club managers and admins can post."));
   const result = await postClubMessage(membership.club, author, message, formData.getAll("webhookIds").map(String), String(formData.get("requestId") || ""));
   refresh();
-  redirect(result.error !== undefined ? messageUrl("error", result.error) : messageUrl("ok", "Posted to your channel."));
+  redirect(result.error !== undefined ? messageUrl("error", result.error) : messageUrl("ok", "Posted to your channel.") + savedRevision(formData));
 }

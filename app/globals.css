@@ -715,13 +715,13 @@ body.dialog-open { overflow: hidden; }
 .admin-theme-toggle { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid rgb(255 255 255 / 22%); border-radius: var(--radius-sm); }
 .admin-theme-toggle button { border: 0; border-radius: 4px; padding: .25rem .45rem; color: #c7cde0; background: transparent; font-size: .72rem; cursor: pointer; }
 .admin-theme-toggle button:hover, .admin-theme-toggle button.active { color: white; background: rgb(255 255 255 / 16%); }
-.admin-frame[data-theme="light"] { color-scheme: light; --paper: #f4f5f8; --surface: #fff; --text: #202228; --muted: #545968; --faint: #686e7e; --border: #dee0e7; --border-strong: #c7cbd5; --accent-soft: #ecedff; --red-ink: #8c1f21; --moss-ink: #0f5c3b; --amber-ink: #7a5200; --red-soft: #ffe9e9; --moss-soft: #e0f5ea; --amber-soft: #fff4d6; background: var(--paper); color: var(--text); }
-:is(.admin-frame, .public-calendar-page, .app-shell)[data-theme="dark"] { color-scheme: dark; --paper: #25262b; --surface: #313338; --text: #e7eaf1; --muted: #b4bdd0; --faint: #9ba6bc; --border: #364052; --border-strong: #526078; --accent-soft: #27385b; --red-ink: #ffb6b6; --moss-ink: #9fe6c0; --amber-ink: #f7d492; --red-soft: #442831; --moss-soft: #1d3e32; --amber-soft: #423923; background: var(--paper); color: var(--text); }
-.admin-frame[data-theme="dark"] input, .admin-frame[data-theme="dark"] select, .admin-frame[data-theme="dark"] textarea { background: var(--surface); color: var(--text); }
-.admin-frame[data-theme="dark"] .panel, .admin-frame[data-theme="dark"] .question-card, .admin-frame[data-theme="dark"] .approved-row, .admin-frame[data-theme="dark"] .feature-card, .admin-frame[data-theme="dark"] .activity-list { color: var(--text); }
-.admin-frame[data-theme="dark"] .hint, .admin-frame[data-theme="dark"] .muted, .admin-frame[data-theme="dark"] .question-meta { color: var(--muted); }
-.admin-frame[data-theme="dark"] .calendar-event.announcement { border: 1px solid #51658f; background: #2d3a55; color: #e4eaff; }
-.admin-frame[data-theme="dark"] .status.calendar-announcement { background: #2d3a55; color: #e4eaff; }
+html[data-theme="light"] .admin-frame { color-scheme: light; --paper: #f4f5f8; --surface: #fff; --text: #202228; --muted: #545968; --faint: #686e7e; --border: #dee0e7; --border-strong: #c7cbd5; --accent-soft: #ecedff; --red-ink: #8c1f21; --moss-ink: #0f5c3b; --amber-ink: #7a5200; --red-soft: #ffe9e9; --moss-soft: #e0f5ea; --amber-soft: #fff4d6; background: var(--paper); color: var(--text); }
+html[data-theme="dark"] :is(.admin-frame, .public-calendar-page, .app-shell) { color-scheme: dark; --paper: #25262b; --surface: #313338; --text: #e7eaf1; --muted: #b4bdd0; --faint: #9ba6bc; --border: #364052; --border-strong: #526078; --accent-soft: #27385b; --red-ink: #ffb6b6; --moss-ink: #9fe6c0; --amber-ink: #f7d492; --red-soft: #442831; --moss-soft: #1d3e32; --amber-soft: #423923; background: var(--paper); color: var(--text); }
+html[data-theme="dark"] .admin-frame input, html[data-theme="dark"] .admin-frame select, html[data-theme="dark"] .admin-frame textarea { background: var(--surface); color: var(--text); }
+html[data-theme="dark"] .admin-frame .panel, html[data-theme="dark"] .admin-frame .question-card, html[data-theme="dark"] .admin-frame .approved-row, html[data-theme="dark"] .admin-frame .feature-card, html[data-theme="dark"] .admin-frame .activity-list { color: var(--text); }
+html[data-theme="dark"] .admin-frame .hint, html[data-theme="dark"] .admin-frame .muted, html[data-theme="dark"] .admin-frame .question-meta { color: var(--muted); }
+html[data-theme="dark"] .admin-frame .calendar-event.announcement { border: 1px solid #51658f; background: #2d3a55; color: #e4eaff; }
+html[data-theme="dark"] .admin-frame .status.calendar-announcement { background: #2d3a55; color: #e4eaff; }
 .admin-main { width: 100%; max-width: 1600px; margin: auto; min-width: 0; }
 .item-manage { margin-top: .75rem; }
 .item-manage summary { cursor: pointer; width: fit-content; }
@@ -799,8 +799,8 @@ body.dialog-open { overflow: hidden; }
   outline: 3px solid #929aff;
   outline-offset: 3px;
 }
-:is(.admin-frame, .public-calendar-page, .app-shell)[data-theme="dark"] { --accent-soft: #383b60; --accent-ink: #b4b9ff; }
-:is(.admin-frame, .public-calendar-page, .app-shell)[data-theme="dark"] .primary:hover { background: #4148ba; }
+html[data-theme="dark"] :is(.admin-frame, .public-calendar-page, .app-shell) { --accent-soft: #383b60; --accent-ink: #b4b9ff; }
+html[data-theme="dark"] :is(.admin-frame, .public-calendar-page, .app-shell) .primary:hover { background: #4148ba; }
 .admin-rail { box-shadow: 0 3px 14px #1e1f2214; }
 .admin-rail .rail-link[aria-current="page"] { background: #e5e7ff; color: var(--ink); }
 .admin-rail .rail-link[aria-current="page"] .count-badge { background: var(--ink); color: white; }
@@ -970,7 +970,7 @@ body.dialog-open { overflow: hidden; }
 }
 .admin-calendar-toolbar { flex-wrap: wrap; }
 
-body:has(.app-shell[data-theme="dark"]) { background: #25262b; }
+html[data-theme="dark"], html[data-theme="dark"] body { background: #25262b; }
 .app-shell { min-height: 100dvh; }
 .topbar { flex-wrap: wrap; padding-block: .8rem; gap: .7rem; }
 .topbar .account { flex-wrap: wrap; }
@@ -979,3 +979,11 @@ body:has(.app-shell[data-theme="dark"]) { background: #25262b; }
 .app-shell .hero > button { min-height: 46px; }
 .app-shell .approved-row { border-inline-start: 3px solid var(--accent); }
 .admin-main .settings-save { margin-inline: 0; padding-inline: .75rem; }
+html[data-theme="dark"] { color-scheme: dark; }
+.route-loading { max-width: 1120px; margin: auto; padding: 2rem; display: grid; gap: 1rem; }
+.route-loading div { height: 5rem; border-radius: .8rem; background: #88899920; }
+.route-loading div:first-child { width: 35%; height: 2.4rem; }
+.draft-bar { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .75rem; color: var(--live-muted, var(--muted)); font-size: .8rem; margin-bottom: .5rem; }
+.draft-bar:before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #28ac80; }
+.draft-bar:has([role="alert"]):before { background: var(--amber); }
+.draft-bar .text-button { margin-left: auto; font-size: .8rem; padding: .3rem; min-height: 32px; color: inherit; }

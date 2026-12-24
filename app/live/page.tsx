@@ -24,5 +24,5 @@ export default async function LivePage() {
   }
   const destinations = session?.role === "admin" ? await webhookOptions() : [];
   const today = pacificParts().localDate;
-  return <LiveFeed destinations={destinations} isAdmin={session?.role === "admin"} roleId={roleId} {...identity} calendarToday={today} />;
+  return <LiveFeed draftOwner={session?.role === "admin" ? session.accountId ?? session.username : undefined} destinations={destinations} isAdmin={session?.role === "admin"} roleId={roleId} {...identity} calendarToday={today} />;
 }

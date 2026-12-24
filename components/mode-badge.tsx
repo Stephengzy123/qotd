@@ -1,3 +1,4 @@
+import { NavLink } from "@/components/nav-link";
 export type Mode = "admin" | "contributor" | "leader" | "assistant" | "live";
 
 const MODES: Record<Mode, { label: string; className: string }> = {
@@ -12,10 +13,10 @@ const MODES: Record<Mode, { label: string; className: string }> = {
 export function ModeBrand({ mode, detail, href = "/" }: { mode: Mode; detail?: string; href?: string }) {
   const item = MODES[mode];
   return (
-    <a href={href} className="mode-brand">
+    <NavLink href={href} className="mode-brand">
       <span className="mode-brand-mark" aria-hidden="true" />
       <span className="mode-brand-text"><strong>Announcements</strong><span className={`mode-badge ${item.className}`}>{item.label}</span>{detail && <span className="mode-detail">{detail}</span>}</span>
-    </a>
+    </NavLink>
   );
 }
 

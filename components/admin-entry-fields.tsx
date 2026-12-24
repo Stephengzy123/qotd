@@ -1,6 +1,6 @@
 "use client";
+import { useDraftField } from "@/components/draft";
 
-import { useState } from "react";
 import { AnnouncementPreview } from "@/components/announcement-preview";
 import { MarkdownEditor } from "@/components/markdown-editor";
 import type { AnnouncementType } from "@/lib/qotd";
@@ -31,13 +31,13 @@ function displayDate(value: string) {
 }
 
 export function AdminEntryFields({ idPrefix, announcementMinimumDate, eventMinimumDate, initialType = "announcement", initialTitle = "", initialDate, initialOccurrenceDate, initialOccurrenceEndDate = "", initialAnnouncement = "", initialDaysEarly = 0, announcementTemplate, eventTemplate }: AdminEntryFieldsProps) {
-  const [announcement, setAnnouncement] = useState(initialAnnouncement);
-  const [eventTitle, setEventTitle] = useState(initialTitle);
-  const [type, setType] = useState<AnnouncementType>(initialType);
-  const [scheduledDate, setScheduledDate] = useState(initialDate || (initialType === "announcement" ? announcementMinimumDate : eventMinimumDate));
-  const [occurrenceDate, setOccurrenceDate] = useState(initialOccurrenceDate || initialDate || eventMinimumDate);
-  const [occurrenceEndDate, setOccurrenceEndDate] = useState(initialOccurrenceEndDate);
-  const [daysEarly, setDaysEarly] = useState(initialDaysEarly);
+  const [announcement, setAnnouncement] = useDraftField<string>("announcement", initialAnnouncement);
+  const [eventTitle, setEventTitle] = useDraftField<string>("eventTitle", initialTitle);
+  const [type, setType] = useDraftField<AnnouncementType>("type", initialType);
+  const [scheduledDate, setScheduledDate] = useDraftField<string>("scheduledDate", initialDate || (initialType === "announcement" ? announcementMinimumDate : eventMinimumDate));
+  const [occurrenceDate, setOccurrenceDate] = useDraftField<string>("occurrenceDate", initialOccurrenceDate || initialDate || eventMinimumDate);
+  const [occurrenceEndDate, setOccurrenceEndDate] = useDraftField<string>("occurrenceEndDate", initialOccurrenceEndDate);
+  const [daysEarly, setDaysEarly] = useDraftField("daysEarly", initialDaysEarly);
   const minimumDate = type === "announcement" ? shiftDate(announcementMinimumDate, daysEarly) : eventMinimumDate;
   const titled = type !== "announcement";
   const publishDate = scheduledDate && type === "announcement" ? shiftDate(scheduledDate, -(daysEarly + 1)) : "";
