@@ -1,7 +1,7 @@
 "use client";
-import { NavLink } from "@/components/nav-link";
 
-import { useEffect, useState, type ReactNode } from "react";
+
+import { useEffect, useState } from "react";
 
 type Preference = "system" | "light" | "dark";
 const key = "announcement-live-theme";
@@ -48,15 +48,4 @@ export function useAppearance() {
     <option value="dark">Dark</option>
   </select>;
   return { control };
-}
-
-export function CalendarFrame({ embedded, children }: { embedded: boolean; children: ReactNode }) {
-  const { control } = useAppearance();
-  return <main className={embedded ? "public-calendar-page public-calendar-embed" : "public-calendar-page"}>
-    {!embedded && <header className="public-calendar-heading">
-      <div><NavLink href="/live" className="back-channel">← Live announcements</NavLink><h1>School calendar</h1></div>
-      <div className="public-calendar-actions"><NavLink className="secondary" href="/live/timetable">My timetable</NavLink>{control}</div>
-    </header>}
-    {children}
-  </main>;
 }

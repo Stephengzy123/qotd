@@ -1,9 +1,8 @@
-"use client";
-import { useAppearance } from "./appearance";
-
 import type { ReactNode } from "react";
+import { ChannelWorkspace, WorkspacePage } from "./channel-workspace";
 
 export function LiveThemeShell({ children }: { children: ReactNode }) {
-  useAppearance();
-  return <main className="live-shell live-feedback live-history">{children}</main>;
+  return <ChannelWorkspace>
+    <WorkspacePage className="live-feedback live-history" title="What’s new">{children}</WorkspacePage>
+  </ChannelWorkspace>;
 }
