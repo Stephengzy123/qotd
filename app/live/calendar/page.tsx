@@ -1,5 +1,5 @@
 import { NavLink } from "@/components/nav-link";
-import { CalendarFrame } from "@/components/appearance";
+import { WorkspacePage } from "@/components/channel-workspace";
 import type { Metadata } from "next";
 import { AdminCalendar } from "@/components/admin-calendar";
 import { PublicCalendarWithTimetable } from "@/components/public-calendar-with-timetable";
@@ -25,9 +25,10 @@ export default async function PublicCalendarPage({ searchParams }: { searchParam
     const imported = events.filter(event => event.kind === "imported");
     timetable = Object.fromEntries([...new Set(imported.map(event => event.date))].map(date => [date, scheduleForDate(config, date, rotationForDate(imported, date)?.letters || null)]));
   }
-  return <CalendarFrame embedded={embedded}>
-    {embedded ? <AdminCalendar events={events} today={today} rangeStart={start} rangeEnd={end} /> : <PublicCalendarWithTimetable events={events} today={today} rangeStart={start} rangeEnd={end} timetable={timetable} />}
-    {!embedded && <p className="row-buttons"><NavLink href="/live/report?category=calendar">Report a calendar issue</NavLink><NavLink href="/live/suggest">Suggest a feature</NavLink></p>}
-    {!embedded && <CalendarSubscriptions />}
-  </CalendarFrame>;
+  if (embedded) return <main className="public-calendar-page public-calendar-embed"><AdminCalendar events={events} today={today} rangeStart={start} rangeEnd={end} /></main>;
+  return <WorkspacePage title="School calendar" className="public-calendar-page" actions={<NavLink className="live-pill" href="/live/timetable">My timetable</NavLink>}>
+    <PublicCalendarWithTimetable events={events} today={today} rangeStart={start} rangeEnd={end} timetable={timetable} />
+    <p className="row-buttons"><NavLink href="/live/report?category=calendar">Report a calendar issue</NavLink><NavLink href="/live/suggest">Suggest a feature</NavLink></p>
+    <CalendarSubscriptions />
+  </WorkspacePage>;
 }

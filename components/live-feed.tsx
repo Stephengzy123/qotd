@@ -1,5 +1,6 @@
 "use client";
-import { DraftScope } from "@/components/draft";
+import { FILTERS, useChannel } from "./channel-workspace";
+import { DraftScope, useDraft } from "@/components/draft";
 import { NavLink } from "@/components/nav-link";
 import { useAppearance } from "./appearance";
 
@@ -17,6 +18,37 @@ import type { CalendarEvent } from "@/lib/calendar";
 type ReplyReference = { id: string; message: string | null; senderName: string | null; sentAt: string | null; unavailable: boolean };
 type Message = { id: string; message: string; type: string | null; human: boolean; sentAt: string; cursor: string; hidden: boolean; senderName?: string | null; senderAvatarUrl?: string | null; replyTo: ReplyReference | null; calendarDate?: string | null };
 type Page = { messages: Message[]; hasMore: boolean };
+
+// Only the first public page per channel is shared across client navigations.
+// Never reuse searches, replies fetched by ID, or admin-only results.
+const firstPages = new Map<string, { page: Page; timestamp: number }>();
+const requests = new Map<string, Promise<Page>>();
+function invalidateChannels() {
+  firstPages.clear();
+  requests.clear();
+}
+function cachedChannel(filter: string) {
+  const entry = firstPages.get(filter);
+  return entry && Date.now() - entry.timestamp < 30_000 ? entry.page : undefined;
+}
+function fetchChannel(filter: string) {
+  const cached = cachedChannel(filter);
+  if (cached) return Promise.resolve(cached);
+  const pending = requests.get(filter);
+  if (pending) return pending;
+  const request: Promise<Page> = fetch("/api/live?" + new URLSearchParams({ type: filter }))
+    .then(async response => {
+      if (!response.ok) throw new Error("Could not load messages. Please try again.");
+      const page: Page = await response.json();
+      if (requests.get(filter) === request) firstPages.set(filter, { page, timestamp: Date.now() });
+      return page;
+    }).finally(() => {
+      if (requests.get(filter) === request) requests.delete(filter);
+    });
+  requests.set(filter, request);
+  return request;
+}
+
 function dayOf(value: string) {
   const date = new Date(value), today = new Date(), yesterday = new Date();
   yesterday.setDate(today.getDate() - 1);
@@ -27,7 +59,6 @@ function dayOf(value: string) {
 function clock(value: string) {
   return new Date(value).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
 }
-const FILTERS = [{ value: "all", label: "Everything" }, { value: "announcement", label: "Daily" }, { value: "event", label: "Events" }, { value: "reminder", label: "Reminders" }, { value: "human", label: "Human posts" }];
 function timestamp(value: string) {
   const date = new Date(value), today = new Date(), yesterday = new Date();
   yesterday.setDate(today.getDate() - 1);
@@ -39,9 +70,17 @@ function replyExcerpt(value: string) {
   return singleLine.length > 170 ? `${singleLine.slice(0, 169)}…` : singleLine;
 }
 
+function ComposeToggle({ open, toggle }: { open: boolean; toggle: () => void }) {
+  const draft = useDraft();
+  return <button type="button" className="mobile-compose-toggle" aria-controls="live-editor" aria-expanded={open} onClick={toggle}>
+    {open ? "Minimize" : draft?.record ? "Resume draft" : "＋ New announcement"}
+  </button>;
+}
+
 export function LiveFeed({ draftOwner, isAdmin = false, botName = "Announcements", channelName = "Announcements", avatarUrl = null, roleId = null, destinations = [], calendarEvents = [], calendarToday }: { draftOwner?: string; destinations?: WebhookOption[]; isAdmin?: boolean; botName?: string; channelName?: string; avatarUrl?: string | null; roleId?: string | null; calendarEvents?: CalendarEvent[]; calendarToday: string }) {
+  const [composing, setComposing] = useState(false);
   const [showHidden, setShowHidden] = useState(false), [changing, setChanging] = useState<string | null>(null);
-  const [filter, setFilter] = useState("all");
+  const { filter, setFilter, searchRequested, finishSearchRequest } = useChannel();
   const { control } = useAppearance();
   const [away, setAway] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]), [hasOlder, setHasOlder] = useState(false);
@@ -84,6 +123,12 @@ export function LiveFeed({ draftOwner, isAdmin = false, botName = "Announcements
     window.addEventListener("keydown", shortcut);
     return () => window.removeEventListener("keydown", shortcut);
   }, []);
+  useEffect(() => {
+    if (!searchRequested) return;
+    setSearchOpen(true);
+    searchField.current?.focus();
+    finishSearchRequest();
+  }, [searchRequested, finishSearchRequest]);
   useEffect(() => { if (searchOpen) searchField.current?.focus(); }, [searchOpen]);
   const load = useCallback(async (direction: "initial" | "older" | "newer") => {
     if (busy.current) return;
@@ -96,9 +141,14 @@ export function LiveFeed({ draftOwner, isAdmin = false, botName = "Announcements
       const existing = records.current;
       if (direction === "older" && existing.length) params.set("before", existing[0].cursor);
       if (direction === "newer" && existing.length) params.set("after", existing[existing.length - 1].cursor);
-      const response = await fetch(`/api/live?${params}`, { cache: isAdmin && showHidden ? "no-store" : "default" });
-      if (!response.ok) throw new Error("Could not load messages. Please try again.");
-      const page: Page = await response.json();
+      let page: Page;
+      if (direction === "initial" && !showHidden) {
+        page = await fetchChannel(filter);
+      } else {
+        const response = await fetch(`/api/live?${params}`, { cache: isAdmin && showHidden ? "no-store" : "default" });
+        if (!response.ok) throw new Error("Could not load messages. Please try again.");
+        page = await response.json();
+      }
       if (version !== generation.current) return;
       setError("");
       if (direction === "initial" || direction === "older" || !existing.length) setHasOlder(page.hasMore);
@@ -110,16 +160,40 @@ export function LiveFeed({ draftOwner, isAdmin = false, botName = "Announcements
       }
       const combined = direction === "initial" ? page.messages : direction === "older" ? [...page.messages, ...records.current] : [...records.current, ...page.messages];
       records.current = [...new Map(combined.map(message => [message.id, message])).values()];
+      if (!showHidden && direction === "newer" && page.messages.length) {
+        firstPages.set(filter, { page: { messages: records.current.slice(-10), hasMore: records.current.length > 10 || page.hasMore }, timestamp: Date.now() });
+      }
       setMessages(records.current);
     } catch (err) { if (version === generation.current) { retryDirection.current = direction; setError(err instanceof Error ? err.message : "Could not load messages."); } }
     finally { if (version === generation.current) { busy.current = false; setLoading(false); } }
   }, [filter, isAdmin, showHidden]);
 
   useEffect(() => {
+    if (showHidden || loading || error || document.hidden) return;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (connection?.saveData) return;
+    const timer = window.setTimeout(() => {
+      for (const option of FILTERS) {
+        if (option.value !== filter) void fetchChannel(option.value).catch(() => {});
+      }
+    }, 100);
+    return () => clearTimeout(timer);
+  }, [filter, showHidden, loading, error]);
+
+  useLayoutEffect(() => {
     generation.current++;
-    busy.current = false; records.current = []; stickBottom.current = true;
-    setMessages([]); setAway(false); setHasOlder(false); setNewMessages(false);
-    void load("initial");
+    const cached = showHidden ? undefined : cachedChannel(filter);
+    records.current = cached?.messages ?? [];
+    busy.current = false;
+    stickBottom.current = true;
+    scrollChange.current = "bottom";
+    setMessages(records.current);
+    setLoading(!cached);
+    setError("");
+    setAway(false);
+    setHasOlder(cached?.hasMore ?? false);
+    setNewMessages(false);
+    if (!cached) void load("initial");
     let lastActivity = Date.now();
     const activity = () => {
       const wasIdle = Date.now() - lastActivity > 120_000;
@@ -141,7 +215,7 @@ export function LiveFeed({ draftOwner, isAdmin = false, botName = "Announcements
       window.removeEventListener("focus", resume);
       document.removeEventListener("visibilitychange", resume);
     };
-  }, [load]);
+  }, [load, filter, showHidden]);
   const loadSearch = useCallback(async (older = false) => {
     if (!searchQuery || searchBusy.current) return;
     searchBusy.current = true;
@@ -200,6 +274,7 @@ export function LiveFeed({ draftOwner, isAdmin = false, botName = "Announcements
     if (!content.current) return;
     const observer = new ResizeObserver(() => { if (!searchQuery && stickBottom.current && viewport.current) viewport.current.scrollTop = viewport.current.scrollHeight; });
     observer.observe(content.current);
+    if (viewport.current) observer.observe(viewport.current);
     return () => observer.disconnect();
   }, [searchQuery]);
 
@@ -246,25 +321,8 @@ export function LiveFeed({ draftOwner, isAdmin = false, botName = "Announcements
     } catch { setError("The original announcement could not be opened."); }
   }, [searchQuery]);
 
-  return <main className="live-shell">
+  return <main className="channel-stream">
     <LiveUpdateNotice />
-    <aside className="channel-nav">
-      <NavLink className="channel-home" href="/live"><span aria-hidden="true" />Announcements</NavLink>
-      <button className="channel-find" onClick={() => { setSearchOpen(true); searchField.current?.focus(); }}>Search messages <kbd>/</kbd></button>
-      <h2>Channels</h2>
-      {FILTERS.map(item => <button key={item.value} aria-pressed={filter === item.value} onClick={() => setFilter(item.value)}>
-        <span aria-hidden="true">#</span>{item.label}
-      </button>)}
-      <h2>School</h2>
-      <NavLink href="/live/calendar">Calendar</NavLink>
-      <NavLink href="/live/timetable">My timetable</NavLink>
-      <h2>Help</h2>
-      <NavLink href="/live/report">Report an issue</NavLink>
-      <NavLink href="/live/suggest">Suggest a feature</NavLink>
-      <NavLink href="/update-history">What’s new</NavLink>
-      <NavLink className="channel-account" href={isAdmin ? "/admin" : "/"}>{isAdmin ? "Admin workspace" : "Open workspace"} ↗</NavLink>
-    </aside>
-    <div className="channel-stream">
     <header className="live-header">
       <div className="live-header-row">
         <div className="live-identity">
@@ -327,17 +385,18 @@ export function LiveFeed({ draftOwner, isAdmin = false, botName = "Announcements
           <div className="live-message-body">
             <div className="live-message-meta"><strong>{message.senderName || botName}</strong>{message.human ? <span className="live-human">HUMAN</span> : <span className="live-bot">BOT</span>}{message.type && <span className={`live-type live-type-${message.type}`}>{message.type === "event" ? "Event" : message.type === "reminder" ? "Reminder" : "Daily"}</span>}<time dateTime={message.sentAt} title={timestamp(message.sentAt)}>{clock(message.sentAt)}</time>
               {isAdmin && !message.hidden && <button type="button" className="live-message-action" onClick={() => {
+                setComposing(true);
                 setReplyingTo({ id: message.id, message: message.message, senderName: message.senderName || botName });
                 window.requestAnimationFrame(() => document.getElementById("quick-message")?.focus());
               }}>Reply</button>}
               {isAdmin && <button type="button" className="live-pill live-pill-sm" disabled={changing !== null} onClick={async () => {
                 setChanging(message.id);
-                try { await setLiveMessageHidden(message.id, !message.hidden); records.current = records.current.filter(item => item.id !== message.id); setMessages(records.current); }
+                try { await setLiveMessageHidden(message.id, !message.hidden); invalidateChannels(); records.current = records.current.filter(item => item.id !== message.id); setMessages(records.current); }
                 catch { setError("Could not change message visibility. Please try again."); }
                 finally { setChanging(null); }
               }}>{changing === message.id ? "Saving…" : message.hidden ? "Restore" : "Hide"}</button>}</div>
             <div className="discord-preview"><DiscordMarkdown value={message.message} highlight={searching ? searchQuery : ""} /></div>
-            <a className="live-report-flag" title="Report an issue" aria-label="Report an issue with this message" href={`/live/report?category=announcement&context=${encodeURIComponent(`Announcement ${message.id}: ${message.message.slice(0, 300)}`)}`}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 21V3m0 1c5-4 9 4 14 0v10c-5 4-9-4-14 0" /></svg></a>
+            <NavLink prefetch={false} className="live-report-flag" title="Report an issue" aria-label="Report an issue with this message" href={`/live/report?category=announcement&context=${encodeURIComponent(`Announcement ${message.id}: ${message.message.slice(0, 300)}`)}`}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 21V3m0 1c5-4 9 4 14 0v10c-5 4-9-4-14 0" /></svg></NavLink>
             {message.calendarDate && <div className="live-calendar-cta"><NavLink className="live-pill live-pill-link" href="/live/calendar">View Whole Calendar</NavLink></div>}
           </div>
         </article>)}
@@ -345,7 +404,11 @@ export function LiveFeed({ draftOwner, isAdmin = false, botName = "Announcements
       {searching && searchHasMore && <button type="button" className="live-load live-pill" disabled={searchLoading} onClick={() => void loadSearch(true)}>{searchLoading ? "Loading…" : "More results"}</button>}
     </div></div>
     {!searching && (newMessages || away) && <button type="button" className="live-jump" onClick={() => { stickBottom.current = true; if (viewport.current) viewport.current.scrollTop = viewport.current.scrollHeight; setNewMessages(false); }}>{newMessages ? "New messages" : "Jump to latest"} ↓</button>}
-    {isAdmin && draftOwner && <DraftScope name={`live:${draftOwner}`}><QuickAnnouncement destinations={destinations} compact roleId={roleId} avatarUrl={avatarUrl} replyTo={replyingTo} onCancelReply={() => setReplyingTo(null)} onSent={() => { setReplyingTo(null); setFilter("all"); setShowHidden(false); stickBottom.current = true; if (filter === "all" && !showHidden) void load("newer"); }} /></DraftScope>}
-    </div>
+    {isAdmin && draftOwner && <DraftScope name={`live:${draftOwner}`}>
+      <ComposeToggle open={composing} toggle={() => setComposing(!composing)} />
+      <div id="live-editor" data-open={composing}>
+        <QuickAnnouncement destinations={destinations} compact roleId={roleId} avatarUrl={avatarUrl} replyTo={replyingTo} onCancelReply={() => setReplyingTo(null)} onSent={() => { invalidateChannels(); setReplyingTo(null); setFilter("all"); setShowHidden(false); stickBottom.current = true; if (filter === "all" && !showHidden) void load("newer"); }} />
+      </div>
+    </DraftScope>}
   </main>;
 }
