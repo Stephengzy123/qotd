@@ -14,9 +14,9 @@ export const ADMIN_PAGES: { key: AdminPage; href: string; label: string }[] = [
   { key: "timetable", href: "/admin/timetable", label: "Timetable" },
   { key: "reports", href: "/admin/reports", label: "Inbox" },
   { key: "analytics", href: "/admin/analytics", label: "Analytics" },
-  { key: "pending", href: "/admin/pending", label: "Pending" },
-  { key: "approved", href: "/admin/approved", label: "Approved" },
-  { key: "sends", href: "/admin/sends", label: "Sends" },
+  { key: "pending", href: "/admin/pending", label: "Review queue" },
+  { key: "approved", href: "/admin/approved", label: "Scheduled" },
+  { key: "sends", href: "/admin/sends", label: "Delivery history" },
   { key: "clubs", href: "/admin/clubs", label: "Clubs" },
   { key: "settings", href: "/admin/settings", label: "Settings" },
   { key: "accounts", href: "/admin/accounts", label: "Accounts" },
@@ -48,11 +48,17 @@ export async function AdminShell({ page, username, title, description, actions, 
     <div className="admin-frame">
       <AdminRail>
         <nav className="rail-nav" aria-label="Admin">
-          {ADMIN_PAGES.map((item) => {
+          {[
+            { name: "Workspace", keys: ["overview", "calendar", "timetable", "reports"] },
+            { name: "Publishing", keys: ["pending", "approved", "sends", "analytics"] },
+            { name: "Management", keys: ["clubs", "accounts", "webhooks", "settings", "logs"] },
+          ].map(group => <div className="rail-group" key={group.name}>
+            <h2>{group.name}</h2>
+            {ADMIN_PAGES.filter(item => group.keys.includes(item.key)).map((item) => {
             const badge = badges[item.key];
             const show = badge && (badge.count > 0 || (item.key !== "sends" && item.key !== "clubs"));
             return <a key={item.key} href={item.href} className={`rail-link${badge?.attention ? " rail-attention" : ""}`} aria-current={item.key === page ? "page" : undefined}>{item.label}{show && <span className="count-badge">{badge.count}</span>}</a>;
-          })}
+          })}</div>)}
         </nav>
         <div className="rail-section">
           <a href="/live" className="rail-link">Live feed</a>

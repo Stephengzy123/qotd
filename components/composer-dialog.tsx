@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 type ComposerDialogProps = {
+  minimizable?: boolean;
   buttonLabel: string;
   title: string;
   description?: string;
@@ -12,8 +13,10 @@ type ComposerDialogProps = {
 
 // Opens a full-width overlay holding a server-action form. The form itself is
 // rendered by the server page and passed in as children.
-export function ComposerDialog({ buttonLabel, title, description, className = "primary", children }: ComposerDialogProps) {
+export function ComposerDialog({ minimizable, buttonLabel, title, description, className = "primary", children }: ComposerDialogProps) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [paused, setPaused] = useState(false);
+  const dirty = useRef(false);
   const titleId = useId();
   const [open, setOpen] = useState(false);
 
@@ -24,20 +27,23 @@ export function ComposerDialog({ buttonLabel, title, description, className = "p
   }, [open]);
 
   function close() {
-    const form = dialog.current?.querySelector("form");
-    const dirty = form && Array.from(form.querySelectorAll<HTMLTextAreaElement | HTMLInputElement>("textarea[name=announcement], textarea[name=message], input[name=eventTitle]")).some((field) => field.value.trim());
-    if (dirty && !window.confirm("Discard this announcement?")) return;
+    if (dirty.current && !window.confirm("Discard your changes?")) return;
+    dirty.current = false;
+    setPaused(false);
     dialog.current?.close();
   }
 
   return <>
-    <button type="button" className={className} onClick={() => { setOpen(true); dialog.current?.showModal(); }}>{buttonLabel}</button>
-    <dialog ref={dialog} className="composer-dialog" aria-labelledby={titleId} onClose={() => setOpen(false)} onCancel={(event) => { event.preventDefault(); close(); }}>
+    <button type="button" className={className} onClick={() => { setPaused(false); setOpen(true); dialog.current?.showModal(); }}>{paused ? "Resume draft" : buttonLabel}</button>
+    <dialog ref={dialog} onInputCapture={() => { dirty.current = true; }} className="composer-dialog" aria-labelledby={titleId} onClose={() => setOpen(false)} onCancel={(event) => { event.preventDefault(); close(); }}>
       <div className="composer-dialog-header">
         <div><h2 id={titleId}>{title}</h2>{description && <p className="hint">{description}</p>}</div>
-        <button type="button" className="text-button" onClick={close} aria-label="Close">Close ×</button>
+        <div className="dialog-tools">
+          {minimizable && <button type="button" className="secondary" onClick={() => { setPaused(true); dialog.current?.close(); }}>Minimize</button>}
+          <button type="button" className="text-button" onClick={close} aria-label="Close">Close ×</button>
+        </div>
       </div>
-      {open && children}
+      {(open || paused) && children}
     </dialog>
   </>;
 }

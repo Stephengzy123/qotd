@@ -1,3 +1,4 @@
+import { QueueBrowser } from "@/components/queue-browser";
 import { webhookOptions } from "@/lib/webhook-destinations";
 import { DeliverySettingsFields } from "@/components/delivery-settings-fields";
 import { reviewQuestionAction } from "@/app/actions";
@@ -19,7 +20,7 @@ export default async function PendingPage({ searchParams }: { searchParams: Prom
 
   return <AdminShell page="pending" username={session.username} title="Pending" description="Contributor submissions waiting for review. Edit anything, then approve, save, or reject." notice={params} actions={<span className="count-badge large">{pending.length} waiting</span>}>
     <section className="section-block">
-      {pending.length ? <div className="question-list">{pending.map((item) => <article className="question-card" key={item.id}>
+      {pending.length ? <QueueBrowser className="question-list" items={pending.map(item => ({ kind: item.question_type, text: [item.event_title, item.question].join(" ") }))}>{pending.map((item) => <article className="question-card" id={`post-${item.id}`} key={item.id}>
         <div className="question-meta"><span>{item.event_title || (item.question_type === "event" ? "Event" : item.question_type === "reminder" ? "Reminder" : "Announcement")}</span><span>{relativeDate(item.created_at)}</span></div>
         <p className="announcement-excerpt">{item.question}</p>
         <ComposerDialog buttonLabel="Review" title="Review submission" className="secondary"><form action={reviewQuestionAction} className="composer-form">
@@ -30,7 +31,7 @@ export default async function PendingPage({ searchParams }: { searchParams: Prom
           {item.contributor_note && <p className="review-note"><strong>Note:</strong> {item.contributor_note}</p>}
           <div className="card-actions"><PendingButton name="intent" value="reject" className="danger" formNoValidate pendingText="Rejecting…">Reject</PendingButton><PendingButton name="intent" value="save" className="secondary" pendingText="Saving…">Save</PendingButton><PendingButton name="intent" value="approve" className="primary" pendingText="Approving…">Approve</PendingButton></div>
         </form></ComposerDialog>
-      </article>)}</div> : <div className="empty-state"><p>Nothing to review. New contributor submissions show up here.</p><a href="/admin/approved" className="secondary">See what’s scheduled →</a></div>}
+      </article>)}</QueueBrowser> : <div className="empty-state"><p>Nothing to review. New contributor submissions show up here.</p><a href="/admin/approved" className="secondary">See what’s scheduled →</a></div>}
     </section>
   </AdminShell>;
 }

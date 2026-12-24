@@ -1,3 +1,4 @@
+import { QueueBrowser } from "@/components/queue-browser";
 import { webhookOptions } from "@/lib/webhook-destinations";
 import { DeliverySettingsFields } from "@/components/delivery-settings-fields";
 import { addApprovedQuestionAction } from "@/app/actions";
@@ -40,14 +41,14 @@ export default async function ApprovedPage({ searchParams }: { searchParams: Pro
 
   return <AdminShell page="approved" username={session.username} title="Approved" description="Everything scheduled to go out, in send order. Send early, unapprove, or delete from here." notice={params} actions={addDialog}>
     <section className="section-block">
-      {approved.length ? <div className="approved-list">{approved.map((item, index) => {
+      {approved.length ? <QueueBrowser className="approved-list" items={approved.map(item => ({ kind: item.question_type, text: [item.event_title, item.question].join(" ") }))}>{approved.map((item, index) => {
         const scheduled = scheduledDateValue(item.scheduled_date);
         return <article key={item.id} className="approved-row">
           <span className="queue-number">{String(index + 1).padStart(2, "0")}</span>
           <div><strong className={`scheduled-label${item.send_schedule_mode === "disabled" ? " schedule-disabled" : ""}`}>{scheduleLabel(item)}</strong>{item.event_title && <h3 className="approved-title">{item.event_title}</h3>}<p className="message-excerpt">{item.question}</p><p className="hint">{item.delivery_destination === "live" ? "/live only · no pings" : `Discord + /live · ${item.remove_pings ? "no pings" : "role ping"} · ${(item.discord_webhook_ids ?? ["primary"]).map(id => destinations.find(destination => destination.id === id)?.name || "Unavailable destination").join(", ")}`}</p></div>
           <div className="queued-actions"><MessagePreview title="Scheduled message"><AnnouncementPreview type={item.question_type} announcement={item.question} eventTitle={item.event_title || ""} scheduledDate={scheduled || ""} announcementTemplate={templates.announcementTemplate} eventTemplate={templates.eventTemplate} /></MessagePreview><ApprovedQuestionActions id={item.id} question={item.question} destinations={destinations} initialDestination={item.delivery_destination} initialRemovePings={item.remove_pings} selected={item.discord_webhook_ids ?? undefined} initialScheduleMode={item.send_schedule_mode} initialSendAt={pacificDateTimeInput(item.send_at)} /></div>
         </article>;
-      })}</div> : <div className="empty-state"><p>Nothing scheduled. Approve a pending submission or add an item directly.</p><a href="/admin/pending" className="secondary">Review pending →</a></div>}
+      })}</QueueBrowser> : <div className="empty-state"><p>Nothing scheduled. Approve a pending submission or add an item directly.</p><a href="/admin/pending" className="secondary">Review pending →</a></div>}
     </section>
   </AdminShell>;
 }

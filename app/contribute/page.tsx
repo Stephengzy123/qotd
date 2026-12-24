@@ -22,8 +22,8 @@ export default async function ContributePage({ searchParams }: { searchParams: P
     <main className="app-shell">
       <AppTopbar mode="contributor" username={session.username} links={[{ href: "/live", label: "Live feed" }]} />
       <section className="page-heading hero">
-        <div><h1>Announcements</h1><p>Write it once, see exactly how it lands in Discord, and send it for review.</p></div>
-        <ComposerDialog buttonLabel="＋ New announcement" title="New announcement" description="Daily announcements publish the previous evening; events publish on their chosen date, during the 6 PM Pacific hour." className="primary hero-button">
+        <div><h1>Announcements</h1><p>Check scheduled posts for duplicates, then submit your announcement for review.</p></div>
+        <ComposerDialog minimizable buttonLabel="＋ New announcement" title="New announcement" description="Minimize to compare posts without losing this draft. Stay on this page. Daily announcements publish the previous evening; events publish on their chosen date, during the 6 PM Pacific hour." className="primary hero-button">
           <form action={submitQuestionAction} className="contribution-form">
             <AnnouncementComposer announcementMinimumDate={announcementMinimumDate} eventMinimumDate={eventMinimumDate} announcementTemplate={announcementTemplate} eventTemplate={eventTemplate} />
             <div><label htmlFor="note">Note for the reviewer <span className="muted">(optional)</span></label><textarea id="note" name="note" rows={2} maxLength={500} placeholder="Anything the admin should know before approving?" /></div>

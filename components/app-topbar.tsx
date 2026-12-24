@@ -1,3 +1,4 @@
+import { AdminThemeToggle } from "./admin-theme-toggle";
 import type { ReactNode } from "react";
 import { logoutAction } from "@/app/actions";
 import { ModeBrand, type Mode } from "@/components/mode-badge";
@@ -12,9 +13,10 @@ export function AppTopbar({ mode, detail, username, links = [], extra }: { mode:
       <ModeBrand mode={mode} detail={detail} />
       <nav className="admin-navigation" aria-label="Pages">
         {links.map((link) => <a key={link.href} href={link.href} className="nav-button" aria-current={link.current ? "page" : undefined}>{link.label}</a>)}
+        <a href="/live/calendar" className="nav-button">Calendar</a>
         {extra}
       </nav>
-      <div className="account"><a href="/account" className="nav-button account-link">{username}</a><form action={logoutAction}><PendingButton className="text-button" pendingText="Signing out…">Sign out</PendingButton></form></div>
+      <div className="account"><AdminThemeToggle /><a href="/account" className="nav-button account-link">{username}</a><form action={logoutAction}><PendingButton className="text-button" pendingText="Signing out…">Sign out</PendingButton></form></div>
     </header>
   );
 }

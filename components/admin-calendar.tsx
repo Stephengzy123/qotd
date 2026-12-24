@@ -48,7 +48,10 @@ function layoutWeek(cells: CalendarCell[], events: AdminCalendarEvent[]) {
 export function AdminCalendar({ events, today, rangeStart, rangeEnd, timetable, personalizedTimetable = false, editTimetableHref, initialView }: { events: AdminCalendarEvent[]; today: string; rangeStart: string; rangeEnd: string; timetable?: Record<string, DailyPeriod[]>; personalizedTimetable?: boolean; editTimetableHref?: string; initialView?: "day" | "month" }) {
   const [view, setView] = useState<"day" | "week" | "month" | "list">(initialView || (timetable ? "day" : "month"));
   const [anchor, setAnchor] = useState(today);
-  useEffect(() => { if ((initialView === "month" || !timetable) && window.matchMedia("(max-width: 700px), (max-width: 1000px) and (pointer: coarse)").matches) setView("week"); }, [timetable, initialView]);
+  const hasTimetable = Boolean(timetable);
+  useEffect(() => {
+    if ((initialView === "month" || !hasTimetable) && window.matchMedia("(max-width: 700px), (max-width: 1000px) and (pointer: coarse)").matches) setView("week");
+  }, [hasTimetable, initialView]);
   const [month, setMonth] = useState(today.slice(0, 7));
   const [selected, setSelected] = useState<AdminCalendarEvent | null>(null);
   const dialog = useRef<HTMLElement>(null);
@@ -114,7 +117,15 @@ export function AdminCalendar({ events, today, rangeStart, rangeEnd, timetable, 
   return <>
     <div className="admin-calendar panel" data-calendar-view={view}>
       <div className="admin-calendar-toolbar">
-        <div><strong>{view === "day" ? fullDate(anchor) : view === "week" ? `${fullDate(weekCells[0].value)} – ${fullDate(weekCells[6].value)}` : monthLabel(month)}</strong><span>{events.length} calendar entries loaded</span></div>
+        <div><strong>{view === "day" ? fullDate(anchor) : view === "week" ? `${fullDate(weekCells[0].value)} – ${fullDate(weekCells[6].value)}` : monthLabel(month)}</strong><label className="calendar-jump">Go to date
+          <input type="date" min={rangeStart} max={rangeEnd} value={anchor} onChange={event => {
+            const value = event.target.value;
+            if (!value || !event.target.validity.valid) return;
+            setMonth(value.slice(0, 7));
+            setAnchor(value);
+            setView(timetable ? "day" : "week");
+          }} />
+        </label></div>
         <div className="calendar-view-picker" role="group" aria-label="Calendar view">{([...(timetable ? ["day" as const] : []), "week", "month", "list"] as const).map(option => <button key={option} className="secondary" type="button" aria-pressed={view === option} onClick={() => setView(option)}>{option[0].toUpperCase() + option.slice(1)}</button>)}</div>
         <div><button type="button" className="secondary" disabled={view === "day" ? anchor <= rangeStart : view === "week" ? weekCells[0].value <= rangeStart : previous < rangeStart.slice(0, 7)} onClick={() => navigate(-1)} aria-label={view === "day" ? "Previous day" : view === "week" ? "Previous week" : "Previous month"}>‹</button><button type="button" className="secondary" onClick={() => { setMonth(today.slice(0, 7)); setAnchor(today); }}>Today</button><button type="button" className="secondary" disabled={view === "day" ? anchor >= rangeEnd : view === "week" ? weekCells[6].value >= rangeEnd : next > rangeEnd.slice(0, 7)} onClick={() => navigate(1)} aria-label={view === "day" ? "Next day" : view === "week" ? "Next week" : "Next month"}>›</button></div>
       </div>
